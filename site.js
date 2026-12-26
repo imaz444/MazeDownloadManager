@@ -86,3 +86,49 @@
   addEventListener("scroll", mark, { passive: true });
   mark();
 })();
+
+// Films: only the one nearest the middle of the screen plays, unless the visitor paused it. None
+// starts by itself with reduced motion or a data saver; without scripts they have the browser's buttons.
+(() => {
+  const films = [...document.querySelectorAll(".film video")];
+  if (!films.length) return;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const PLAY = icon("M7 4l13 8-13 8z"), PAUSE = icon("M6 4h4v16H6zM14 4h4v16h-4z");
+  const FULL = icon("M4 4h6v2.5H6.5V10H4zM14 4h6v6h-2.5V6.5H14zM4 14h2.5v3.5H10V20H4zM17.5 14H20v6h-6v-2.5h3.5z");
+  const held = new Set(calm ? films : []);
+  for (const v of films) {
+    v.controls = false;
+    v.insertAdjacentHTML("afterend", `<i></i><div><button type="button"></button><button type="button" aria-label="Full screen">${FULL}</button></div>`);
+    const line = v.nextElementSibling, [go, full] = line.nextElementSibling.children;
+    const show = () => { go.innerHTML = v.paused ? PLAY : PAUSE; go.setAttribute("aria-label", v.paused ? "Play" : "Pause"); };
+    const flip = () => {
+      if (!v.paused) { held.add(v); return v.pause(); }
+      held.delete(v);
+      for (const o of films) if (o !== v) o.pause();
+      v.play();
+    };
+    v.onplay = v.onpause = show;
+    show();
+    v.onclick = go.onclick = flip;
+    full.onclick = () => v.requestFullscreen ? v.requestFullscreen() : v.webkitEnterFullscreen?.();
+    v.ontimeupdate = () => { line.style.transform = `scaleX(${v.currentTime / v.duration || 0})`; };
+  }
+  let queued = false;
+  const pick = () => {
+    queued = false;
+    if (document.fullscreenElement) return;
+    const off = (v) => { const r = v.getBoundingClientRect(); return Math.abs(r.top + r.bottom - innerHeight); };
+    const seen = (v) => { const r = v.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > r.height / 2; };
+    const on = films.filter(seen).sort((a, b) => off(a) - off(b))[0];
+    for (const v of films) {
+      if (v !== on) v.pause();
+      else if (v.paused && !held.has(v)) v.play().catch(() => {});
+    }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  addEventListener("load", ask);
+  ask();
+})();
