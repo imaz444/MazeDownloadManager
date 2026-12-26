@@ -3,7 +3,7 @@
 A fast, free download manager for Windows and Android, with a browser extension.
 
 **[Download the newest version](https://github.com/imaz444/MazeDownloadManager/releases/latest)** ·
-[See what it does](https://sspotter.github.io/MazeDownloadManager-releases/) ·
+[See what it does](https://imaz444.github.io/MazeDownloadManager/) ·
 [Guide](https://github.com/sspotter/MazeDownloadManager-releases/blob/HEAD/docs/README.md)
 
 | File | For |
