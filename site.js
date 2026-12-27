@@ -132,3 +132,24 @@
   addEventListener("load", ask);
   ask();
 })();
+
+// The guide's first page: a box that leaves only the lines with all the words typed.
+(() => {
+  const list = document.querySelector(".guide main:not(.with-toc) article");
+  if (!list || !/\/guide\/(index\.html)?$/.test(location.pathname)) return;
+  const box = document.createElement("label");
+  box.className = "find";
+  box.innerHTML = 'Find in the guide<input type="search" autocomplete="off">';
+  const none = document.createElement("p");
+  none.setAttribute("role", "status");
+  list.prepend(box, none);
+  const lines = [...list.querySelectorAll("li")], rest = [...list.children].filter((e) => e !== box && e !== none);
+  box.firstElementChild.oninput = (e) => {
+    const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const fits = (el) => { const t = el.textContent.toLowerCase(); return words.every((w) => t.includes(w)); };
+    // A line with lines of its own stays while one of them fits.
+    for (const l of lines) l.hidden = !!words.length && !fits(l) && ![...l.querySelectorAll("li")].some(fits);
+    for (const r of rest) r.hidden = !!words.length && !(r.matches("ul") && r.querySelector("li:not([hidden])"));
+    none.textContent = words.length && !lines.some((l) => !l.hidden) ? "Nothing in the guide has these words." : "";
+  };
+})();

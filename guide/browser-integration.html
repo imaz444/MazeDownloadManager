@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browser integration: MazeDownloadManager</title>
+<meta name="description" content="With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the referrer), your cookies for the site and the">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/browser-integration.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Browser integration">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/browser-integration.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Browser integration</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#set-it-up">Set it up</a></li><li><a href="#what-it-takes">What it takes</a></li><li><a href="#files-the-browser-would-open">Files the browser would open</a></li><li><a href="#the-toolbar-button">The toolbar button</a></li><li><a href="#a-vpn-or-proxy-extension">A VPN or proxy extension</a></li><li><a href="#media-on-this-page">Media on this page</a></li><li><a href="#images-on-this-page">Images on this page</a></li><li><a href="#right-click-download-with-mazedownloadmanager">Right-click: Download with MazeDownloadManager</a></li><li><a href="#the-download-button-over-videos">The download button over videos</a></li><li><a href="#keys-to-force-or-prevent-capture">Keys to force or prevent capture</a></li><li><a href="#when-mdm-isnt-running">When MDM isn&#39;t running</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the referrer), your cookies for the site and the browser&#39;s User-Agent, so downloads that need you to be signed in still work. It also gets the address the browser&#39;s own download had reached: when a site refuses MDM the link itself (a one-time link the browser has already used, or a site that lets only browsers ask for its links), whatever it answers (its own error codes too), MDM goes on from there once, without your cookies if it is another site; <strong>Download File Info</strong> looks there too, so it shows the file&#39;s own name and size. When a site&#39;s bot check (Cloudflare&#39;s, for one) or its refusal of programs (FileHippo&#39;s <em>412 Precondition Failed</em>) turns MDM&#39;s own connection away, MDM asks once more connecting the way your browser does (the same handshake, settings and order of headers), with your browser&#39;s User-Agent and its cookies for that site only, and downloads on it with as many connections as any download, each asking for its part of the file (on one connection when the site refuses parts there); your proxy, network adapter and speed limits apply as usual. The pieces of a video stream (HLS, DASH) go the same way when the site&#39;s check refuses them. Some checks (SourceForge&#39;s) refuse anything that calls itself a browser without connecting exactly like one, and let a program that says what it is through: when that connection is refused too, MDM asks once more under its own name (<code>MisterDownloadManager/</code> and its version, or the User-Agent you typed in <strong>Options → Downloads</strong>), with the same cookies and referrer, and remembers the site until MDM closes, so its next downloads, and a paused one when it resumes, go that way at once. It solves no challenge: a site that still wants one answered (some Cloudflare checks ask it of every visitor, for the site&#39;s pages too) refuses again, and MDM says <em>this site lets only browsers through</em>; Alt+click the link to leave the download to the browser, which opens the link, passes the check and keeps the file.</p>
+<p>The extension works in <strong>Google Chrome</strong> and <strong>Microsoft Edge</strong> 109 or later, <strong>Brave</strong>, <strong>Opera</strong> and <strong>Vivaldi</strong>, in <strong>Firefox</strong> 115 or later (Firefox ESR 115 included), and in <strong>Safari</strong> 17 or later on a Mac (see <a href="#safari-macos">Safari</a>). Chrome 109, Edge 109 and Firefox ESR 115 are the last versions for Windows 7 and 8.1, so the extension works there too, and in the browsers built on them for those systems (Supermium, r3dfox, Thorium for Windows 7).</p>
+<p>Browsers built on them work too: Chromium and Helium take the extension as Chrome does, Brave Origin as Brave does, Zen and LibreWolf as Firefox does. On Windows, Zen has a bug of its own (see <a href="browser-help.html#not-installed">The browser and MDM aren&#39;t connected</a>).</p>
+<h2 id="set-it-up">Set it up</h2>
+<p>Browser integration has two parts: a small helper program that the browser talks to, and the extension itself.</p>
+<ol>
+<li>Install MDM with the setup and keep <strong>Set up browser integration (Chrome, Edge, Brave, Firefox)</strong> ticked. This registers the helper. (The portable copy can&#39;t do this; see <a href="portable.html">Portable mode</a>.) On Linux and macOS MDM registers it itself, each time it starts, for the browsers installed then.</li>
+<li>Add the extension to each browser you use, as below. On the first start this is a step of the setup window. Until a browser&#39;s extension has reached MDM, MDM&#39;s <strong>Add MazeDownloadManager to your browser</strong> window opens at each later start: it lists the browsers it found, and <strong>Add the extension</strong> opens the steps for that browser, with buttons that open it and copy what you paste. <strong>Install it by hand</strong> opens this guide&#39;s own steps; <strong>Don&#39;t ask again</strong> stops the window.</li>
+</ol>
+<p><img src="images/help/browser-offer.webp" width="520" height="331" loading="lazy" alt="Add MazeDownloadManager to your browser: each browser found, with a button that adds the extension">
+<em>MDM&#39;s own window leads you through it for each browser.</em></p>
+<h3 id="firefox">Firefox</h3>
+<p>Firefox 115 or later is needed. Firefox before 127 (ESR 115, on Windows 7 and 8.1) gives the add-on no access to web sites until you allow it: the toolbar button&#39;s popup then says so, and its <strong>Allow on all sites</strong> button asks Firefox for it once. The add-on isn&#39;t on addons.mozilla.org yet, so Firefox, Zen, LibreWolf and Waterfox keep it only until they close. In <code>about:debugging</code>, <strong>This Firefox → Load Temporary Add-on...</strong>, choose <code>mdm-firefox.xpi</code>, which comes with MDM in the <code>extension</code> folder where it is installed. MDM&#39;s window copies both for you: see <a href="guide-catch-browser-downloads.html#in-firefox">the steps</a>.</p>
+<h3 id="chrome-edge-brave-opera-and-vivaldi">Chrome, Edge, Brave, Opera and Vivaldi</h3>
+<p>The extension isn&#39;t in the Chrome Web Store yet, so you load it once per browser, and MDM&#39;s window leads you through it. Its files are in the <code>extension</code> folder where MDM is installed: <code>%LOCALAPPDATA%\Programs\MazeDownloadManager\extension</code> if you installed it for yourself, or <code>Program Files\MazeDownloadManager\extension</code> if you installed it for everyone. Every release also has them as their own download, <code>...-extension.zip</code> (unzip it first).</p>
+<ol>
+<li>Open the extensions page: <code>chrome://extensions</code>, <code>edge://extensions</code> or <code>brave://extensions</code>.</li>
+<li>Turn on <strong>Developer mode</strong>.</li>
+<li>Click <strong>Load unpacked</strong> and choose the <code>extension\chromium</code> folder.</li>
+</ol>
+<p><strong>MazeDownloadManager</strong> appears in the list. Leave it turned on. Pin its button to the toolbar to see at a glance whether the browser reaches MDM.</p>
+<h3 id="helium">Helium</h3>
+<p><a href="https://helium.computer/">Helium</a> loads the extension as Chrome does, above: <code>chrome://extensions</code> works in it too. MDM&#39;s setup registers the helper where Helium looks for it. Helium from its zip isn&#39;t found by MDM&#39;s window: follow the steps in it yourself. Helium presents itself as Google Chrome, on purpose, so in <strong>Options → General → Capture downloads from the following browsers</strong> it is <strong>Google Chrome</strong>.</p>
+<h3 id="safari-macos">Safari (macOS)</h3>
+<p>The Mac app carries the Safari extension: there is nothing to download. Safari 17 or later and macOS 14 or later are needed.</p>
+<ol>
+<li>Drag MDM to Applications and start it once. MDM&#39;s <strong>Add MazeDownloadManager to your browser</strong> window lists Safari: <strong>How to Add</strong> shows the steps below.</li>
+<li>In Safari open <strong>Settings → Extensions</strong> and tick <strong>MazeDownloadManager</strong>. Click <strong>Always Allow on Every Website</strong>: the extension needs to read the site to pass your sign-in on.</li>
+<li>While the app is not notarized by Apple (MDM&#39;s builds aren&#39;t yet), Safari lists the extension only with unsigned extensions allowed: <strong>Settings → Advanced</strong> → <strong>Show features for web developers</strong>, then <strong>Settings → Developer</strong> → <strong>Allow unsigned extensions</strong>. Safari forgets that setting each time it quits.</li>
+</ol>
+<p>Safari lets an extension neither see nor stop the browser&#39;s downloads, so what works differs from the other browsers:</p>
+<ul>
+<li><strong>Works as in the other browsers:</strong> the right-click items, the button over videos, <strong>Media on this page</strong>, the toolbar button, <strong>Alt</strong>-click, MDM starting by itself, and every rule in Options.</li>
+<li><strong>A click on a link to a file type MDM takes</strong> goes to MDM. A download the page starts by itself (a script, or a link with no file name in its address that the server answers with a file) stays with Safari: use right-click → <strong>Download with MazeDownloadManager</strong> for those.</li>
+<li><strong>Not available:</strong> sharing the browser&#39;s proxy or VPN, and a download from a form.</li>
+</ul>
+<h3 id="from-the-plain-zip">From the plain zip</h3>
+<p>The <code>-x64.zip</code> copy has no installer, but you can register the helper yourself. Open a command prompt in MDM&#39;s folder and run:</p>
+<pre><code>mazedownloadmanager-nmhost.exe --register
+</code></pre>
+<p>This is for your Windows account only. <code>--unregister</code> undoes it. Then load the extension as above, from the zip&#39;s <code>extension</code> folder.</p>
+<h2 id="what-it-takes">What it takes</h2>
+<p>When you click a download, the extension checks MDM&#39;s Options:</p>
+<ul>
+<li><strong>Options → General → Use advanced browser integration</strong> must be on. Turn it off to send nothing to MDM.</li>
+<li><strong>Options → General → Capture downloads from the following browsers</strong> must have your browser ticked.</li>
+<li><strong>Options → File types → Automatically start downloading the following file types</strong> must list the file&#39;s type. The list starts with the usual ones: ZIP, RAR, 7Z, EXE, MSI, ISO, DMG, DEB, RPM, APPIMAGE, MP3, MP4, MKV, WEBM, PDF, AI models such as GGUF and SAFETENSORS, 3D files such as GLB and STL, and many more. Anything else can be added to the list.</li>
+<li><strong>Options → File types → Don&#39;t start downloading automatically from the following sites</strong> must not list the site. Names are separated by spaces; a name covers its subdomains (<code>example.com</code> covers <code>www.example.com</code>, as <code>*.update.microsoft.com</code> covers <code>dl.update.microsoft.com</code>; <code>*</code> matches anything, as in <code>*.example.*</code>), and the files the site&#39;s pages link to on another server (a CDN), told by the page the download came from (its referrer). <strong>Edit list ...</strong> below it lists whole addresses to leave alone, one per line (<code>https://example.com/private/*</code>).</li>
+<li><strong>Options → File types → Don&#39;t take files smaller than</strong> leaves small files (a receipt, an icon) to the browser. 0 takes any size.</li>
+<li>A <code>.torrent</code> file or a plain click on a <code>magnet:</code> link goes to MDM only while <strong>Tasks → Torrent settings → Open magnet links and .torrent files with MazeDownloadManager</strong> is on (or for a <code>.torrent</code> link, when <strong>Save .torrent links as a normal download</strong> is on). Off, the browser keeps it and opens it in your own torrent program; right-click → <strong>Download with MazeDownloadManager</strong> sends it either way. See <a href="torrents.html#add-a-torrent">Torrents</a>.</li>
+<li>The extension must be allowed to read the site. When you limit it to some sites (or <strong>On click</strong>), it can&#39;t pass your sign-in on, so it leaves those sites&#39; downloads to the browser.</li>
+</ul>
+<p><img src="images/help/options-integration.webp" width="380" height="208" loading="lazy" alt="Options, General: Use advanced browser integration and the list of browsers MDM takes downloads from">
+<em>1 must be on, and 2 your browser ticked.</em></p>
+<p>When the browser keeps a download, the extension&#39;s button says which of these left it there, with the file&#39;s name, and MDM&#39;s log has a line for each one (<code>logs\mdm.log</code> in <a href="crash-reports.html#where-reports-are-kept">MDM&#39;s data folder</a>).</p>
+<p>Both the address you clicked and the one its redirects led to are checked, so a site you excluded stays excluded even when it sends you to another server. Everything else stays with the browser. Changes in Options reach the browser within a minute; you don&#39;t need to restart it.</p>
+<p>When MDM takes a download, it gets the browser&#39;s file name, size and type with it, so <strong>Download File Info</strong> shows them at once without asking the server again. A download from a form (a button that posts and gets a file back) is posted again by MDM with the form&#39;s data; a form that sends a file stays with the browser. If the site refuses that second post, or answers it with a web page where the browser got another kind of file (a form whose one-time token the browser already spent), MDM asks once where the browser&#39;s own download ended, as a plain link, when that is another address: the form&#39;s data isn&#39;t sent there.</p>
+<p>When MDM takes a download, the browser&#39;s own copy is cancelled and removed from the browser&#39;s download list. In Firefox and the browsers built on it (Waterfox, Zen, LibreWolf), MDM takes it as soon as the server answers, before the browser asks <em>What should … do with this file?</em>: for a file MDM takes, that question never shows (Waterfox asks it for every new type of file). Files MDM doesn&#39;t take get the question as before. <strong>Download File Info</strong> opens in MDM (unless you turned it off in <strong>Options → Downloads</strong>). Cancelling there doesn&#39;t hand the download back to the browser.</p>
+<ol>
+<li><img src="images/help/catch-file-info.webp" width="570" height="291" loading="lazy" alt="Download File Info in MDM for a file clicked in the browser">
+<em>Click a download link in the browser: Download File Info opens in MDM.</em></li>
+<li><img src="images/help/catch-progress.webp" width="546" height="470" loading="lazy" alt="The progress window of a download coming in over several connections">
+<em>Start Download: the progress window shows it coming in.</em></li>
+<li><img src="images/help/catch-complete.webp" width="455" height="240" loading="lazy" alt="Download complete, with Open, Open with..., Open folder and Close">
+<em>Download complete: Open the file, or Open folder.</em></li>
+</ol>
+<p>A download takes your cookies with it, as the browser sends them: those of the link&#39;s site, and of every site the link sent the browser on to (a sign-in step, a file host&#39;s download server), the one the download ended at included, with the page&#39;s partitioned cookies. Cookies a site sets along the way are kept for the next step, as a browser keeps them. Each site only ever gets its own cookies, and none go from a secure (https) address down to a plain http one.</p>
+<p>Downloads from a private window use that window&#39;s cookies, never the normal ones, and are kept in MDM&#39;s list like any other, so they are still there after a restart (their cookies are never saved). A small mask before a download&#39;s status marks it as a private window&#39;s; its tip says whether the list keeps it. To keep them in memory only, as the browser keeps its private history, untick <strong>Options → General → Keep private-window downloads in the list</strong>: then they are gone from the list when MDM closes.</p>
+<p>Files MDM downloads from the browser are marked as coming from the internet, as the browser marks its own: Windows checks a program with SmartScreen before it runs and Office opens a document in Protected View. Like the browser, MDM leaves the mark out when Windows&#39; Group Policy <strong>Do not preserve zone information in file attachments</strong> is on; <a href="options-save-to.html#mark-of-the-web">Options → Save to</a> can turn it off for MDM alone.</p>
+<h2 id="files-the-browser-would-open">Files the browser would open</h2>
+<p>A PDF, a song or a video that the browser would show or play itself goes to MDM too, when its type is in <strong>Options → File types</strong> (not on the excluded sites). That&#39;s one you open from a link or the address bar, and one a page shows in a frame, as many course and document sites show their PDFs. To turn this off, untick <strong>Also take files the browser would open</strong> in <strong>Options → General → Keys...</strong>. This needs a Chromium browser (Chrome, Edge, Brave, Opera, Vivaldi) version 128 or later, or Firefox.</p>
+<p>Google Drive’s <strong>Print</strong> command opens its PDF in a browser tab. MDM leaves that tab open for printing. You can still use Drive’s <strong>Download</strong> command to save a file.</p>
+<p>A page with a PDF viewer of its own (its own page numbers, zoom and buttons, while the address bar keeps the page&#39;s address) reads the file itself and draws it. MDM leaves that file to the page: if MDM took it, the page would get nothing and say the document failed to load. To download such a file, open its address in a tab of its own, or use the page&#39;s own download button if it has one.</p>
+<h2 id="the-toolbar-button">The toolbar button</h2>
+<p>The extension&#39;s button shows whether the browser reaches MDM. A red <strong>!</strong> means it doesn&#39;t; click the button to see why, and <strong>How to fix it</strong> opens the matching section of <a href="browser-help.html">The browser and MDM aren&#39;t connected</a>. While MDM downloads, the button shows how many downloads are running, in blue; <strong>II</strong> means taking downloads is paused (everywhere, or on the site of the tab you&#39;re on). Its popup says under MDM&#39;s name whether it is connected, and to which version; the gear opens MDM&#39;s <strong>Options</strong>.</p>
+<p>At the top of the popup, <strong>Pause on</strong> the current site is a switch for a site that doesn&#39;t let download managers through (a bot check, a one-time link, a site that only allows browsers): on, that site&#39;s downloads go to the browser&#39;s own download manager straight away, without reloading the page, and the button shows <strong>II</strong> on that site&#39;s tabs. Its subdomains, and files its pages start from another address, are paused with it. Another click resumes. The pause is temporary: it ends when you close the browser, and the site never goes on MDM&#39;s excluded sites.</p>
+<p>It has three tabs:</p>
+<ul>
+<li><strong>Downloads</strong>: MDM&#39;s newest downloads (see <a href="#recent-downloads">Recent downloads</a>, below).</li>
+<li><strong>This page</strong>: <strong>Video on this page</strong>, the qualities of the video in the tab, as the button&#39;s menu lists them (see <a href="#qualities-in-the-popup">Qualities in the popup</a>, below), <strong>Media on this page</strong>, what the page has loaded that MDM can download (see below), <strong>Images on this page</strong> (<a href="#images-on-this-page">below</a>), and <strong>Never take downloads from</strong> the current site, a switch: on, the site goes on MDM&#39;s excluded sites and the popup says <strong>Downloads from</strong> the site <strong>stay with the browser</strong>, whenever you open it there; off takes it off the list again. A site that a pattern of your own in Options excludes (<code>*.example.com</code>) shows the switch on, and greyed: Options holds it.</li>
+<li><strong>Settings</strong>: <strong>Take downloads from this browser</strong> (off pauses: every download stays with the browser until you turn it on again), the browser&#39;s proxy (see below), <strong>Hide the download button in full screen</strong>, <strong>Show the download button over YouTube&#39;s miniplayer</strong> (off as installed, see <a href="#the-download-button-over-videos">below</a>), <strong>Send downloads to</strong> (this computer or another MDM, see <a href="remote-control.html">Remote control</a>), <strong>Options...</strong> and <strong>Open MazeDownloadManager</strong>.</li>
+</ul>
+<h3 id="recent-downloads">Recent downloads</h3>
+<p><strong>Downloads</strong> lists MDM&#39;s newest downloads, newest first, and keeps them up to date while the popup is open: each with your system&#39;s own icon for its file type (as Explorer, Finder or your file manager shows it), its size and what it is doing. A running download shows a progress bar, its speed and the time left; a finished one when it finished; a failed one why; a finished one whose file was deleted or moved since says so. The search box finds downloads by any words of their name or address, and <strong>All</strong>, <strong>Running</strong>, <strong>Done</strong> and <strong>Failed</strong> show only those (each with how many there are). The popup shows the newest 60 that match; MDM&#39;s own window lists them all.</p>
+<p>Point at a download (or reach it with the keyboard) for <strong>Show in folder</strong> and <strong>Pause</strong> or <strong>Resume</strong>. Click a finished file&#39;s name to open it. Its <strong>⋯</strong> menu has the rest:</p>
+<ul>
+<li><strong>Open</strong>, <strong>Show in folder</strong>: as in MDM; the program or folder opens in front of the browser.</li>
+<li><strong>Copy file</strong>: the file itself goes on the clipboard, as your file manager&#39;s Copy puts it. Paste it into a folder, a chat, an e-mail, or a web page&#39;s upload box (browsers take pasted files).</li>
+<li><strong>Share...</strong>: your system&#39;s share sheet with the file (Windows 10 and 11, macOS), at any size. Linux has no standard share sheet, so Share isn&#39;t offered there: use <strong>Copy file</strong> or <strong>Show in folder</strong>.</li>
+<li><strong>Copy link</strong>: the download&#39;s address.</li>
+<li><strong>Download again</strong>: from the start (a file; videos and torrents have their own way in MDM).</li>
+<li><strong>Remove from list</strong> (the file stays) and <strong>Delete file...</strong>, which asks first: the file is deleted from your computer, which can&#39;t be undone.</li>
+</ul>
+<p><strong>Clear finished</strong> takes every finished download off the list; their files stay where they are. When MDM isn&#39;t running, the tab says so, with a button to start it.</p>
+<p>A popup can&#39;t drag a file out of the browser into another program or a web page (browsers don&#39;t let an add-on&#39;s popup carry a real file on a drag), so <strong>Copy file</strong> and <strong>Show in folder</strong> do that job.</p>
+<p>When downloads go to another MDM (a server), the list is that server&#39;s: <strong>Pause</strong>, <strong>Resume</strong>, <strong>Remove from list</strong> and <strong>Copy link</strong> work, and the buttons that need the file on this computer (open it, its folder, copy, share, delete) aren&#39;t shown; a line at the top says so.</p>
+<p>On Linux, <strong>Copy file</strong> works in X11 sessions and in Wayland sessions with XWayland (GNOME, KDE and most others have it): MDM keeps the file on the clipboard until something else is copied.</p>
+<h2 id="a-vpn-or-proxy-extension">A VPN or proxy extension</h2>
+<p>A VPN or proxy extension is a proxy for the browser only. Switch on <strong>Send downloads through this
+browser&#39;s proxy or VPN extension</strong> in the extension&#39;s toolbar popup (it&#39;s off as installed), and
+MDM downloads what it takes from the browser through the same proxy (with <strong>Options → Proxy /
+Socks → Use proxy/socks from a browser&#39;s request</strong>, on by default; see
+<a href="options.html#proxy--socks">Options</a>). Switched off, the extension reads nothing of the browser&#39;s
+proxy.</p>
+<ul>
+<li><p><strong>Firefox</strong> asks you once, at the switch, to allow the extension to read the browser&#39;s proxy;
+switching it off takes that permission back. MDM gets the proxy the browser&#39;s own request for
+the file took, including the ones a VPN extension picks for each request.</p>
+</li>
+<li><p><strong>Chrome, Edge, Brave, Opera and Vivaldi</strong> can&#39;t ask for that permission at the switch, so the
+extension has it from the install (Chrome counts it under the access to every site the extension
+already asks for, so it adds no line to the install prompt and the update asks for nothing new).
+The switch asks nothing. MDM gets the browser&#39;s effective proxy, whoever set it (a VPN or proxy
+extension, a policy, the command line): a fixed server for the download&#39;s scheme (<code>http</code>,
+<code>https</code>, <code>socks4</code>, <code>socks5</code>), unless the address is on its bypass list, or its proxy auto-config
+script (by its address or inline). With no proxy, or the system&#39;s, nothing is sent and MDM goes
+by its own Options. A QUIC proxy can&#39;t be shared.</p>
+<p>Some VPN extensions switch off every other extension that holds this permission, MDM&#39;s too
+(Chrome then shows &quot;Extension disabled by&quot; and the VPN&#39;s name). Chrome doesn&#39;t let an extension
+ask for it later, so MDM&#39;s extension can&#39;t give it up there without losing the switch above. To
+use both: run the VPN&#39;s own app instead of its extension, if it has one (MDM then goes through it
+like every other program, with nothing to set); or put the VPN&#39;s proxy in <strong>Options → Proxy /
+Socks</strong>, and switch MDM&#39;s extension back on at <code>chrome://extensions</code> (the VPN extension may
+switch it off again); or use Firefox, where the permission is asked for only at the switch.</p>
+</li>
+</ul>
+<p>In both, the proxy&#39;s login is never read: a proxy that asks for the VPN extension&#39;s own login
+can&#39;t be shared, and the download says so rather than going without it.</p>
+<h3 id="volume-of-a-site">Volume of a site</h3>
+<p>When the page has a video or a sound player, the popup shows <strong>Volume on</strong> the site above its tabs: a slider from 0 to 600%, with a mark at 100%. The page follows as you move it. The level is kept for the site and comes back on your next visits; <strong>Reset</strong> puts it back to 100%. <strong>Settings → Volume by site</strong> lists every site you changed, with <strong>Reset</strong> for each and <strong>Reset all</strong>. It works without MDM running. In a private window the level is forgotten when the browser closes.</p>
+<p>Above 100%, loud parts are held down, so a sound that is already loud gains less than a quiet one. A very loud one can still distort at high levels.</p>
+<ul>
+<li><strong>This player&#39;s sound can&#39;t be boosted</strong>: the site protects its video, or the file comes from another server that doesn&#39;t let the page read its sound. The browser would mute it, so it is left as it is. It also says so when another volume extension already has the player: switch that one off and reload the page.</li>
+<li><strong>Click anywhere on the page to start it</strong>: browsers let a page change its sound only once you clicked on it.</li>
+<li><strong>This player went silent</strong>: the page gave a boosted player a new video that can&#39;t be boosted. Click <strong>Reset</strong>, then reload the page.</li>
+<li>After the extension is updated or reloaded, pages already open play at 100% until you reload them.</li>
+</ul>
+<p>It isn&#39;t in the Safari extension.</p>
+<h3 id="qualities-in-the-popup">Qualities in the popup</h3>
+<p><strong>This page</strong> in the toolbar button&#39;s popup lists the qualities of the video playing in the tab, with the same filters and the same lines as the button&#39;s menu: it is the menu&#39;s own list, so a filter you pick in one is the filter of the other. Pick a line to download it; the button over the video says how it goes. MDM looks the video up only when you open <strong>This page</strong>, never just because the popup opened.</p>
+<h2 id="media-on-this-page">Media on this page</h2>
+<p>Some pages play a video without a link to it, and some players hide it from the download button
+too. The toolbar button lists what the page has loaded, so you can still save it:</p>
+<ul>
+<li><strong>Streams</strong>: HLS (<code>.m3u8</code>) and DASH (<code>.mpd</code>), the way most sites play long videos. Each stream
+is listed once, however many qualities its player switched between, with its qualities (<code>1080p · 720p</code>) and its length when the extension can read them. A stream whose address doesn&#39;t end in
+<code>.m3u8</code> or <code>.mpd</code>, served as plain text, is found too: when you open the list (or press the
+download button over its player) and the player plays a stream, the extension reads the first
+few kilobytes of what that player fetched to recognise it. Nothing is read until you ask.</li>
+<li><strong>Video and sound files</strong> the page played (MP4, WebM, MP3 and the like), with their size and,
+for a video, its picture size.</li>
+</ul>
+<p>Start the video first: the list fills as the page loads things, and it&#39;s emptied when the tab goes
+to another page. Each file is listed under the name it will be saved with. A file the site sends
+through a program&#39;s address (<code>stream.php</code>, <code>remote_control.php</code>, <code>videoplayback</code>, a bare number)
+has no name of its own: it&#39;s named after the page (<code>The page.mp4</code>; a title&#39;s site name at its end,
+as in <code>The page | Example</code>, is left out), or after the <code>file=</code> name in
+its address when there is one, with the type its server says it is (MP4, not PHP). With <strong>Prefix
+media file names with the page title</strong> on, a file with a name of its own is named after the page,
+then that name (<code>The page - clip.mp4</code>). Click <strong>Download</strong> beside one: a stream opens MDM&#39;s <strong>Download video from a page</strong>
+window, which reads its qualities (yt-dlp does the work); a file goes to MDM&#39;s list like any other
+download. Your cookies for its server, the page as the referrer and your browser&#39;s User-Agent go
+with it, as they do for a link you click.</p>
+<p>Pieces of a stream (its segments) are never listed. A copy-protected stream (DRM: Widevine,
+PlayReady, FairPlay, as most paid streaming services use) is listed as <strong>Protected</strong>, with no
+<strong>Download</strong> button: no tool may break that protection, and MDM doesn&#39;t try.</p>
+<p>This needs nothing more from you: the extension already sees what the browser downloads in order
+to hand downloads over. What it notes stays in the browser&#39;s memory and is forgotten when the
+browser closes.</p>
+<h2 id="images-on-this-page">Images on this page</h2>
+<p>To download a gallery, or every picture of a page, open the toolbar button&#39;s <strong>This page</strong> tab and
+click <strong>Find images</strong>. Nothing is looked for until you click it. The extension finds:</p>
+<ul>
+<li>each picture the page shows, at the largest size the page lists for it: a picture offered in
+several sizes (a <code>srcset</code>, a <code>&lt;picture&gt;</code> with its sources, <code>1x</code> and <code>2x</code>) is found once, at its
+largest, not at the size the page happens to show;</li>
+<li>the picture a page loads only when you scroll to it (its <code>data-src</code> or <code>data-srcset</code>), beside
+the placeholder it shows until then;</li>
+<li>links that go straight to a picture, such as a thumbnail linking to its full size.</li>
+</ul>
+<p>Each address is found once, in the page and in its frames, as a full address. Pictures written
+into the page itself (<code>data:</code> addresses) and those a script made (<code>blob:</code>) aren&#39;t files a server
+has, so they&#39;re left out. Background pictures set by a page&#39;s styles aren&#39;t looked for.</p>
+<p>Then choose which to send:</p>
+<ul>
+<li><strong>At least</strong> a width and a height, in pixels, to leave out icons and thumbnails. A picture whose
+size the page doesn&#39;t give (one not loaded yet, one only linked to) is kept, and the line under
+the filters says how many there are.</li>
+<li>A button for each type found (<strong>JPEG</strong>, <strong>PNG</strong>, <strong>WEBP</strong>, <strong>GIF</strong>, <strong>AVIF</strong>, <strong>SVG</strong>, ...,
+<strong>Other</strong>), with how many of each: click one to leave that type out, again to take it back. The
+type is what the address says (its file extension, or the format an image service names in it).</li>
+</ul>
+<p><strong>Send to Link grabber</strong> hands the kept ones to MDM&#39;s <strong><a href="link-grabber.html">Link grabber</a></strong>, the way
+<strong>Download all links</strong> does, with the page as their referrer and your cookies for it. Link grabber
+looks each one up for its real name and size, and you tick there the ones to download.</p>
+<h2 id="right-click-download-with-mazedownloadmanager">Right-click: Download with MazeDownloadManager</h2>
+<p>Right-click a link, a video or a sound and choose <strong>Download with MazeDownloadManager</strong>. MDM downloads it whatever its type: you asked for it, so the file types list and the excluded sites don&#39;t apply here (they only decide which downloads MDM takes over by itself). A video that plays as a stream goes to the <strong>Download video</strong> window with the stream its player loaded (HLS or DASH), as the <a href="#the-download-button-over-videos">button over videos</a> sends it, with your cookies for the stream&#39;s server and what the browser sent with the stream (its referrer and origin, else the page as the referrer).</p>
+<p>Select part of a page and right-click it for <strong>Download selected links with MazeDownloadManager</strong>, or right-click the page for <strong>Download all links with MazeDownloadManager</strong>: the links open in <strong><a href="link-grabber.html">Link grabber</a></strong>, sorted into packages, where you tick the ones you want. A page with tens of thousands of links works too: the extension sends a long list in parts, and Link grabber shows it once they are all in.</p>
+<p><strong>Download all links</strong> also sends the pictures located on the page and in its frames (its images, each at the largest size the page lists for it, as <strong><a href="#images-on-this-page">Find images</a></strong> finds them, none left out by size or type), and <strong>Download selected links</strong> those in the selection. Link grabber hides them while its <strong>Hide images located on this web page</strong> is ticked, as it is each time such a list comes: untick it to see the pictures and tick the ones you want. A link to a picture is a link and always shows, even when the same picture is also shown on the page. Background pictures set by the page&#39;s styles aren&#39;t sent.</p>
+<p>If MDM can&#39;t be reached when you choose one of these, the help page opens at the section that explains why.</p>
+<h3 id="pictures-download-image-as">Pictures: Download image as</h3>
+<p>Right-click a picture, open <strong>MazeDownloadManager</strong> and choose:</p>
+<ul>
+<li><strong>Download image</strong>: the picture as the site has it.</li>
+<li><strong>Download image as</strong> → <strong>JPG</strong>, <strong>PNG</strong>, <strong>WebP</strong>, <strong>AVIF</strong>, <strong>GIF</strong>, <strong>BMP</strong> or <strong>ICO</strong>: MDM downloads the picture, changes it to that type, and keeps only the new file. The download starts at once, without the Download File Info window.</li>
+<li><strong>Download image as</strong> → <strong>WebM video</strong> or <strong>MP4 video</strong>: a video of a moving GIF or WebP.</li>
+<li><strong>Download image as WebP</strong> (or the type you picked last), above <strong>Download image as</strong>: that type again, in one click. It shows once you&#39;ve picked a type. A type picked in a private window isn&#39;t remembered.</li>
+<li><strong>Download image as → Choices: size, quality...</strong>: a window with a preview, the type, a smaller width, the quality (JPG and AVIF), White or Black behind a see-through picture, an icon&#39;s sizes and shape, the file name and the folder. It shows how large the new file will be.</li>
+<li><strong>Copy image as PNG</strong>: puts the picture on the clipboard as PNG, see-through parts included. Nothing is downloaded.</li>
+<li><strong>Download all images as</strong> → <strong>Their own types</strong>, <strong>JPG</strong>, <strong>PNG</strong>, <strong>WebP</strong> or <strong>AVIF</strong>, also on the page itself: the page&#39;s pictures, each once, in Link grabber. Tick the ones you want there. Each is changed to that type as it comes in. When they are all done, one message says how many could not be changed and why; those stay as the site has them.</li>
+</ul>
+<p>On a picture that is also a link, these take the picture; <strong>Download with MazeDownloadManager</strong> takes what the link opens.</p>
+<p>What to expect:</p>
+<ul>
+<li>MDM reads JPG, PNG, WebP, AVIF, GIF, BMP, ICO and SVG pictures, whatever their name says. One that already is of the type you chose stays exactly as it is.</li>
+<li>JPG and BMP can&#39;t be see-through: the picture gets a white background.</li>
+<li>WebP files are saved without any loss, so they have no quality setting.</li>
+<li>An ICO file holds the picture at 16, 32, 48 and 256 pixels, whole, with clear edges. Sizes larger than the picture are left out.</li>
+<li>A moving GIF saved as WebP, or a moving WebP saved as GIF, keeps moving, with the same times and the same number of repeats. As any other picture type you get its first picture, as you do from a moving PNG or AVIF. MDM says so in the download&#39;s description.</li>
+<li><strong>WebM video</strong> and <strong>MP4 video</strong> need a moving GIF or WebP and ffmpeg. A picture that doesn&#39;t move stays as it is, and MDM says so. Without ffmpeg MDM opens its <strong>Helpers</strong> window, where you can install it; then use <strong>Redownload</strong>. A WebM stays see-through; an MP4 gets a white background and sides of an even number of pixels, 16 at least. A video plays as often as its player repeats it.</li>
+<li>A frame shown for 10 milliseconds or less counts as 100, as browsers show it.</li>
+<li><strong>Stop</strong> ends a change that takes too long, and the file stays as the site has it. The largest that can be changed are about four billion pixels, all frames together, and for a video about nine million in one frame.</li>
+<li>An SVG drawing with letters or pictures in it can&#39;t be changed, and neither can some AVIF files (made of tiles, or damaged). When MDM can&#39;t change a picture it says why and keeps the file as the site has it.</li>
+<li>A picture written into the page itself has no address to download: save it with the browser, or use <strong>Copy image as PNG</strong>.</li>
+<li><strong>Copy image as PNG</strong> works on pages with <code>https</code>, up to 30 MB: browsers let no other page put a picture on the clipboard. The page has to be in front, and browsers allow it only for a few seconds after your right-click: when it says the copy wasn&#39;t allowed, click the page and try again. In a private window, a picture from another site is asked for without your sign-in there.</li>
+<li>When your downloads go to another MDM, only <strong>Download image</strong>, <strong>Copy image as PNG</strong> and <strong>Their own types</strong> work.</li>
+</ul>
+<h3 id="pages-download-page-as">Pages: Download page as</h3>
+<p>Right-click a page, open <strong>MazeDownloadManager</strong> and choose a type under <strong>Download page as</strong>. MDM saves the page as you see it now, signed in or not, and adds it to the list as a finished download, in the folder of its category.</p>
+<ul>
+<li><strong>HTML file, everything inside</strong>: one file with the page&#39;s pictures, fonts and styles in it. It opens without the internet.</li>
+<li><strong>HTML with a folder (.zip)</strong>: the same, with the page&#39;s files beside it.</li>
+<li><strong>PDF</strong>: made on your computer by Microsoft Edge or Google Chrome, without opening a window. It can take half a minute. When neither is there, or it can&#39;t print the page, MDM saves the HTML file and says why.</li>
+<li><strong>Picture of the whole page</strong>: a PNG from the top of the page to its end. The page scrolls while its picture is taken; keep its tab in front.</li>
+<li><strong>Text (.md)</strong>: the page&#39;s words with its headings, links, lists and tables, as Markdown.</li>
+<li><strong>This page and pages it links to...</strong>: a ZIP of up to 500 pages of the same site, one asked for after the other, whose links work between them. Links that sign out, delete or buy are never followed.</li>
+<li><strong>Choices: what to keep...</strong>: a window with the type, the file name, and whether to keep pictures, fonts, video and sound, scroll down first so late pictures load, leave out cookie boxes and pop-ups, or keep only the article.</li>
+</ul>
+<p>Also in the menu:</p>
+<ul>
+<li>On selected text, <strong>Download selection as</strong> → <strong>HTML</strong> or <strong>Text (.md)</strong>.</li>
+<li>On a link, <strong>Download linked page as HTML</strong> saves the page behind it without opening it. A page that makes its text with scripts comes out nearly empty, and MDM says so: open it and save it there. When the link looks like it signs out, deletes or buys something, MDM asks first.</li>
+<li>On a page or a link, <strong>Download table as</strong> → <strong>CSV</strong> or <strong>Excel (.xlsx)</strong> saves the table under the pointer.</li>
+</ul>
+<p>What to expect:</p>
+<ul>
+<li>The saved page is a still copy. Its scripts are left out, so buttons and searches don&#39;t work, and it loads nothing from the internet. Text you typed into its forms is in it, as you see it; passwords, card numbers, one-time codes and hidden form values are left out.</li>
+<li>A save that takes more than five seconds shows a small window with <strong>Stop</strong>. For a copy of several pages, <strong>Stop</strong> keeps those already there; closing the window keeps nothing.</li>
+<li>When files couldn&#39;t be read, or a long page was cut, one message says so at the end.</li>
+<li><strong>Redownload</strong> is off for a saved page: save it from the browser again.</li>
+<li>It isn&#39;t in the Safari extension, and doesn&#39;t work when your downloads go to another MDM.</li>
+</ul>
+<h2 id="the-download-button-over-videos">The download button over videos</h2>
+<p><img src="images/help/video-button.webp" width="720" height="405" loading="lazy" alt="The Download video button over a YouTube video in Chrome">
+<em>The button over a video. Drag it where you like; it stays there.</em></p>
+<p>Point at a video on a web page and a small tab appears just outside it, above its top right corner (top left in a right-to-left language), so it never covers the picture: MDM&#39;s logo and a green <strong>Download video</strong> part, an arrow for its list and <strong>✕</strong> to hide it on this video. It wears the page&#39;s own look: dark on a dark site and light on a light one, whatever the system&#39;s setting (from what the page declares, else the colour behind the video; the system&#39;s light or dark mode only when the page says nothing), and it switches with the site&#39;s own theme switch. Its menu follows it. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<strong>1080p</strong>, <strong>4K</strong>). Click it and that quality downloads at once, with only its progress window; MDM&#39;s main window stays where it is (with <strong>Do not start downloading, only add files to the queue</strong> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn&#39;t running, yt-dlp isn&#39;t installed, the page is a playlist, or you send downloads to another MDM), a click opens the <strong>Download video from a page</strong> window, which says why and offers what to do.</p>
+<p>It takes the video you clicked: its own file when it plays one, or the stream the player loaded (HLS or DASH), else the page. A video that hasn&#39;t started yet, on a site yt-dlp doesn&#39;t read, has loaded no stream: the button then takes the stream address the page wrote for its player (an HLS or DASH playlist in its scripts or the player&#39;s attributes; the master playlist, else the best quality it names), on a page with one video, so you don&#39;t need to play it first. It only asks for addresses the page names. In a feed it takes the post the video sits in. When MDM finds nothing there (a feed that names no post, a post or a site yt-dlp can&#39;t read, such as Douyin&#39;s recommended videos), the button offers what the tab played for that video instead: the file or the stream whose length is the video&#39;s, never the next video the feed loaded meanwhile. When more than one could be it, it says <strong>Can&#39;t tell which video this is</strong> rather than guess; the toolbar button&#39;s <a href="#media-on-this-page">Media on this page</a> lists what the page loaded. Embedded players work too, and your sign-in for the site, the page that embeds the player and your browser&#39;s User-Agent go with it, so videos for members, or that play only on the site that embeds them, can be downloaded. A stream goes with what the browser sent when the player asked for it, its referrer, its origin and its cookies (a player embedded from another site may have cookies the browser keeps for that page only), and MDM sends them again with each of its playlists and pieces: a site&#39;s video server that serves its own pages&#39; players only lets MDM through as well. A video the site names (YouTube, Vimeo and the others yt-dlp reads) keeps its own title; a stream known by no title of its own (its address is only <code>playlist.m3u8</code>) is named after the page you&#39;re on, without the site&#39;s name at its end: on a page titled <code>A film | Example</code>, it&#39;s <code>A film.mp4</code>, even when the player is embedded from another site. Sound players get the button too.</p>
+<p>After a click it says what happened, in its own colour:</p>
+<ul>
+<li><strong>Added to MDM</strong> (green), with the quality: <strong>Show</strong> brings MDM&#39;s window up with that download selected.</li>
+<li><strong>Open the post to download it</strong> (amber): the video sits in a feed and can&#39;t be downloaded from there. <strong>Open post</strong> opens the post in a new tab, when the button knows it; use the button there.</li>
+<li><strong>MDM didn&#39;t answer</strong> (red): MDM isn&#39;t installed or didn&#39;t start. <strong>Get MDM</strong> opens its download page; <strong>Retry</strong> tries again.</li>
+<li><strong>Off on this site</strong> (grey): after <strong>Never on</strong> the site, or when Options keep it off there. <strong>Turn on</strong> shows it on the site again.</li>
+<li><strong>Protected video · can&#39;t be saved</strong> (grey, with a lock): a copy-protected video (DRM), which no tool may save.</li>
+</ul>
+<p>It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard&#39;s focus; <strong>Tab</strong> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system&#39;s reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). Where there&#39;s no room above the player (a player at the top of the window) or the page has its own buttons or its header bar there, it goes just under the player&#39;s bottom corner instead; only where neither fits (full screen, a player filling the window) or both would cover the page&#39;s buttons (a thumbnail between rows of links) does it sit over the video, in its top corner. There it doesn&#39;t cover the page&#39;s own buttons either: when one lies under any part of that corner (a player&#39;s feedback or settings button, a thumbnail&#39;s watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube&#39;s home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview&#39;s video. Playing or pausing the video doesn&#39;t bring it back. As installed (<strong>Button size: Automatic</strong> in Options, below), it is only its logo, its arrow and <strong>✕</strong> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube&#39;s home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page&#39;s; on a video under 360 pixels wide, or where its words wouldn&#39;t fit, it is always that round button. <strong>Full</strong> keeps its words wherever they fit; <strong>Compact</strong> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again. Over YouTube&#39;s miniplayer (the small player in a corner while you browse YouTube) it doesn&#39;t show, so it never covers the miniplayer&#39;s own buttons; it comes back as the miniplayer opens into the full player. The popup&#39;s <strong>Settings → Show the download button over YouTube&#39;s miniplayer</strong> keeps it there.</p>
+<ul>
+<li><strong>Its menu</strong> (the arrow next to it, or <strong>↓</strong> when the button has the keyboard&#39;s focus): the video&#39;s title, length and site; its filters, when the qualities differ: <strong>All</strong>, <strong>Video</strong> (the picture with its sound), <strong>Video only, no sound</strong> (the picture alone, in its own file type, for a site that serves the picture and the sound apart, such as YouTube; <strong>All</strong> leaves these out) or <strong>Audio only</strong>, and the file type (MP4, WEBM, M4A, MP3...) or the picture&#39;s codec (AV1, VP9, H.264), kept for the site; <strong>Download best</strong> first (the best of what the filters keep), then one numbered line per quality under <strong>VIDEO</strong> and <strong>AUDIO</strong>, with its file type, codec, frame rate or bitrate and size (<code>1080p</code> <code>MP4 · AV1 · 60 fps</code>, as the Download video window says it), the best one marked, and <strong>Most compatible (H.264 + AAC)</strong> beside the resolution of the one that plays everywhere (<a href="video.html#choose-the-quality">Choose the quality</a>); <strong>All qualities and subtitles...</strong>, which opens the <strong>Download video from a page</strong> window; then <strong>Put the button back in its corner</strong> (once you moved it on the site), <strong>Hide on this video</strong> (<strong>Esc</strong>), <strong>Hide the download button in full screen</strong>, <strong>Never on</strong> the site (MDM remembers the site), and <strong>Button settings...</strong>, which opens MDM&#39;s Options. The arrow keys move through it, <strong>Enter</strong> picks, <strong>Esc</strong> closes it.</li>
+<li><strong>Move it</strong>: drag it by its dots to any spot over the video, to a corner or edge, or elsewhere outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu&#39;s <strong>Put the button back in its corner</strong> brings it back to its own place outside the player, and the add-on&#39;s popup has <strong>Settings → Download button over videos → Reset</strong> for every site (its filters too).</li>
+<li><strong>Turn it off, make it smaller, or see the sites it stays off</strong>: <strong>Options → General → Customize MDM Download panels in browsers → Edit...</strong>. <strong>Button size</strong> has a <strong>80%</strong>, <strong>100%</strong> or <strong>120%</strong> scale beside it, and is <strong>Automatic</strong> as installed (round in a feed and over a small player, its words over a big one), <strong>Full</strong> (its words wherever they fit) or <strong>Compact</strong> (only MDM&#39;s logo, the arrow and <strong>✕</strong>, on every video, as on a small one); after a click it still says what happened in words. Pages already open follow a change within a few seconds, without a reload.</li>
+</ul>
+<p><img src="images/help/download-panels.webp" width="380" height="290" loading="lazy" alt="The Download panels settings: the button on or off, its size, and the sites it never shows on">
+<em>Options → General → Edit...: turn the button off, choose its size, or list sites it never shows on.</em></p>
+<p>The button follows the rest of the integration: it doesn&#39;t show when <strong>Use advanced browser integration</strong> is off or the browser is unticked.</p>
+<h2 id="keys-to-force-or-prevent-capture">Keys to force or prevent capture</h2>
+<p>Hold <strong>Alt</strong> (<strong>Option</strong> on a Mac) while clicking a link to let the browser download it instead of MDM. The extension follows the link as a plain click would, in every browser, and the browser keeps what comes of it: the link opens in the tab, so a site&#39;s bot check (Cloudflare&#39;s &quot;Just a moment...&quot;) runs there first. Without the extension in the way, Chromium browsers and Safari would save the link without opening it, which saves the check&#39;s page instead of the file; Firefox would do nothing. When the link redirects, or the page it leads to starts the download by script (&quot;your download starts in 5 seconds&quot;), that download stays with the browser too when it starts within ten seconds; the link&#39;s own address, and a download its own page starts (a bot check&#39;s page once its check is passed), within a minute. <strong>Alt</strong> with <strong>Ctrl</strong>, <strong>Shift</strong> or <strong>Cmd</strong>, and the middle button, keep their meaning (a new tab or window). <strong>Options → General → Keys...</strong> says so, and holds <strong>Also take files the browser would open</strong>.</p>
+<p>To keep a site&#39;s downloads in the browser for now, use the popup&#39;s <strong>Pause on</strong> switch (it ends when the browser closes). To keep them there for good, use the toolbar button&#39;s <strong>Never take downloads from</strong>, or add the site to <strong>Don&#39;t start downloading automatically from the following sites</strong>. To keep a file type in the browser, take it off the file types list.</p>
+<h2 id="when-mdm-isnt-running">When MDM isn&#39;t running</h2>
+<p>You don&#39;t need to start MDM first. When the browser hands over a download and MDM isn&#39;t running, the helper starts it and passes the download on.</p>
+<p>If MDM can&#39;t be reached at all (it was uninstalled, or the helper isn&#39;t registered), the download stays with the browser, so nothing is lost, and the toolbar button shows a red <strong>!</strong>. See <a href="browser-help.html">The browser and MDM aren&#39;t connected</a>, or run <strong>Options → General → Test browser integration...</strong>.</p>
+<p><img src="images/help/test-integration.webp" width="380" height="208" loading="lazy" alt="Options, General with Test browser integration...">
+<em>Test browser integration... says whether the browser reaches MDM.</em></p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-catch-browser-downloads.html">Tutorial: catch downloads from your browser →</a></li>
+<li><a href="options.html">Change which file types MDM takes →</a></li>
+<li><a href="troubleshooting.html">If the browser doesn&#39;t hand downloads over →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Languages: MazeDownloadManager</title>
+<meta name="description" content="MDM's interface comes in 87 languages: every display language Windows 11 offers, from Afrikaans to Vietnamese, including both Chinese scripts, Spanish for Spain and Mexico, French for France and">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/languages.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Languages">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/languages.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Languages</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#choosing-the-language">Choosing the language</a></li><li><a href="#changing-it-later">Changing it later</a></li><li><a href="#right-to-left-languages">Right-to-left languages</a></li><li><a href="#numbers-and-dates">Numbers and dates</a></li><li><a href="#missing-or-odd-translations">Missing or odd translations</a></li><li><a href="#help-translate">Help translate</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>MDM&#39;s interface comes in 87 languages: every display language Windows 11 offers, from Afrikaans to Vietnamese, including both Chinese scripts, Spanish for Spain and Mexico, French for France and Canada, Portuguese for Portugal and Brazil, and Serbian in Cyrillic and Latin.</p>
+<h2 id="choosing-the-language">Choosing the language</h2>
+<ul>
+<li><strong>With the setup:</strong> the setup asks for its language first, with Windows&#39; display language selected. MDM starts in the language you choose there.</li>
+<li><strong>Without the setup</strong> (a zip copy, Linux, macOS): the first start&#39;s setup window opens at its <strong>Language</strong> step: every language with its flag and its own name. Click yours and the window switches to it at once.</li>
+</ul>
+<p><img src="images/language-picker.webp" width="380" height="477" loading="lazy" alt="Choosing a language on first start"></p>
+<h2 id="changing-it-later">Changing it later</h2>
+<p>Open <strong>View → Language...</strong>. The same list as on the first start opens: every language by its flag, its own name and its English name. Type in <strong>Search</strong> to narrow the list, then double-click a language or select it and click <strong>OK</strong>. The window switches at once; there is nothing to restart.</p>
+<p><strong>Windows&#39; language</strong>, at the top, follows Windows&#39; display language. When Windows uses a language MDM doesn&#39;t have, MDM shows English.</p>
+<h2 id="right-to-left-languages">Right-to-left languages</h2>
+<p>In Arabic, Hebrew, Persian, Urdu and Uyghur the whole window is mirrored: the menus, toolbar and categories run from right to left, as Windows does for these languages. File names, addresses and folder paths keep their own direction inside translated sentences, so they stay readable.</p>
+<p><img src="images/arabic-main.webp" width="930" height="500" loading="lazy" alt="MDM in Arabic"></p>
+<h2 id="numbers-and-dates">Numbers and dates</h2>
+<p><strong>Numbers</strong> (counts, sizes, speeds, percentages and the list&#39;s columns) are written the way the interface language writes them, whatever the Windows region: German <code>10.200</code> and <code>1,50 MB</code>, French <code>10 200</code>, Hindi <code>1,00,000</code>. When your system&#39;s region is in that same language, its own way wins (Swiss German <code>10’200</code>, or a separator you set in Windows). In English, MDM writes plain digits, as IDM does (<code>10200</code>, <code>1.50 MB</code>).</p>
+<p><strong>Dates and times</strong> in the list (<strong>Last Try Date</strong>, <strong>Added</strong>) and the Scheduler follow the system&#39;s region by default (on Windows <strong>Settings → Time &amp; language → Language &amp; region → Regional format</strong>; on macOS and Linux, your language&#39;s usual way), or your own date order, clock and first day of the week in <a href="options-regional.html#dates-and-times">Options → Regional</a>. In English the list keeps IDM&#39;s own date text (<code>Oct 30 21:44:12 2026</code>), on the system&#39;s 12- or 24-hour clock (<code>Oct 30 9:44:12 PM 2026</code>).</p>
+<p>A translation longer than the English ends in <strong>...</strong> where it doesn&#39;t fit; point at it to read it whole.</p>
+<h2 id="missing-or-odd-translations">Missing or odd translations</h2>
+<p>A text that hasn&#39;t been translated yet shows in English. Most translations were written by machine and are waiting for a native speaker to check them, so some wording may sound wrong.</p>
+<h2 id="help-translate">Help translate</h2>
+<p>Native speakers are very welcome to check and improve a language.</p>
+<p>The easiest way is in your browser, on <a href="https://hosted.weblate.org/projects/mister-download-manager/">Weblate</a>: pick your language and go through the texts that aren&#39;t approved yet, with the notes on where each one appears. A machine translation shows there as <em>Translated</em>, waiting for review; a translation a person checked shows as <em>Approved</em>. A text you change comes back to the app by itself. Approving a machine translation without changing it is kept on Weblate but doesn&#39;t reach the app&#39;s files yet. The rules below hold there too, and Weblate warns when a <code>{name}</code> slot or the <code>&amp;</code> letter goes missing.</p>
+<p>You can also edit the files directly. Each language has its own catalog in the repository: <code>i18n/&lt;code&gt;.tsv</code>, for example <code>i18n/de.tsv</code> for German or <code>i18n/pt-br.tsv</code> for Portuguese (Brazil). The codes are listed in <code>i18n/languages.tsv</code>. Each catalog is a text file with one row per text, in three columns separated by tabs:</p>
+<pre><code>context	source	translation
+</code></pre>
+<ul>
+<li><strong>source</strong> is the English text; leave it as it is. Change only <strong>translation</strong>.</li>
+<li>A row with a <code>#, machine</code> line above it was translated by machine. When you have checked it (and corrected it if needed), delete that <code>#, machine</code> line. From then on the row is yours: machine translation never replaces it, and a check on every pull request makes sure no change drops it or marks it machine again.</li>
+<li>Lines starting with <code>#.</code> are notes for translators: where the text appears and what it means.</li>
+<li>Keep <code>{name}</code> slots, such as <code>{n}</code> or <code>{file}</code>, exactly as they are. You can move them within the sentence.</li>
+<li><code>&amp;</code> marks the keyboard letter of a menu item or button. Keep one <code>&amp;</code> before a letter of your translation.</li>
+<li><code>tools/i18n/glossary.tsv</code> explains the key terms (download, queue, category, connection, resume…). Translate each one the same way everywhere, the way Windows says it in your language. <code>i18n/style/&lt;code&gt;.md</code> is each language&#39;s style guide: how it writes commands, questions and labels, and the terms reviewers settled.</li>
+</ul>
+<p>To send your changes:</p>
+<ul>
+<li>Open a pull request on <a href="https://github.com/anefzaoui/misterdownloadmanager">GitHub</a> with the edited catalog (run <code>python tools/i18n/po.py export</code> first: it updates Weblate&#39;s copy, <code>i18n/po/&lt;code&gt;.po</code>), or</li>
+<li><a href="https://github.com/imaz444/MazeDownloadManager/issues">open an issue</a> describing what should change, if you&#39;d rather not edit the file.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="options.html">Options →</a></li>
+<li><a href="getting-started.html">Getting started →</a></li>
+<li><a href="troubleshooting.html#reporting-a-problem">Report a problem with a translation →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

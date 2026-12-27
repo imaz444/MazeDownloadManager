@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I download only some files of a torrent?: MazeDownloadManager</title>
+<meta name="description" content="When Add torrent shows the torrent's files, untick the folders and files you don't want, then click Download Now. Selected shows how many files and how much data you picked. Already added?">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-torrent-some-files.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I download only some files of a torrent?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-torrent-some-files.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I download only some files of a torrent?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#find-files-by-name">Find files by name</a></li><li><a href="#change-the-files-later">Change the files later</a></li><li><a href="#a-magnet-link-takes-a-long-time">A magnet link takes a long time</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>When <strong>Add torrent</strong> shows the torrent&#39;s files, untick the folders and files you don&#39;t want, then click <strong>Download Now</strong>. <strong>Selected</strong> shows how many files and how much data you picked. Already added? Right-click the torrent → <strong>Torrent</strong> → <strong>Files...</strong> and untick files there, or set them to <strong>Skip</strong>.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open the torrent: click <strong>Add Torrent</strong> on the toolbar to choose a <code>.torrent</code> file, or click the arrow next to it and choose <strong>Add magnet link...</strong>. A magnet link clicked in the browser opens the same window.</li>
+<li><strong>Add torrent</strong> shows the files as a folder tree. A magnet link first gets the file list from other peers, usually within seconds.</li>
+<li>Untick the files and folders you don&#39;t want. <strong>Select none</strong> unticks them all, so you can tick only the few you want.</li>
+<li>Check <strong>Save to</strong>, then click <strong>Download Now</strong>.</li>
+</ol>
+<p><img src="images/help/howto-torrent-files.webp" width="600" height="537" loading="lazy" alt="Add torrent with the file tree, Select none and Selected ringed">
+<em>Untick what you don&#39;t want; Selected adds up what is left.</em></p>
+<p>Unticked files are not made in the folder at all.</p>
+<h2 id="find-files-by-name">Find files by name</h2>
+<p>The search box over the files finds them by name or by pattern: <code>*.srt</code> finds every subtitle file, <code>*.mkv *.mp4</code> finds both kinds, and <code>*.mkv !*sample*</code> finds the videos but not the samples. While a search shows only some files, <strong>Select all</strong> and <strong>Select none</strong> become <strong>Select these</strong> and <strong>Leave these out</strong>.</p>
+<p>To leave the same files out of every torrent (a <code>.lnk</code> or <code>.exe</code> next to a video, for example), <strong>Excluded names...</strong> next to <strong>Select none</strong> keeps a list of names that start unticked.</p>
+<h2 id="change-the-files-later">Change the files later</h2>
+<p>Right-click the torrent in the list → <strong>Torrent</strong> → <strong>Files...</strong> (or open its progress window&#39;s <strong>Files</strong> tab). Tick a file to download it, or untick it to stop. You can also right-click files there and choose a priority: <strong>Maximum</strong>, <strong>High</strong>, <strong>Normal</strong> or <strong>Skip</strong>. <strong>Skip</strong> is the same as unticking.</p>
+<h2 id="a-magnet-link-takes-a-long-time">A magnet link takes a long time</h2>
+<p>A magnet link has to find peers before it knows its files. <strong>Add torrent</strong> shows how many peers it found and how many answered. After 30 seconds without an answer, it says what may be in the way, such as a firewall, a VPN or a network that blocks BitTorrent. See <a href="troubleshooting.html#a-magnet-link-takes-a-long-time">A magnet link takes a long time</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="torrents.html#add-a-torrent">Torrents: adding, finding files, priorities →</a></li>
+<li><a href="guide-stop-seeding.html">How do I stop MDM from seeding after a torrent finishes? →</a></li>
+<li><a href="guide-torrent-firewall.html">Why does Windows Firewall ask about MDM when a torrent starts? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

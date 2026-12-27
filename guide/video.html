@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video downloads: MazeDownloadManager</title>
+<meta name="description" content="MDM downloads videos from their web pages: YouTube, Vimeo, Dailymotion, Twitch, TikTok, X, Instagram, Facebook, Reddit, SoundCloud and well over a thousand other sites. yt-dlp, an open-source program">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/video.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Video downloads">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/video.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Video downloads</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#start-a-video-download">Start a video download</a></li><li><a href="#yt-dlp-and-ffmpeg">yt-dlp and ffmpeg</a></li><li><a href="#choose-the-quality">Choose the quality</a></li><li><a href="#mp4-or-mkv">MP4 or MKV</a></li><li><a href="#how-a-video-comes-down">How a video comes down</a></li><li><a href="#the-sounds-language">The sound&#39;s language</a></li><li><a href="#a-cover-for-the-sound">A cover for the sound</a></li><li><a href="#subtitles">Subtitles</a></li><li><a href="#chapters">Chapters</a></li><li><a href="#download-only-a-part">Download only a part</a></li><li><a href="#playlists-and-channels">Playlists and channels</a></li><li><a href="#speed-limits">Speed limits</a></li><li><a href="#through-a-vpns-adapter">Through a VPN&#39;s adapter</a></li><li><a href="#sites-that-want-you-signed-in">Sites that want you signed in</a></li><li><a href="#when-a-video-server-cant-be-reached">When a video server can&#39;t be reached</a></li><li><a href="#which-browser-a-look-up-asks-as">Which browser a look-up asks as</a></li><li><a href="#if-a-video-wont-download">If a video won&#39;t download</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>MDM downloads videos from their web pages: YouTube, Vimeo, Dailymotion, Twitch, TikTok, X, Instagram, Facebook, Reddit, SoundCloud and well over a thousand other sites. <strong>yt-dlp</strong>, an open-source program whose community keeps it working as sites change, finds the video on the page; MDM&#39;s own downloader then brings it in, the way it downloads any file.</p>
+<h2 id="start-a-video-download">Start a video download</h2>
+<p>With the browser extension, open the menu on <strong>Download video</strong> and choose a video quality or
+an audio format.</p>
+<p>When <strong>Options → Downloads → Show start download dialog</strong> is on, MDM opens its video window
+with that choice already selected. Check <strong>Save to</strong> and <strong>File name</strong>, then click <strong>Download Now</strong>
+to start, or <strong>Later</strong> to queue it without starting. <strong>Cancel</strong> closes the window without adding
+a download.</p>
+<p>With the setting off, MDM adds the choice directly, starting it or leaving it queued according
+to your download settings. <strong>All qualities and subtitles...</strong> opens the full video window so
+you can choose a quality and subtitles there.</p>
+<ul>
+<li>Give the video&#39;s page address to <strong>Add URL</strong> (<strong>Ctrl+N</strong>). MDM recognises video pages and opens the video window, already looking the page up.</li>
+<li>Or choose <strong>Tasks → Download video from a page...</strong>, paste the address into <strong>Page address</strong> and click <strong>Look up</strong>.</li>
+</ul>
+<p>Any other page address that turns out to be a web page, not a file, is offered to the video window too. On a site yt-dlp has no reader of its own for, the video is the one the page says it is about, when it names one (in what it tells search engines and link previews: its JSON-LD, <code>og:video</code> or <code>twitter:player</code>), rather than the first player written in its HTML, and the file is named as the page names it.</p>
+<ol>
+<li><img src="images/help/video-lookup.webp" width="500" height="108" loading="lazy" alt="Download video from a page, with the Page address box and Look up">
+<em>Paste the page&#39;s address and click Look up.</em></li>
+<li><img src="images/help/video-qualities.webp" width="500" height="523" loading="lazy" alt="The video window after Look up: the qualities with their sizes, Save to, File name and Subtitles">
+<em>Pick a quality, then Download Now.</em></li>
+<li><img src="images/help/video-progress.webp" width="546" height="470" loading="lazy" alt="A video&#39;s progress window while yt-dlp brings it in">
+<em>It downloads like any other file, in its own row and window.</em></li>
+</ol>
+<h2 id="yt-dlp-and-ffmpeg">yt-dlp and ffmpeg</h2>
+<p>MDM offers its two helpers on its first start, and again the first time they are needed. It
+downloads them from their official releases with its own downloader, so a cut connection
+resumes, and uses your proxy settings:</p>
+<ul>
+<li><strong>yt-dlp</strong> (about 23 MB) looks the page up and finds where the video and its sound come from; MDM downloads them (<a href="#how-a-video-comes-down">How a video comes down</a>). The first time, click <strong>Install yt-dlp</strong>. MDM checks the download against the signature yt-dlp&#39;s developers publish before it uses it.</li>
+<li><strong>ffmpeg</strong> (about 7 MB) joins a video and its sound when a site keeps them apart, which most sites do for the higher qualities, and turns the sound into an MP3, Opus or FLAC file. On Windows it comes with MDM: the installer and the zips bring the build for their processor, and MDM puts it in place at its first start, so a video needs no ffmpeg download (only yt-dlp&#39;s). Elsewhere, or if that copy is missing, click <strong>Install ffmpeg</strong> when MDM offers it. MDM installs only a build its maintainers checked: the download must match the SHA-256 in MDM&#39;s own list of builds, which carries MDM&#39;s signature. When that list can&#39;t be downloaded or checked, MDM says so and installs nothing; you can still choose your own ffmpeg in <strong>Helpers...</strong>. The copy the installer brought passes the same check, against the list that MDM version was released with, and is updated like a downloaded one; an ffmpeg you chose, or one already there, is left as it is.</li>
+<li><strong>Each processor gets its own build:</strong> yt-dlp&#39;s for x64, ARM64 and 32-bit Windows and for Linux on ARM, and ffmpeg&#39;s for x64, ARM64 and 32-bit Windows, for Linux on x64 and ARM64 (one build for every distribution) and for macOS 11 and later on Intel and Apple silicon. MDM&#39;s ffmpeg is a slim build of its own (<a href="https://github.com/anefzaoui/mdm-ffmpeg">mdm-ffmpeg</a>), made from ffmpeg&#39;s source with only what MDM uses, and tested with every video feature on each processor before a release.</li>
+</ul>
+<p>You can install them ahead of time too: in <strong>Helpers...</strong>, a helper that isn&#39;t there yet says <em>Not installed yet</em>, and <strong>Install yt-dlp</strong>, <strong>Install ffmpeg</strong> or <strong>Install gallery-dl</strong> in its row downloads MDM&#39;s own copy, checked the same way, and keeps it up to date from then on. Where MDM has no copy for your system, the button is greyed out and the row says what to do instead.</p>
+<p>Both are kept in a <code>tools</code> folder in MDM&#39;s data folder. For YouTube, yt-dlp also needs a JavaScript runtime, which MDM can download too: see <a href="#javascript-runtime">A JavaScript runtime for YouTube</a>.</p>
+<p><a id="helper-updates"></a></p>
+<h3 id="keeping-them-up-to-date">Keeping them up to date</h3>
+<p>Sites change all the time, and a newer yt-dlp is usually what makes a page that stopped working download again. So MDM keeps its own copies of yt-dlp, gallery-dl, ffmpeg and Node.js up to date by itself:</p>
+<ul>
+<li><strong>When:</strong> a few seconds after MDM starts, then again while it runs: yt-dlp and gallery-dl at most every 6 hours, Node.js once a day, ffmpeg once a week (a newer ffmpeg comes when MDM&#39;s list of checked builds names one, usually with a new version of MDM). MDM remembers when it last asked, so starting it many times doesn&#39;t ask again.</li>
+<li><strong>How:</strong> each new version is downloaded and checked exactly as the first install was (yt-dlp&#39;s, gallery-dl&#39;s and Node.js&#39;s signed checksum lists, MDM&#39;s signed list of ffmpeg builds), never an older one, and installed beside the one in use.</li>
+<li><strong>When it switches:</strong> only while no download, look-up or other run is using that helper. A video downloading when the new yt-dlp arrives finishes with the one it started with; the new one is used from the moment the last download using it ends.</li>
+<li><strong>The previous version stays</strong>, so you can go back to it. Older ones are removed.</li>
+<li><strong>A video that fails</strong> with an error that usually means yt-dlp is out of date for the site (<em>Unable to extract</em>, <em>Unsupported URL</em>, YouTube&#39;s <em>Sign in to confirm you&#39;re not a bot</em>, <em>HTTP Error 403</em>, a failed signature or <em>n challenge</em>, <em>Requested format is not available</em>), or a gallery whose gallery-dl reports an unexpected error: MDM looks for a newer version at once, installs it if there is one, and tries that download again with it, once. Its log says so. If there is none, the error stands as before.</li>
+<li><strong>A check that fails</strong> (no connection, GitHub busy) is tried again an hour later. It is written in MDM&#39;s log, never shown as an error.</li>
+</ul>
+<p>In <strong>Helpers...</strong>, each of MDM&#39;s own copies says how it stands: <em>Up to date</em>, <em>Version X available</em>, <em>Updated to X</em>, or <em>Version X is ready: used once its downloads end</em>. <strong>Update</strong> gets the newest version of that one now, <strong>Go back to X</strong> uses the previous version again (automatic updates then wait for a version newer than the one you left; <strong>Update</strong> brings it back), and <strong>Check for updates</strong> checks them all. Untick <strong>Keep MDM&#39;s helpers up to date automatically</strong> to update only when you ask. While the connection is metered (a phone&#39;s hotspot or a capped plan, as Windows, or NetworkManager on Linux, marks it), the automatic checks wait for another network; tick <strong>Also on a metered connection</strong> to have them go on there too. <strong>Update</strong>, <strong>Check for updates</strong> and the check a failing video makes go on any connection. Programs you chose with <strong>Use another program...</strong>, and your system&#39;s copies, say <em>Updated by you</em>: MDM leaves them to you.</p>
+<p>On the command line, <code>update-helpers</code> checks and updates them all and prints their versions (<a href="command-line.html">Command line</a>).</p>
+<h3 id="use-your-own-copies">Use your own copies</h3>
+<p>On Linux and macOS, MDM finds yt-dlp, ffmpeg and gallery-dl on your <code>PATH</code> and in the usual package-manager folders, including Homebrew&#39;s. A program you selected yourself takes priority, followed by MDM&#39;s own installed copy. The system copy is used when neither is present, and your package manager keeps it up to date: MDM never downloads over it on its own. If your distribution&#39;s yt-dlp or ffmpeg is old, <strong>Use MDM&#39;s own copy</strong> in Helpers downloads MDM&#39;s, which keeps itself current and is used from then on. In a Flatpak, ffmpeg comes with its runtime and MDM offers no copy of its own.</p>
+<p>Already have yt-dlp or ffmpeg for another program? Use those instead of a second copy: in <strong>Download video from a page</strong>, click <strong>Helpers...</strong>, then <strong>Use another program...</strong> beside yt-dlp or ffmpeg, and choose the program. MDM runs it once to check that it is that program, and uses it from then on, the command line too. MDM doesn&#39;t update a program you chose: keep it up to date yourself (yt-dlp: <code>yt-dlp -U</code>, or your package manager). <strong>Use MDM&#39;s own copy</strong> goes back to the one MDM downloads and checks.</p>
+<p><img src="images/help/video-helpers.webp" width="498" height="432" loading="lazy" alt="The Helpers window: yt-dlp, ffmpeg and gallery-dl, each with Use another program... and its Install button, and the JavaScript runtime for YouTube">
+<em>Helpers...: use your own yt-dlp or ffmpeg instead.</em></p>
+<p><a id="javascript-runtime"></a></p>
+<h3 id="a-javascript-runtime-for-youtube">A JavaScript runtime for YouTube</h3>
+<p>YouTube hides most of a video&#39;s qualities behind small puzzles that yt-dlp solves with a JavaScript runtime: <strong>Node.js</strong>, <strong>Deno</strong>, <strong>QuickJS</strong> or <strong>Bun</strong>. Without one, a look-up is slow, the list is short (sometimes only the sound and a low quality) or it fails with <em>Requested format is not available</em>, and MDM says so: <em>YouTube needs a JavaScript runtime to list its video qualities</em>. Other sites don&#39;t need one.</p>
+<p>The quickest way is MDM&#39;s own copy of Node.js: click <strong>Install Node.js</strong> beside that message, or, in <strong>Helpers...</strong>, <strong>Install Node.js</strong> in the <strong>JavaScript runtime (for YouTube)</strong> row. The first start&#39;s setup offers it too, in its <strong>Video helpers</strong> step, when your computer has no runtime. MDM downloads Node.js&#39;s newest long-term support (LTS) build for your system and processor from <a href="https://nodejs.org">nodejs.org</a> with its own downloader (about 40 MB on Windows, 60 MB on Linux and macOS; Windows x64, ARM64 and 32-bit, Linux x64 and ARM64, macOS), checks the release&#39;s checksum list against the signing keys of Node.js&#39;s releasers and the download against that list before it uses it, keeps only the <code>node</code> program in the <code>tools</code> folder beside yt-dlp and ffmpeg, and from then on tells yt-dlp to use it. It keeps it up to date the way it keeps yt-dlp&#39;s (<a href="#helper-updates">Keeping them up to date</a>), never with an older version. 32-bit Windows gets the newest LTS line Node.js still builds for it, 22, which Node.js supports until April 2027; after that MDM has no Node.js for 32-bit Windows, and a runtime of your own (<strong>Use another program...</strong>) is needed there. MDM never installs a Node.js older than the LTS line current when that MDM was made, whatever nodejs.org&#39;s list says. The video is looked up again by itself once Node.js is in.</p>
+<p>Already have one? Then nothing needs downloading: a runtime on your computer comes first. MDM finds Deno, Node.js (22 or newer, also one installed with nvm), QuickJS and Bun by itself, in the order yt-dlp prefers them, and passes over one too old for yt-dlp (Node.js 20, say) or a Node.js whose line has reached its end of life on nodejs.org&#39;s schedule (then MDM&#39;s own is used, which it keeps on a supported release). A supported Node.js of your computer&#39;s is used as it is: you or your package manager keep it up to date. Helpers says which one yt-dlp uses and where it is: <em>Node.js 24.11.0, your system&#39;s, nothing to download</em>. To use another one, a portable copy or one that isn&#39;t on the <code>PATH</code>, click <strong>Use another program...</strong> in that row and choose its program (<code>node.exe</code>, <code>deno.exe</code>, <code>qjs.exe</code>, <code>bun.exe</code>): MDM asks it for its version first and refuses one yt-dlp can&#39;t use. <strong>Use MDM&#39;s own copy</strong> goes back to the one MDM finds or downloads. (Choosing your own runtime was <a href="https://github.com/YairDies">YairDies</a>&#39; idea.)</p>
+<p>Earlier versions of MDM installed Deno. That copy keeps working until MDM&#39;s Node.js is in place (the next update check brings it, or <strong>Use MDM&#39;s own copy</strong>); then yt-dlp switches to Node.js and MDM removes its own Deno, once no download is using it. A Deno you installed yourself is never touched, nor MDM&#39;s own once you chose it with <strong>Use another program...</strong>. While MDM asks the runtimes on your computer for their versions, Helpers says <em>Looking for a JavaScript runtime on this computer...</em>.</p>
+<p>If you&#39;d rather install one yourself, any of them works; then look the video up again. If MDM still says so, the new program&#39;s folder isn&#39;t on the <code>PATH</code> MDM started with (Windows&#39; installers add it for programs started after them): quit MDM (<strong>Tasks → Exit</strong>) and start it again.</p>
+<ul>
+<li><strong>Windows</strong>: <code>winget install DenoLand.Deno</code>, or <code>winget install OpenJS.NodeJS.LTS</code>. The installers on <a href="https://deno.com">deno.com</a> and <a href="https://nodejs.org">nodejs.org</a> work too.</li>
+<li><strong>Ubuntu and Debian</strong>: <code>sudo apt install nodejs</code></li>
+<li><strong>Fedora</strong>: <code>sudo dnf install nodejs</code></li>
+<li><strong>Arch</strong>: <code>sudo pacman -S nodejs</code>, or <code>sudo pacman -S deno</code></li>
+<li><strong>macOS</strong>: <code>brew install deno</code>, or <code>brew install node</code></li>
+<li><strong>Any system</strong>, Deno for your user alone: <code>curl -fsSL https://deno.land/install.sh | sh</code> (on Windows, in PowerShell: <code>irm https://deno.land/install.ps1 | iex</code>)</li>
+</ul>
+<p>A distribution&#39;s yt-dlp can also be too old for YouTube: if the list stays short, click <strong>Use MDM&#39;s own copy</strong> beside yt-dlp in <strong>Helpers...</strong>. A yt-dlp older than 2025.11.12 can&#39;t be told of a runtime at all; MDM then leaves the runtime out rather than stop the look-up.</p>
+<h2 id="choose-the-quality">Choose the quality</h2>
+<ol>
+<li>Wait for the list. It shows each quality with its size, best first, then the sound alone:<ul>
+<li>A video&#39;s line says its resolution, the file it makes, its picture&#39;s codec, its frame rate and whether it is HDR: <code>2160p MP4 · AV1 · 60 fps · HDR</code>. MP4 is only the file: what&#39;s inside it can be AV1, VP9 or H.264, and the codec says which, the very one that downloads (should the site no longer offer that stream, MDM takes the nearest of the same codec and resolution first). A resolution that comes in several (AV1, VP9 and H.264, HDR and SDR) has a line for each: AV1 makes the smallest file, H.264 plays on the most devices, and an HDR video looks washed out on a screen without HDR. <code>SDR</code> is said only beside an HDR line of the same resolution.</li>
+<li><strong>Most compatible (H.264 + AAC)</strong>, second in the list: the best H.264 video the site has (YouTube&#39;s usually go up to 1080p) with AAC sound (in stereo when the site has it beside surround), in an MP4 that Premiere Pro and other editors, older TVs and most phones open as it is. YouTube&#39;s best qualities are AV1 or VP9 with Opus sound, which some of them can&#39;t read. The line says its resolution: <code>Most compatible (H.264 + AAC) · 1080p</code>. MDM picks those streams, it doesn&#39;t convert anything: when the site has no H.264 video with AAC sound the line isn&#39;t there, and when the best line already is that, it isn&#39;t listed twice.</li>
+<li>The size is that of exactly what downloads, the video and its sound. A size with <code>~</code> before it (<code>~532 MB</code>) is only an estimate: the site didn&#39;t say the size, so it comes from the stream&#39;s bitrate and length.</li>
+<li><strong>Audio only, original</strong>: the site&#39;s own file, not converted, once for each type the site has it in (WebM with Opus inside, M4A), the best first. The best sound there is, in the smallest file.</li>
+<li><strong>Audio only MP3</strong> at its best variable bitrate (VBR) and at 320, 256, 192 and 128 kbps, for players that only take MP3.</li>
+<li><strong>Audio only OPUS</strong>: an <code>.opus</code> file. When the site&#39;s sound is Opus already (YouTube&#39;s usually is), it&#39;s only moved into that file, not converted, so nothing is lost.</li>
+<li><strong>Audio only FLAC</strong>: a lossless <code>.flac</code> file, for a library or a program that wants FLAC. It can&#39;t add quality: the site&#39;s sound is already compressed with losses, and FLAC keeps it exactly as it came, in a file several times bigger. The window says so when you choose it.</li>
+</ul>
+</li>
+<li>Pick one. Without ffmpeg, only the qualities that come with their sound are listed, and no MP3, Opus or FLAC (ffmpeg makes them).</li>
+<li>Check <strong>Save to</strong> (the Video category&#39;s folder by default) and <strong>File name</strong>, which comes from the video&#39;s title. A long title is shortened, at the end of a word, so that the files saved beside the video while it downloads fit the system&#39;s limit on a path&#39;s length; a name you type is kept as you typed it. The box after it is the file type: the quality&#39;s own (MP4), or <strong>MKV</strong> (see <a href="#container">MP4 or MKV</a>).</li>
+<li>When the video&#39;s sound comes in several languages, choose one in <strong>Sound</strong> (see <a href="#sound-language">The sound&#39;s language</a>). Choose <strong>Subtitles</strong> if you want them (see below). <strong>Embed chapters</strong> is ticked: see <a href="#chapters">Chapters</a>. To keep only a stretch of it, tick <strong>Only a part</strong>: see <a href="#part">Download only a part</a>. For a sound alone, <strong>Put the video&#39;s thumbnail in the audio file as its cover</strong> is ticked: see <a href="#cover">A cover for the sound</a>.</li>
+<li>Click <strong>Download Now</strong>, or <strong>Later</strong> to add it to the list without starting.</li>
+</ol>
+<p>The video then downloads like any other file, with its own row in the list and its progress window.</p>
+<p><a id="container"></a></p>
+<h2 id="mp4-or-mkv">MP4 or MKV</h2>
+<p>The box after <strong>File name</strong> chooses the file a video is saved in:</p>
+<ul>
+<li><strong>MP4</strong>, the default: the picture and the sound joined into an MP4, which plays on the most devices, editors and TVs. A quality that comes as one file (a WebM, say) is kept as the site has it.</li>
+<li><strong>MKV</strong>: every stream copied into an MKV as it comes, whatever its codec: the picture, the sound, and the subtitles you put into the video as text tracks of their own. Nothing is encoded again, so nothing is lost, and a quality that comes as one file goes into an MKV too. VLC, MPV, MPC-HC, Kodi and most TVs and media servers play MKV.</li>
+</ul>
+<p>It needs ffmpeg, which moves the streams into the file; without it the box is greyed. A sound alone (<strong>Audio only</strong>) and <strong>Subtitles only</strong> keep their own files, and the box shows their type, greyed. The last choice is kept for the next video, a playlist&#39;s videos, and the qualities the browser&#39;s video button downloads. On the command line it is <code>video-get --container mkv</code> (<a href="command-line.html">Command line</a>).</p>
+<p>A live stream recorded until you stop it is still saved as an MP4.</p>
+<h2 id="how-a-video-comes-down">How a video comes down</h2>
+<p>yt-dlp looks the page up and picks the quality&#39;s video and sound. MDM&#39;s own downloader then brings each of them in, one after the other, the way it downloads any file:</p>
+<ul>
+<li><strong>Over several connections</strong>: as many as <strong>Options → Connection</strong> gives a file. The progress window&#39;s connections table shows each one, and the segment map shows the video and then its sound.</li>
+<li><strong>A stream sent in many small pieces</strong> (HLS, DASH, as most sites other than YouTube send theirs) comes down that many pieces at once, each kept on disk as it arrives, then joined in order into one file, as yt-dlp joins them. Pieces encrypted with AES-128 are decrypted with the key the stream&#39;s playlist names. When their addresses expire, MDM asks yt-dlp for the stream&#39;s new list and carries on with the pieces still missing.</li>
+<li><strong>Under your speed limits</strong>: the <strong>Speed Limiter</strong>&#39;s, the video&#39;s own (its progress window&#39;s <strong>Speed Limiter</strong> tab), and the limit for all downloads together. A change applies at once.</li>
+<li><strong>Paused and resumed</strong> like a file, also after quitting MDM: it carries on from the bytes already saved.</li>
+<li><strong>When an address stops working</strong>: a video&#39;s addresses are signed and expire after a few hours (YouTube&#39;s after six). MDM asks yt-dlp for a fresh one for the same quality and carries on from where it stopped.</li>
+</ul>
+<p>Then yt-dlp does what it does after a download: it joins the video and its sound with ffmpeg into one MP4, saves or embeds the subtitles, puts the chapters into the file, and converts the sound for an MP3, Opus or FLAC choice.</p>
+<p>YouTube serves each connection&#39;s long requests slowly, so MDM asks for the video in pieces of 10 MB at most, as yt-dlp does, and several at once.</p>
+<p>Some videos yt-dlp still downloads by itself, over its own connection, and the progress window says so:</p>
+<ul>
+<li>a live stream still being recorded (<a href="#recording-a-live-stream">Recording a live stream</a>);</li>
+<li>a stream sent over RTMP, RTSP, MMS or FTP;</li>
+<li>the rare streams in pieces of other kinds (Adobe&#39;s HDS, Microsoft&#39;s Smooth Streaming), and one whose key the site hands yt-dlp directly.</li>
+</ul>
+<p>For those, a new speed limit starts the download again with it, from where it was (<a href="#speed-limits">Speed limits</a>); a live stream that is recording takes it the next time it starts.</p>
+<p><a id="recording-a-live-stream"></a></p>
+<h3 id="recording-a-live-stream">Recording a live stream</h3>
+<p>A live stream, a broadcast still going on, is recorded by yt-dlp with ffmpeg into an unfinished file, so MDM can&#39;t know its length. While it records, the progress window says <strong>Recording...</strong>, and <strong>Downloaded</strong> and <strong>Transfer rate</strong> follow the size of what has been recorded so far.</p>
+<ul>
+<li><strong>Recording... shows from the moment the recorder opens its file</strong>, once it has connected to the stream (a few seconds after the download starts; until then the window says <strong>Connecting...</strong>; a stream that can&#39;t be reached never gets there). <strong>Downloaded</strong> shows what has reached the disk, and the recorder writes it in blocks of 256 KB, so it stays at 0 KB until the first block is written (that can take a while on a stream of low bitrate), then grows block by block. <strong>Stop and save</strong> before the first block keeps nothing yet: the download is left stopped, with its empty file, for <strong>Resume</strong> to record anew. An empty unfinished file an earlier run left is removed when the recording starts again (it holds nothing), so a resumed recording shows <strong>Recording...</strong> from the same moment.</li>
+<li><strong>Stop and save</strong> is what the progress window&#39;s pause button reads for a live stream that is recording. It, <strong>Stop</strong> and <strong>Stop All</strong> in the list (toolbar and menus), a queue&#39;s stop (by hand, at its scheduled stop time, or through the API) and the phone page&#39;s pause all end the recording and keep it. MDM makes the recording an MP4 itself, as yt-dlp does when a live stream ends: the streams are copied as they are, nothing is converted. The window says <strong>Saving...</strong> meanwhile, and the download is then <strong>Complete</strong>, as when a live stream ends by itself: the queue goes on and the completion notice and actions run.</li>
+<li><strong>The last moments may be missing:</strong> at most the last 1 MiB the recorder hadn&#39;t written yet. That is a few seconds of video, and up to about a minute for a stream with sound only.</li>
+<li><strong>If the MP4 can&#39;t be made</strong>, the recording is kept as an MPEG-TS file (<code>.ts</code>), which most players open. If that can&#39;t be done either, the download says so and the unfinished file stays as it is.</li>
+<li><strong>The recording is removed only when the MP4 holds all of it</strong>: as long as the recording to within a second, its picture and its sound each too (ffprobe&#39;s durations; without them, at least 90 % of the recording&#39;s size). A shorter MP4 is kept with the recording beside it, as <code>My stream (recording 1).ts</code>, and the download&#39;s log says why (if the recording can&#39;t be renamed, the log says so: it stays as the unfinished file).</li>
+<li><strong>A live stream that ends by itself</strong> while MDM records it is made an MP4 the same way, with the same check: yt-dlp is told to leave its recording as it is, and MDM makes the MP4 of it (when it has ffmpeg and the recording is the MPEG-TS yt-dlp made). From the moment yt-dlp says the recording is finished, the window says <strong>Saving...</strong> (only a moment when there is no MP4 to make), and a Stop waits for it: the download is then <strong>Complete</strong>. The recording goes only when the MP4 holds all of it, it is kept beside a shorter one, and if no MP4 can be made it is the download&#39;s <code>.ts</code> file (<code>My stream (recording 1).ts</code> when <code>My stream.ts</code> is taken). Subtitles asked to go inside the video are saved beside it instead, and no chapters are added: the recording isn&#39;t changed once it is made.</li>
+<li><strong>MP3, Opus or FLAC of a live stream:</strong> the sound is saved as asked, and the recording it was made of stays beside it, as <code>My stream (recording 1).ts</code>.</li>
+<li><strong>A picture and a sound yt-dlp joined itself</strong> once the stream ended stay beside the video, as yt-dlp left them, when the video doesn&#39;t hold all of both; otherwise they go.</li>
+<li><strong>A recording yt-dlp finished but MDM didn&#39;t make an MP4 of</strong> (a try that failed just after, or MDM closed meanwhile) is still MPEG-TS under the MP4&#39;s name. Before the download starts again, MDM makes it an MP4 with the same check (the list says <strong>Merging</strong> meanwhile, and a Stop waits for it, then stops the download before anything else runs): when the MP4 holds all of it, it is the download. Otherwise the recording is kept as <code>My stream (recording 1).ts</code> and the download starts over. Without MDM&#39;s ffmpeg it is set aside the same way. The same goes for a normal video in pieces (HLS) MDM&#39;s engine left as MPEG-TS in <code>My video.mp4</code> when yt-dlp failed or was stopped while it fixed it up.</li>
+<li><strong>A recording in several parts</strong> (a picture and a sound part yt-dlp left apart) is made one MP4 with all of them. If they can&#39;t be joined, the download says so and every part stays as it is.</li>
+<li><strong>Cancel</strong> in the progress window only stops the download: the recording stays in its unfinished file. So does reaching a <a href="queues-and-scheduler.html#download-limits">download limit</a>, which counts a recording as it grows and stops it as it stops other downloads. <strong>Resume</strong>, or MDM starting the download again by itself (after a network adapter change or the download limit, or a queue that starts when MDM opens), records the stream anew. It first sets the earlier recording aside, next to it, as <code>My stream (recording 1).ts</code> (then <code>(recording 2)</code>, and so on), so nothing is recorded over; so it does when the stream has ended meanwhile and the download goes on as a normal video. (An unfinished MPEG-TS file yt-dlp downloads directly, without its resume state, is taken for a recording the same way: it starts over, what it had kept aside.) If that file can&#39;t be set aside, MDM doesn&#39;t record over it and says so.</li>
+<li>These kept recordings aren&#39;t the download&#39;s own files: <strong>Delete</strong> with its files leaves them.</li>
+<li>Closing MDM while a live stream records, or while it saves one, stops it without saving: the recording stays in its unfinished file (a half-made MP4 is left as <code>&lt;name&gt;.temp.mp4</code>, which <strong>Delete</strong> with its files removes), and it is set aside when the download starts again. The command line (<code>mazedownloadmanager-cli</code>) doesn&#39;t save a live stream this way.</li>
+<li>A live stream saved by a queue&#39;s stop counts as complete, so a daily queue doesn&#39;t start it again the next day.</li>
+</ul>
+<p><a id="sound-language"></a></p>
+<h2 id="the-sounds-language">The sound&#39;s language</h2>
+<p>More and more videos come with their sound in several languages: the one they were made in, the original, and others dubbed (YouTube&#39;s dubbed and automatically dubbed tracks, for one). When the site names each track&#39;s language, <strong>Download video</strong> has a <strong>Sound</strong> list under <strong>File name</strong>, the original first and marked: <code>English, original</code>, then <code>Deutsch · German</code>, <code>Español · Spanish</code>... (each language in its own words, and in English when that differs). A video in one language has no such list and looks as before.</p>
+<ul>
+<li><strong>The qualities follow it.</strong> Every line in the list is then in that language: a video line joins its picture with that language&#39;s sound and its size is theirs, and <strong>Audio only</strong> (as the site has it), <strong>MP3</strong>, <strong>Opus</strong> and <strong>FLAC</strong> take that language&#39;s sound. A video line whose file carries another language&#39;s sound (YouTube&#39;s 360p in one file) isn&#39;t offered for a dubbed language; without ffmpeg, which joins a picture and a sound, only the sound in that language is.</li>
+<li><strong>One sound track per file.</strong> The file has the language chosen, never two.</li>
+<li><strong>For every video and playlist</strong>: <strong>Options → Regional → Videos&#39; sound</strong> chooses one language, which every video looked up starts on when it has it (in <strong>Download video</strong>, where you can still choose another, and in the button over a video) and which every video of a playlist downloads with. A video without that language comes with its original sound. <strong>Each video&#39;s original</strong>, the default, keeps every video in the language it was made in.</li>
+<li><strong>The button over a video</strong> says the language of each line&#39;s sound in its menu, and its <strong>Audio</strong> tab has each other language&#39;s sound as the site has it too.</li>
+<li>If the site no longer offers that language when the download starts, the video comes with its original sound.</li>
+</ul>
+<p><a id="cover"></a></p>
+<h2 id="a-cover-for-the-sound">A cover for the sound</h2>
+<p>A sound saved alone has no picture, so music players show an empty square. With <strong>Put the video&#39;s thumbnail in the audio file as its cover</strong> ticked in <strong>Download video</strong> (under <strong>Embed chapters</strong>), the picture the site shows for that video becomes the file&#39;s cover once it is saved.</p>
+<ul>
+<li>It is ticked to begin with, and stays as you leave it for the next video. It applies to a playlist&#39;s sound too.</li>
+<li><strong>Which files</strong>: an M4A as the site has it (<strong>Audio only, original M4A</strong>), and an MP3, Opus or FLAC. A WebM (<strong>Audio only, original WEBM</strong>, YouTube&#39;s Opus as it comes) can&#39;t hold a cover: choose M4A or Opus instead. Videos are saved as they are.</li>
+<li><strong>How</strong>: MDM brings the picture in with its own connections (your proxy and network adapter, as every download), from where the site says that video&#39;s picture is, nothing from anywhere else. ffmpeg puts it into the file as its cover (Opus files as the picture comment music players read in them), copying the sound as it is: nothing is encoded again. A WebP picture is made a JPEG first.</li>
+<li><strong>It needs ffmpeg.</strong> Without it, or when the picture can&#39;t be had, the file is saved as before, without a cover, and the download&#39;s log says why.</li>
+</ul>
+<h2 id="subtitles">Subtitles</h2>
+<p>When the video has subtitles, the <strong>Subtitles</strong> list offers them: the uploader&#39;s own languages first (and <strong>All the uploader&#39;s</strong> when there are several), then the site&#39;s automatic captions, marked <em>automatic</em>. Of those, only the ones in the language spoken and their translations into English and your interface language are listed; sites like YouTube offer a machine translation into every language they know.</p>
+<p><img src="images/help/video-subtitles.webp" width="500" height="100" loading="lazy" alt="The Subtitles list of the video window, with Put them into the video">
+<em>Choose the subtitles; tick Put them into the video to keep them inside the file.</em></p>
+<ul>
+<li>Saved beside the video, they get its name and the language: <code>My video.fr.srt</code>. Players such as VLC and MPV pick them up on their own. With ffmpeg they&#39;re always SRT; without it, the site&#39;s own format (often WebVTT, <code>.vtt</code>).</li>
+<li><strong>Put them into the video</strong> puts them inside the file instead, as tracks you switch on in the player. It needs ffmpeg, and an MP4 or MKV video. A live stream&#39;s recording keeps them beside it (<a href="#recording-a-live-stream">Recording a live stream</a>).</li>
+<li>A sound-only choice (<strong>Audio only</strong>, MP3, Opus, FLAC) has no subtitles.</li>
+<li><strong>Subtitles only</strong>, the last line of the qualities when the video has subtitles, saves only the subtitles you choose in <strong>Subtitles</strong>, without the video: <code>My video.fr.srt</code>, named as the video would be (see <a href="#subtitles-only">Only the subtitles</a>).</li>
+</ul>
+<p>MDM offers the same choice again for the next video when it has that language. A playlist has the same row, applied to every one of its videos (<a href="#playlists-and-channels">Playlists and channels</a>).</p>
+<p><a id="subtitles-only"></a></p>
+<h3 id="only-the-subtitles">Only the subtitles</h3>
+<p>To keep a video&#39;s subtitles without the video (to read them, translate them, or add them to a copy you already have), choose <strong>Subtitles only</strong>, after the <strong>Audio only</strong> lines, then the language in <strong>Subtitles</strong>: the uploader&#39;s own, <strong>All the uploader&#39;s</strong>, or the site&#39;s automatic captions. <strong>Download Now</strong> stays greyed until a language is chosen.</p>
+<ul>
+<li>Only the subtitle files are saved, as they would be beside the video: SRT with ffmpeg, the site&#39;s own format (often WebVTT, <code>.vtt</code>) without it. The video and its sound aren&#39;t downloaded.</li>
+<li>The download&#39;s row is the first subtitle file; the others are saved beside it.</li>
+<li><strong>Put them into the video</strong>, <strong>Only a part</strong> and the chapters are greyed: there is no video.</li>
+<li>If the site refuses them, MDM asks once more after 20 seconds, as for a video; if none comes, the download fails and says so.</li>
+</ul>
+<h3 id="subtitles-the-pages-own-player-shows">Subtitles the page&#39;s own player shows</h3>
+<p>Many sites play their subtitles from files of their own (<code>.vtt</code>, <code>.srt</code>, <code>.ass</code>, <code>.ttml</code>) that yt-dlp doesn&#39;t know of. The browser add-on notes the subtitle tracks the page&#39;s player declares and the subtitle files it loads (not the picture strips some players use for previews), and offers them in the <strong>Subtitles</strong> list too, by their name and language, and in the <strong>Download video</strong> button&#39;s menu, where <strong>None</strong> downloads the video without them. The one you choose is saved beside the video as SRT when ffmpeg is there (a name already taken gets a number, a file you had is never replaced), and put into the video with <strong>Put them into the video</strong> (MP4, MKV or WebM). Subtitles of an address on your computer or your local network are only taken from a page that is there too.</p>
+<p>A site may refuse subtitles when it&#39;s asked too often: YouTube does, most of all for its translated captions. The video is saved all the same. MDM asks for the subtitles once more after 20 seconds, and if they still don&#39;t come, the <strong>Download complete</strong> window and the download&#39;s log say which ones are missing and why. Try them again later. When subtitles meant to go inside the video only come on that second try, they&#39;re saved beside it instead.</p>
+<h2 id="chapters">Chapters</h2>
+<p>Many videos are split into chapters on their page: YouTube&#39;s list under the player, with a title and a start time for each part. With <strong>Embed chapters</strong> ticked, under <strong>Subtitles</strong>, they go into the video file, so players such as VLC, MPV, MPC-HC and Windows&#39; Media Player list them and skip from one to the next.</p>
+<ul>
+<li>It&#39;s ticked to begin with, and stays as you leave it for the next video.</li>
+<li>It needs ffmpeg, which writes them. A video without chapters is saved as it is.</li>
+<li>They go into a video (MP4, MKV, WebM) and into the sound as the site has it (<strong>Audio only, original</strong>), not into an MP3, Opus or FLAC file, nor into a live stream&#39;s recording.</li>
+<li>The command line (<code>video-get</code>) puts them in too, whenever ffmpeg is there.</li>
+</ul>
+<p>With <strong>Split into chapters</strong> ticked (beside <strong>Embed chapters</strong>, or under it in a long language), the video is also split into individual chapter files (<code>&lt;filename&gt; - &lt;NN&gt; - &lt;chapter name&gt;.&lt;ext&gt;</code>, or <code>&lt;filename&gt; - &lt;NN&gt;.&lt;ext&gt;</code> when untitled). The whole video is kept too.</p>
+<ul>
+<li>It needs ffmpeg, and stays as you leave it for the next video.</li>
+<li>Splitting uses stream copy without re-encoding, so it runs losslessly and near-instantly. Each cut lands on a keyframe, so a chapter can start a second or a few early (yt-dlp&#39;s <code>--force-keyframes-at-cuts</code> makes it exact, but re-encodes, so MDM does not turn it on by default).</li>
+<li>A video without chapters or with a single chapter is saved as a single file without splitting.</li>
+<li>A chapter&#39;s title is shortened to fit the system&#39;s limits on file names and paths; in a very deep folder a chapter is named by its number alone.</li>
+<li>It isn&#39;t offered with <strong>Only a part</strong>: a part has no chapters.</li>
+<li>The command line&#39;s <code>video-get</code> and <code>playlist-get</code> support it via <code>--split-chapters</code>.</li>
+<li>Deleting the download along with its files cleans up its split chapter files too, while preserving unrelated files in the same folder.</li>
+</ul>
+<p><a id="part"></a></p>
+<h2 id="download-only-a-part">Download only a part</h2>
+<p>To save only a stretch of a video or of a sound (a scene, a song from a long mix, a few minutes of a podcast), tick <strong>Only a part</strong> on the <strong>Part</strong> row, under <strong>Subtitles</strong>, and type where it starts and where it ends.</p>
+<p><img src="images/help/video-part.webp" width="500" height="120" loading="lazy" alt="The Part row of the video window: Only a part ticked, from 1:30 to 4:10, a quick cut, the part&#39;s size beside it">
+<em>Only from 1:30 to 4:10, cut quickly; a part has no subtitles or chapters.</em></p>
+<ul>
+<li><strong>Times</strong> are typed as <code>1:30</code> (a minute and a half), <code>1:02:03</code> (an hour, two minutes and three seconds) or in seconds (<code>90</code>). The boxes start at the whole video, from 0:00 to its end; <strong>Up</strong> and <strong>Down</strong> move a time by a second, <strong>Page Up</strong> and <strong>Page Down</strong> by ten. A box turns red while its time can&#39;t be (it isn&#39;t a time, the end comes before the start, it&#39;s past the video&#39;s end, or the part is the whole video), and <strong>Download Now</strong> says why.</li>
+<li><strong>Quick cut, at keyframes</strong>, the first choice: the picture and the sound are copied as they are, nothing is encoded again, so it&#39;s fast and loses nothing. A picture can only start cleanly at a keyframe, so the part starts at the last one before your start: a few seconds early at most, never late. A sound alone in an M4A starts where you say; in a WebM (Opus) at the last seek point before it, which can be ten seconds early.</li>
+<li><strong>Exact cut, encoded again</strong>: the part starts and ends where you said. ffmpeg encodes it again (H.264 and AAC in an MP4, VP9 and Opus in a WebM, the sound alone in its own format), which takes about as long as encoding that many minutes takes on your computer, and the picture may lose a little.</li>
+<li><strong>The size</strong> beside the times is an estimate: the part&#39;s share of the whole.</li>
+<li><strong>File name</strong> says the part: <code>My video (1m30s-4m10s).mp4</code>. A name you type is kept as you typed it.</li>
+<li><strong>No subtitles and no chapters</strong> go with a part: they&#39;d be the whole video&#39;s, at the whole video&#39;s times. <strong>Subtitles</strong> and <strong>Embed chapters</strong> are greyed while <strong>Only a part</strong> is ticked.</li>
+<li>It needs <strong>ffmpeg</strong>, which cuts the part, and a video whose length the site says (not a live stream). A playlist&#39;s videos are downloaded whole.</li>
+<li><strong>From the browser</strong>: the menu of the <strong>Download video</strong> button over a video has <strong>Download a part from here...</strong>. It opens this window with <strong>Only a part</strong> ticked and its start where the video is playing.</li>
+</ul>
+<p>How a part comes down: yt-dlp&#39;s ffmpeg finds the part in each stream by the stream&#39;s own index (an MP4&#39;s or a WebM&#39;s, an HLS stream&#39;s playlist) and reads only that part, never the whole file. What it reads comes in through MDM&#39;s own connections, in requests of a MB at most, several at once: a part comes about as fast as a whole video would (YouTube sends one long request at about the video&#39;s own pace), under your speed limits (a change applies at once), and through your proxy or network adapter. The progress window shows what has come against the part&#39;s estimated size. Paused and resumed, a part starts again from its beginning: ffmpeg can&#39;t go on from the middle of a cut. A stream sent another way (a DASH manifest, RTMP) is read by ffmpeg itself.</p>
+<h2 id="playlists-and-channels">Playlists and channels</h2>
+<p>Paste the address of a playlist (<code>youtube.com/playlist?list=…</code>) or a channel&#39;s videos (<code>youtube.com/@name/videos</code>) and click <strong>Look up</strong>. Instead of one video&#39;s qualities, the window lists the list&#39;s videos, each with its length.</p>
+<p><img src="images/help/video-playlist.webp" width="500" height="574" loading="lazy" alt="The video window listing a playlist&#39;s videos, each with its length and a box to tick, and one quality for all">
+<em>A playlist: every video ticked, one quality for all.</em></p>
+<ul>
+<li>A playlist is listed whole, as its videos come in: the line above the list says how far it is (&quot;Listing the videos: 1,200 of 6,000&quot;). <strong>Stop listing</strong> keeps the ones listed so far, and <strong>List the rest</strong> carries on from there. If the site stops answering part-way (YouTube may, when it&#39;s asked too often), the window says after how many videos and why, and <strong>List the rest</strong> tries again from there.</li>
+<li>A channel is listed 50 videos at a time, newest first. <strong>Load more</strong> lists the next 50.</li>
+<li>Every video starts ticked. Untick the ones you don&#39;t want, or use <strong>Select all</strong> and <strong>Select none</strong>. Private and deleted videos are greyed out and can&#39;t be ticked.</li>
+<li><strong>The sound&#39;s language</strong>: every video of the list downloads with <strong>Options → Regional → Videos&#39; sound</strong>&#39;s language when it has it, else its original (<a href="#sound-language">The sound&#39;s language</a>).</li>
+<li><strong>Quality</strong> applies to every video: <strong>Best quality</strong>, <strong>Most compatible (H.264 + AAC)</strong> (each video&#39;s best H.264 picture with AAC sound; a video that has none isn&#39;t downloaded), <strong>Up to</strong> a height (each video at that height, or the nearest below it), <strong>Audio only, original</strong>, <strong>Audio only MP3</strong>, <strong>Audio only OPUS</strong> or <strong>Audio only FLAC</strong>. Without ffmpeg, only the qualities that come with their sound are offered, and no MP3, Opus or FLAC. The box after it saves every video as an MP4 or an <strong>MKV</strong> (<a href="#container">MP4 or MKV</a>).</li>
+<li>The videos go into a folder named after the list, inside <strong>Save to</strong>, each under its own title, or under the name <strong>File names</strong> makes for it (see <a href="#playlist-file-names">A playlist&#39;s file names</a>).</li>
+<li><strong>Subtitles</strong> applies to every video, as for a single one (<a href="#subtitles">Subtitles</a>): saved beside each video, or put into it with <strong>Put them into the video</strong> (ffmpeg). The videos aren&#39;t looked up one by one, so the list offers <strong>All the uploader&#39;s</strong>, the language you chose last time, your interface language and English, each from the uploader or the site&#39;s automatic captions. A video that doesn&#39;t have the language chosen is saved without subtitles. A sound-only quality has none.</li>
+</ul>
+<p><strong>Download Now</strong> adds each video as its own download and starts the main queue, which runs as many at once as you set in the <a href="queues-and-scheduler.html">Scheduler</a> (<strong>Download N files at the same time</strong>). <strong>Later</strong> adds them without starting. Adding more than 500 at once asks first.</p>
+<p>MDM lists at most 20,000 videos of one list.</p>
+<p><a id="playlist-file-names"></a></p>
+<h3 id="a-playlists-file-names">A playlist&#39;s file names</h3>
+<p><strong>File names</strong>, under <strong>Quality</strong>, is the template each video&#39;s file is named with. It starts as <code>{title}</code>, the video&#39;s title alone, and stays as you last used it. Type any text between these fields, or add one with <strong>Add a field</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{number}</code></td>
+<td>The video&#39;s number in the list, with leading zeros so the files sort in order: <code>01</code>…<code>12</code> for a list of 12, <code>001</code>…<code>120</code> for 120</td>
+</tr>
+<tr>
+<td><code>{title}</code></td>
+<td>Its title</td>
+</tr>
+<tr>
+<td><code>{channel}</code></td>
+<td>Its channel or uploader</td>
+</tr>
+<tr>
+<td><code>{date}</code></td>
+<td>The day it was uploaded, <code>2026-12-06</code></td>
+</tr>
+<tr>
+<td><code>{id}</code></td>
+<td>Its id on the site</td>
+</tr>
+</tbody></table></div>
+<p>The line under the box shows the first ticked video&#39;s file name. For example, <code>{number} - {title}</code> gives <code>01 - Segmented downloads, explained.mp4</code>, and <code>{channel} - {date} - {title}</code> gives <code>Video Lab - 2026-11-02 - Segmented downloads, explained.mp4</code>.</p>
+<ul>
+<li>The fields are what the site lists with the playlist, without looking each video up. A field it doesn&#39;t list for a video is left out with the text that joins it: <code>{channel} - {date} - {title}</code> without a date gives <code>Video Lab - Segmented downloads, explained.mp4</code>. YouTube&#39;s playlists and channels don&#39;t list upload dates.</li>
+<li>Names are cleaned as every name a site gives is: characters Windows doesn&#39;t allow become <code>_</code>, a name too long for its folder is shortened, and a name already taken gets a number, <code>(1)</code>.</li>
+</ul>
+<p>A page address that points at one video inside a playlist or a mix (for example <code>watch?v=…&amp;list=…</code>) downloads that one video, never the whole list.</p>
+<h2 id="speed-limits">Speed limits</h2>
+<p>Videos keep to the <a href="connections-and-speed.html#speed-limiter">Speed Limiter</a>: the limit for one file, a video&#39;s own limit (the <strong>Speed Limiter</strong> tab of its progress window), and the limit for all downloads together, which they share with every other download. MDM&#39;s own downloader brings them in, so a change applies at once, as for a file.</p>
+<p>A video yt-dlp downloads by itself (<a href="#how-a-video-comes-down">How a video comes down</a>) takes a limit only as it starts: when you turn the limiter on or off, change its settings or the video&#39;s own limit, MDM stops it and starts it again with the new limit, and it goes on from where it was (the log says &quot;Stopped: the speed limit changed; starting again with it&quot;). A live stream that is recording is the exception: restarting it would cut the recording, so it keeps recording and takes the limit the next time it starts. Under the limit for all downloads, such videos share it evenly: when another starts, the ones running with more than their share start again with it; when one ends, the others keep theirs. A gallery&#39;s pictures that MDM brings in follow a change at once; what gallery-dl still fetches itself starts again with the new limit, skipping the files already saved. Other changes (torrents taking more or less of the limit for all downloads, <strong>Only while I&#39;m using the computer</strong>) apply to the next one that starts.</p>
+<h2 id="through-a-vpns-adapter">Through a VPN&#39;s adapter</h2>
+<p>With <strong>Options → Proxy / Socks → <a href="options-proxy.html#network-adapter">Network adapter</a></strong> set, video downloads go through that adapter too, with the same kill switch as other downloads. MDM&#39;s own downloader opens its connections through the adapter as for any file; for yt-dlp&#39;s look-ups (and what it downloads itself, with the ffmpeg it starts) MDM hands it a proxy of its own on this computer, and opens every connection through the adapter, looking the names up with the DNS you chose in <strong>Options → Connection</strong> (without an adapter, yt-dlp uses the system&#39;s DNS). When the adapter disconnects, the video download stops, and it starts again when the adapter is back. Formats sent over RTMP, RTSP, MMS or FTP can&#39;t go through it and are refused.</p>
+<h2 id="sites-that-want-you-signed-in">Sites that want you signed in</h2>
+<p>Some videos play only for a signed-in viewer: a member&#39;s or a private video, an age-restricted
+one. And YouTube sometimes asks any viewer from a network it doubts (a VPN, a shared or
+cloud address) to &quot;Sign in to confirm you&#39;re not a bot&quot;. yt-dlp then needs your browser&#39;s
+cookies, the small files that keep you signed in.</p>
+<ul>
+<li><strong>The Download video button over the video</strong> passes that page&#39;s cookies, from the window and
+profile you&#39;re in (a private window, a Firefox container), for the look-up and the download,
+so you&#39;re signed in as you are in the browser. Nothing to set up. Each cookie goes with the
+domain the browser keeps it for, so a sign-in on YouTube Music (music.youtube.com) or
+YouTube&#39;s mobile site reaches <a href="http://www.youtube.com">www.youtube.com</a> too.</li>
+<li><strong>A pasted address</strong> (Add URL, Download video from a page, a playlist): choose your browser in
+<strong>Options → Sites Logins → Cookies for video sites</strong>. yt-dlp then reads that browser&#39;s cookies
+on this computer for every video it looks up or downloads. When the extension passed the
+page&#39;s own cookies, those are used instead: they are that page&#39;s and that session&#39;s.</li>
+<li><strong>A spare account, in a profile of its own</strong>: you don&#39;t have to lend yt-dlp your main
+account. Make a second profile in your browser, sign in to the site there with a spare
+account, and put that profile in <strong>Profile</strong> (its name, or its folder with <strong>...</strong>). yt-dlp
+reads that profile&#39;s cookies only. yt-dlp&#39;s developers advise this too: a site may limit an
+account it sees used by a program.</li>
+<li><strong>A cookie file</strong> (no browser signed in on this computer, or a browser yt-dlp can&#39;t read):
+export your cookies with a browser add-on that saves a <code>cookies.txt</code> (the Netscape format) or a
+JSON list, then choose <strong>From a file</strong> in <strong>Options → Sites Logins → Cookies for video sites</strong>
+and pick that file with <strong>...</strong>. See <a href="#a-cookie-file">A cookie file</a>.</li>
+</ul>
+<p>Signed in, YouTube sometimes refuses what it gives a visitor: its servers answer the video with
+<em>HTTP Error 403: Forbidden</em>, or the look-up with its bot check, where a private window plays it.
+When YouTube refuses a video anyone may watch that way, MDM looks it up once more without your
+cookies, as a private window would, and the download&#39;s log says so. A private, members&#39; or
+age-restricted video keeps them.</p>
+<p><img src="images/help/options-logins.webp" width="430" height="531" loading="lazy" alt="Options, Sites Logins: Cookies for video sites, From browser: Firefox">
+<em>Cookies for video sites: off, a browser and its profile, or a cookie file.</em></p>
+<p>Sign in to the site in that browser first. MDM never logs or shows the cookies; the download&#39;s
+log names only the browser they came from.</p>
+<h3 id="a-cookie-file">A cookie file</h3>
+<p><strong>From a file</strong> uses a cookie file you exported yourself, for every video MDM looks up or
+downloads without the page&#39;s own cookies from the extension (a pasted address, a playlist):</p>
+<ul>
+<li>It reads the Netscape <code>cookies.txt</code> format (curl&#39;s and yt-dlp&#39;s, with its <code>#HttpOnly_</code> lines)
+and the JSON lists cookie add-ons export (a list of cookies with <code>domain</code>, <code>name</code> and <code>value</code>).
+Expired cookies are left out.</li>
+<li>Each video&#39;s site gets that site&#39;s cookies only (a YouTube video, those of youtube.com and
+its hosts), never another site&#39;s.</li>
+<li>MDM only reads the file: it never changes, moves or uploads it. It reads it again for each
+look-up and download, so a newer export is used from the next one on, without restarting.</li>
+<li>yt-dlp gets a copy of the site&#39;s cookies in MDM&#39;s own data folder, readable by you only, and
+the copy is deleted when the look-up or the download ends.</li>
+<li>A video from a browser&#39;s private window never uses it, as with <strong>From browser</strong>.</li>
+</ul>
+<p>Cookies never leave your computer: MDM sends them only to the video&#39;s own site, as your browser
+would.</p>
+<h3 id="which-browsers">Which browsers</h3>
+<p><strong>From browser</strong> lists the browsers yt-dlp reads: Firefox, Chrome, Edge, Brave, Opera, Vivaldi,
+Chromium and Whale, and Safari on macOS. <strong>Profile</strong> is optional: a profile&#39;s name (<code>Profile 1</code>)
+or its folder; empty, the profile used last.</p>
+<ul>
+<li><strong>Firefox</strong> works on every system. If you signed in only moments ago with Firefox open, close
+it once so it writes the sign-in to its files.</li>
+<li><strong>Chrome, Edge and Brave on Windows</strong> lock their cookies to themselves (Chrome 127 and later,
+&quot;app-bound encryption&quot;), and yt-dlp can&#39;t read them while the browser is open either. The
+window says so; choose Firefox, or use the button over the video, which works with any
+browser.</li>
+<li><strong>On Linux</strong>, Chrome-family browsers keep the key to their cookies in the system&#39;s keyring
+(GNOME Keyring, KWallet); yt-dlp asks it, so it must be unlocked.</li>
+<li><strong>Another browser built on Chromium</strong> (Helium, Thorium, ungoogled-chromium...): choose
+<strong>Chromium</strong> and that browser&#39;s profile folder (its <code>Default</code> folder, or <code>Profile 1</code>...;
+under <code>~/.config</code> on Linux, <code>%LOCALAPPDATA%</code> on Windows). yt-dlp reads the folder, but a browser that keeps its
+key under its own name in the keyring, or locks its cookies as Chrome does, can&#39;t be read
+this way: use its extension&#39;s button.</li>
+</ul>
+<h2 id="when-a-video-server-cant-be-reached">When a video server can&#39;t be reached</h2>
+<p>Some sites, YouTube among them, send each viewer to a nearby video server, sometimes one inside the internet provider&#39;s own network. If that server can&#39;t be reached from your connection, a browser quietly switches to another one, but yt-dlp on its own would give up. Before each video download MDM checks the servers in the video&#39;s links and, if one doesn&#39;t answer, switches to the next one the site lists. The download&#39;s log says when this happens.</p>
+<p><a id="user-agent"></a></p>
+<h2 id="which-browser-a-look-up-asks-as">Which browser a look-up asks as</h2>
+<p>Sites answer each browser with the page made for it, and some answer an old browser, or a phone&#39;s, with a page yt-dlp can&#39;t read (TikTok&#39;s &quot;Video not available, status code 0&quot;). So when MDM looks a video up:</p>
+<ol>
+<li>It asks as before. From the browser extension, that is as your browser. From MDM&#39;s phone browser, it asks as a computer, never as the phone: yt-dlp reads the pages computers get. Otherwise it asks as the browser that last worked for that site, or as yt-dlp itself.</li>
+<li>If the site answers in a way another browser can fix (a refused or unexpected page, TikTok&#39;s &quot;status code 0&quot;), MDM asks again as each of today&#39;s Chrome and Firefox, newest first, then as yt-dlp itself, within the look-up&#39;s usual time. Sign-ins, private, removed or region-locked videos are never retried: no browser changes those.</li>
+<li>The one that worked is remembered for that site and asked as first the next time. It&#39;s forgotten when it stops working.</li>
+</ol>
+<p>The page&#39;s address and cookies go with every try, and the video&#39;s own download asks as the look-up did. The list of browsers comes with MDM. At most once a day, and only when a video is looked up, MDM fetches the current one from its repository (<a href="https://github.com/anefzaoui/misterdownloadmanager/blob/main/data/user-agents.json"><code>data/user-agents.json</code></a>), without cookies, and checks every entry. If it can&#39;t, it keeps the one it has. MDM&#39;s log says which browser each look-up asked as.</p>
+<h3 id="how-the-list-is-tested">How the list is tested</h3>
+<p>The list only holds browsers proven to work on real videos. Every day a workflow in MDM&#39;s repository (<a href="https://github.com/anefzaoui/misterdownloadmanager/blob/main/.github/workflows/user-agents.yml"><code>user-agents.yml</code></a>, run by <a href="https://github.com/anefzaoui/misterdownloadmanager/blob/main/tools/useragents/update.py"><code>tools/useragents/update.py</code></a>):</p>
+<ol>
+<li>Takes today&#39;s Chrome and Firefox, for Windows and macOS, from the browsers&#39; own release feeds, plus the ones the list holds now.</li>
+<li>Looks up six test videos as each of them: two on TikTok, two on YouTube and two on Instagram, famous videos that have been up for years, from the sites&#39; own accounts where they have them (<a href="https://github.com/anefzaoui/misterdownloadmanager/blob/main/tools/useragents/videos.json"><code>tools/useragents/videos.json</code></a> says why each was chosen). A look-up reads the video&#39;s details the way MDM does, and never downloads it.</li>
+<li>Does this with every yt-dlp MDM runs: Windows&#39;, macOS&#39; and Linux&#39;s builds, and the one inside the Android app, under the same kind of Python the phone has. The Android one runs on a Linux computer, not on a phone.</li>
+<li>Looks each video up as yt-dlp itself first. When that fails too (the site turns away the test&#39;s data-centre computers, wants a sign-in, or the video is gone), the video says nothing about any browser that day. A browser is dropped only when it fails where yt-dlp itself worked. Each failure is tried once more after a pause, and look-ups are a few seconds apart, one environment at a time.</li>
+<li>Publishes a browser only if it passed every video, on every one of those environments. When a new release fails, the one before it stays. The file records, for each browser, the day it was tested and the environments and videos it passed.</li>
+</ol>
+<p>When fewer than two browsers pass, or two or more environments couldn&#39;t tell anything, the list stays as it was, and the workflow says so in a tracking issue (label <code>user-agents</code>). It says so too when a test video looks removed two days in a row, so that someone replaces it.</p>
+<p>A new list isn&#39;t published by the workflow itself: it pushes it to a <code>user-agents/&lt;day&gt;</code> branch and posts the day&#39;s results and a link in the tracking issue. A maintainer checks it and opens the pull request; the list on <code>main</code> changes only through that reviewed pull request. The file is rewritten only when the browsers that pass change, so on most days nothing is proposed.</p>
+<p>To replace a test video: pick a public video that has been up for years, check that yt-dlp finds it (<code>python tools/useragents/update.py probe --env check --yt-dlp &lt;yt-dlp&gt; --js-runtime node --videos-only</code>), change its entry in <code>videos.json</code> (its site, id, address, why it was chosen and the day it was checked), keep two per site in the same order, and say why in the pull request.</p>
+<h2 id="if-a-video-wont-download">If a video won&#39;t download</h2>
+<ul>
+<li>Hover over the download&#39;s <strong>Status</strong>, or open its progress window, to read yt-dlp&#39;s message.</li>
+<li><strong>No video this can download on that page</strong> means yt-dlp found nothing on the page. Check that the address is the video&#39;s own page.</li>
+<li><strong>This video needs you to be signed in</strong>, or the site wants you signed in: see <a href="#sites-that-want-you-signed-in">Sites that want you signed in</a>.</li>
+<li>Sites change often, and a newer yt-dlp usually fixes it. MDM keeps its own yt-dlp up to date by itself, and when a download fails in a way that usually means yt-dlp is out of date, it looks for a newer one at once and tries again (<a href="#helper-updates">Keeping them up to date</a>). To check right now: <strong>Helpers...</strong> → <strong>Check for updates</strong>. If you chose your own yt-dlp in Helpers, update it yourself (<code>yt-dlp -U</code>, or your package manager).</li>
+<li><strong>The path is too long for Windows</strong> (or <strong>the file name is too long</strong>) means the folder and the file name together, with the files saved beside the video while it downloads, are longer than the system allows: 259 characters on Windows unless long paths are turned on there, 255 a name (255 bytes on Linux and macOS). MDM shortens a title by itself, so this comes from a name you typed or a very deep <strong>Save to</strong> folder: add the video again with a shorter name, or a folder nearer the top of the drive.</li>
+<li>Videos protected with DRM (most paid streaming services) can&#39;t be downloaded, and MDM doesn&#39;t try. The browser extension&#39;s <a href="browser-integration.html#media-on-this-page">Media on this page</a> shows such a stream as <strong>Protected</strong> and doesn&#39;t send it.</li>
+<li>A page whose video the window can&#39;t find: play the video in your browser, then use the extension&#39;s <a href="browser-integration.html#media-on-this-page">Media on this page</a> to send the stream the page loaded.</li>
+<li>Downloading may be against some sites&#39; terms. Checking that is up to you.</li>
+<li>Still stuck? Use <strong>Help → Report a problem</strong> and include the page address.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-video-from-page.html">Tutorial: download a video from a page →</a></li>
+<li><a href="torrents.html">Torrents →</a></li>
+<li><a href="troubleshooting.html">Troubleshooting →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

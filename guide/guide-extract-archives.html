@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I make MDM extract ZIP and RAR files by itself?: MazeDownloadManager</title>
+<meta name="description" content="Open Options → Archives and tick Extract archives when their download completes. Every archive MDM downloads (ZIP, 7z, RAR, tar, gz, xz) is then extracted as soon as it is in, a split archive once">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-extract-archives.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I make MDM extract ZIP and RAR files by itself?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-extract-archives.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I make MDM extract ZIP and RAR files by itself?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#archives-with-a-password">Archives with a password</a></li><li><a href="#is-the-file-damaged">Is the file damaged?</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Options → Archives</strong> and tick <strong>Extract archives when their download completes</strong>. Every archive MDM downloads (ZIP, 7z, RAR, tar, gz, xz) is then extracted as soon as it is in, a split archive once its last volume is. 7z and RAR archives need 7-Zip, which MDM finds by itself when it is installed. <strong>Then move the archives to the Recycle Bin</strong> clears the archive away after a good extraction.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar) and go to the <strong>Archives</strong> page.</li>
+<li>Tick <strong>Extract archives when their download completes</strong>.</li>
+<li>To clear the archive away afterwards, tick <strong>Then move the archives to the Recycle Bin</strong> (<strong>Then move the archives to the Trash</strong> on macOS and Linux). It happens only after a good extraction.</li>
+<li>Under <strong>What an archive holds goes</strong>, choose where the files go: into a folder named after the archive when it holds several things (the default), always into such a folder, or straight into the archive&#39;s folder.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-extract.webp" width="430" height="531" loading="lazy" alt="Options, Archives, with Extract archives when their download completes ringed">
+<em>Ticked, every archive is extracted when its download completes.</em></p>
+<p>The page also says whether 7-Zip was found. <strong>Use another program...</strong> chooses a 7-Zip command line yourself.</p>
+<h2 id="archives-with-a-password">Archives with a password</h2>
+<p><strong>Archive passwords...</strong> on the same page keeps the passwords MDM tries on an encrypted archive before it asks you, one per line.</p>
+<h2 id="is-the-file-damaged">Is the file damaged?</h2>
+<p><strong>Test archives when their download completes, up to</strong> (4 GB at first), on by default, reads a ZIP, 7z or RAR archive back and checks every file in it before the download counts as done. A damaged archive is offered for <strong>Redownload</strong>.</p>
+<p>To check any file against the checksum its site publishes (SHA-256, MD5 and others), right-click the download and choose <strong>Verify checksum...</strong>. See <a href="download-list.html#verify-checksum">Verify checksum</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="options.html#archives">Archives: every setting →</a></li>
+<li><a href="link-grabber.html">Extracting archives, passwords and HatchZip →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

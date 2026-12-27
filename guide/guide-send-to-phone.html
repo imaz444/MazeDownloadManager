@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I send a download to my phone, or control MDM from it?: MazeDownloadManager</title>
+<meta name="description" content="Click Phone in MDM's toolbar and follow its three steps. With MDM's Android app, one code does both: the phone sees and controls the PC's downloads, and on the PC you right-click a download → Send to">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-send-to-phone.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I send a download to my phone, or control MDM from it?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-send-to-phone.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I send a download to my phone, or control MDM from it?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#connect-mdms-android-app">Connect MDM&#39;s Android app</a></li><li><a href="#control-mdm-from-your-phones-browser">Control MDM from your phone&#39;s browser</a></li><li><a href="#send-a-download-to-a-phone-or-another-computer">Send a download to a phone or another computer</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Click <strong>Phone</strong> in MDM&#39;s toolbar and follow its three steps. With MDM&#39;s Android app, one code does both: the phone sees and controls the PC&#39;s downloads, and on the PC you right-click a download → <strong>Send to</strong> and the phone&#39;s name. An iPhone, or a phone without the app, controls MDM from its browser. Nothing listens until you allow phones, and only on your local network.</p>
+<h2 id="connect-mdms-android-app">Connect MDM&#39;s Android app</h2>
+<ol>
+<li>On the PC, click <strong>Phone</strong> in the toolbar. <strong>Get the app</strong> shows a QR code of the Download page: scan it, install the app, then click <strong>It&#39;s installed</strong>.</li>
+<li>Tick <strong>Allow phones on this network</strong> and click <strong>Next</strong>. If Windows asks about networks, allow private networks.</li>
+<li>On the phone, on the same Wi-Fi, open MDM → <strong>Settings</strong> → <strong>My PC</strong>, tap the PC&#39;s name and type the code the PC shows.</li>
+</ol>
+<p>The window then lists <strong>Your phones</strong>; <strong>Remove</strong> disconnects one.</p>
+<h2 id="control-mdm-from-your-phones-browser">Control MDM from your phone&#39;s browser</h2>
+<ol>
+<li>On the computer: <strong>Options → Remote</strong>, tick <strong>Let phones and computers on the local network control MDM</strong>, and click <strong>OK</strong>. The page shows the address to open.</li>
+<li>Click <strong>Pair a device...</strong>: it shows a QR code, the address and a code.</li>
+<li>On the phone, on the same Wi-Fi, scan the QR code with the camera.</li>
+<li>The browser warns that the certificate isn&#39;t trusted. That is expected: MDM made its own certificate on your computer. The certificate&#39;s SHA-256 fingerprint in the warning&#39;s details is the one <strong>Options → Remote</strong> shows. Continue to the page.</li>
+<li>Give the phone a name and tap <strong>Pair</strong>.</li>
+</ol>
+<p><img src="images/help/howto-remote.webp" width="430" height="531" loading="lazy" alt="Options, Remote, with the remote control switch, Pair a device and Send to devices ringed">
+<em>Turn the remote control on, then Pair a device...; Send to devices... lists where downloads can go.</em></p>
+<p>The page on the phone lists your downloads with their progress, and adds, pauses, starts and removes them. Nothing is installed on the phone, and no outside service is involved. The first time, Windows may ask whether MDM may communicate on networks: allow it on private networks, or the phone can&#39;t reach MDM.</p>
+<h2 id="send-a-download-to-a-phone-or-another-computer">Send a download to a phone or another computer</h2>
+<p>The other device needs MDM too, such as MDM on Android or on another computer, on the same network.</p>
+<ol>
+<li>On the other device, turn its remote control on and choose <strong>Pair a device...</strong>: it shows a code.</li>
+<li>Here: <strong>Options → Remote → Send to devices...</strong>. The MDMs on this network are listed: click one, or type its address. Type its code and click <strong>Pair</strong>.</li>
+<li>From then on, right-click a download → <strong>Send to</strong> and the device&#39;s name. <strong>Download File Info</strong> has a <strong>Send to</strong> button too.</li>
+</ol>
+<p>A download that isn&#39;t finished goes as its address and starts there at once. A finished one goes as its file, checked at the end. A torrent goes as its magnet link.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="remote-control.html">Control MDM from your phone, in detail →</a></li>
+<li><a href="android.html">MDM on Android →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I stop MDM from catching downloads from a site?: MazeDownloadManager</title>
+<meta name="description" content="Add the site to Options → File types → Don't start downloading automatically from the following sites, or switch on Never take downloads from the site in the browser add-on's popup. Its downloads">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-stop-catching-downloads.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I stop MDM from catching downloads from a site?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-stop-catching-downloads.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I stop MDM from catching downloads from a site?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#leave-one-site-to-the-browser-for-good">Leave one site to the browser for good</a></li><li><a href="#leave-one-site-to-the-browser-for-now">Leave one site to the browser for now</a></li><li><a href="#leave-one-file-type-to-the-browser">Leave one file type to the browser</a></li><li><a href="#leave-small-files-to-the-browser">Leave small files to the browser</a></li><li><a href="#leave-one-download-to-the-browser">Leave one download to the browser</a></li><li><a href="#leave-one-browser-alone">Leave one browser alone</a></li><li><a href="#turn-browser-integration-off">Turn browser integration off</a></li><li><a href="#stop-mdm-from-offering-links-you-copy">Stop MDM from offering links you copy</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Add the site to <strong>Options → File types → Don&#39;t start downloading automatically from the following sites</strong>, or switch on <strong>Never take downloads from</strong> the site in the browser add-on&#39;s popup. Its downloads then stay with the browser. You can also leave out one file type, one browser, a single click (hold <strong>Alt</strong>), or turn the browser integration off altogether.</p>
+<h2 id="leave-one-site-to-the-browser-for-good">Leave one site to the browser for good</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar) and go to the <strong>File types</strong> page.</li>
+<li>In <strong>Don&#39;t start downloading automatically from the following sites</strong>, add the site&#39;s name, for example <code>example.com</code>. Separate several names with spaces.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>A name covers the site&#39;s subdomains too: <code>example.com</code> covers <code>www.example.com</code> and <code>dl.example.com</code>. It also covers the files its pages link to on another server, such as a download server. <code>*</code> matches anything, as in <code>*.example.*</code>.</p>
+<p><img src="images/help/howto-catch-sites.webp" width="430" height="531" loading="lazy" alt="Options, File types, with the box of sites MDM leaves to the browser ringed">
+<em>Add the site to this box, separated by spaces, then OK.</em></p>
+<p>To leave one address alone rather than a whole site, click <strong>Edit list ...</strong> under <strong>Don&#39;t start downloading automatically from the following addresses:</strong> on the same page, and add the address there.</p>
+<p>The add-on does the same as the sites box in one click: click MDM&#39;s button on the browser&#39;s toolbar, open the <strong>This page</strong> tab, and switch on <strong>Never take downloads from</strong> the site. It puts the site in that box for you; switching it off takes it out again.</p>
+<h2 id="leave-one-site-to-the-browser-for-now">Leave one site to the browser for now</h2>
+<p>At the top of the add-on&#39;s popup, <strong>Pause on</strong> the site sends that site&#39;s downloads to the browser&#39;s own download manager until you close the browser, or until you click it again. MDM&#39;s button shows <strong>II</strong> on that site&#39;s tabs while it is paused. Use it for a site that lets only browsers through.</p>
+<h2 id="leave-one-file-type-to-the-browser">Leave one file type to the browser</h2>
+<p>On the same <strong>File types</strong> page, <strong>Automatically start downloading the following file types</strong> lists the types MDM takes. Remove the type you want the browser to keep, for example <code>PDF</code>, and click <strong>OK</strong>. <strong>Default</strong> puts the original list back.</p>
+<p>To take every file that has an extension, put a single <code>*</code> in the box instead.</p>
+<p><img src="images/help/howto-catch-types.webp" width="430" height="531" loading="lazy" alt="Options, File types, with the list of file types MDM takes ringed">
+<em>Remove a type from this list to leave it to the browser.</em></p>
+<p>A PDF, a song or a video that the browser would open itself also goes to MDM when its type is on the list. To leave those to the browser, untick <strong>Also take files the browser would open</strong> in <strong>Options → General → Keys...</strong>.</p>
+<h2 id="leave-small-files-to-the-browser">Leave small files to the browser</h2>
+<p>On the <strong>File types</strong> page, <strong>Don&#39;t take files smaller than (KB, 0 = any size):</strong> leaves files under that size to the browser, when their size is known. 0, the default, takes files of any size.</p>
+<h2 id="leave-one-download-to-the-browser">Leave one download to the browser</h2>
+<p>Hold <strong>Alt</strong> (<strong>Option</strong> on a Mac) while you click the link. The browser downloads it as a plain click would, and MDM leaves it alone.</p>
+<h2 id="leave-one-browser-alone">Leave one browser alone</h2>
+<ol>
+<li>Open <strong>Options</strong> and stay on the <strong>General</strong> page.</li>
+<li>Under <strong>Capture downloads from the following browsers</strong>, untick the browser MDM should leave alone.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<h2 id="turn-browser-integration-off">Turn browser integration off</h2>
+<p>On the <strong>General</strong> page, untick <strong>Use advanced browser integration</strong> and click <strong>OK</strong>. Every download then stays in the browser, and the download button over videos goes away too. Tick it again to bring it all back.</p>
+<p>In one browser only, the add-on&#39;s popup has <strong>Settings → Take downloads from this browser</strong>: off, every download stays with that browser until you turn it on again.</p>
+<p><img src="images/help/howto-catch-general.webp" width="430" height="531" loading="lazy" alt="Options, General, with Use advanced browser integration and the list of browsers ringed">
+<em>Untick Use advanced browser integration to keep every download in the browser, or untick one browser below it.</em></p>
+<h2 id="stop-mdm-from-offering-links-you-copy">Stop MDM from offering links you copy</h2>
+<p>When you copy a link to a file, MDM offers to download it. To stop that, untick <strong>Offer to download links copied to the clipboard</strong> on the <strong>General</strong> page of <strong>Options</strong>, and click <strong>OK</strong>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-stop-magnet-links.html">How do I stop MDM from catching magnet links? →</a></li>
+<li><a href="guide-hide-video-button.html">How do I hide the Download video button? →</a></li>
+<li><a href="browser-integration.html">Browser integration in detail →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

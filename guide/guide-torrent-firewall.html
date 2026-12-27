@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why does Windows Firewall ask about MDM when a torrent starts?: MazeDownloadManager</title>
+<meta name="description" content="Torrents find more peers, and download faster, when other people's computers can connect to yours, and Windows Firewall blocks them until you allow it. So the first time a torrent starts, MDM asks">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-torrent-firewall.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Why does Windows Firewall ask about MDM when a torrent starts?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-torrent-firewall.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Why does Windows Firewall ask about MDM when a torrent starts?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#the-question">The question</a></li><li><a href="#does-it-matter-which-i-choose">Does it matter which I choose?</a></li><li><a href="#change-your-answer-later">Change your answer later</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Torrents find more peers, and download faster, when other people&#39;s computers can connect to yours, and Windows Firewall blocks them until you allow it. So the first time a torrent starts, MDM asks once: <strong>Allow</strong> adds a rule for MDM&#39;s own program only, after Windows asks for an administrator&#39;s permission; <strong>Not now</strong> leaves Windows Firewall as it is. Torrents download either way.</p>
+<h2 id="the-question">The question</h2>
+<p>The window is called <strong>Torrents and Windows Firewall</strong> and asks <strong>Let other peers connect to MazeDownloadManager?</strong></p>
+<ul>
+<li><strong>Allow</strong> adds a rule to Windows Firewall for MDM&#39;s own program file only, for incoming connections (TCP and UDP), named <strong>MazeDownloadManager</strong>. Windows asks for an administrator&#39;s permission once.</li>
+<li><strong>Not now</strong> changes nothing. MDM remembers the answer and doesn&#39;t ask again.</li>
+<li>Closing the window without an answer asks again at the next torrent.</li>
+</ul>
+<p><img src="images/help/howto-torrent-firewall.webp" width="470" height="265" loading="lazy" alt="The Torrents and Windows Firewall question with Allow and Not now ringed">
+<em>Allow lets peers reach MDM; Not now leaves the firewall as it is.</em></p>
+<p>MDM asks only when <strong>Accept incoming connections</strong> is on in <strong>Tasks → Torrent settings...</strong>. If you never use torrents, MDM never listens for peers and never asks.</p>
+<h2 id="does-it-matter-which-i-choose">Does it matter which I choose?</h2>
+<p>Torrents still download without the rule: MDM reaches peers itself. Only peers that try to reach MDM are blocked, so a torrent with few peers may find fewer. With many peers, you will hardly see a difference.</p>
+<h2 id="change-your-answer-later">Change your answer later</h2>
+<p>Open <strong>Tasks → Torrent settings...</strong>. The line under <strong>Connect over uTP too (UDP)</strong> says whether Windows Firewall lets peers connect to MDM.</p>
+<ul>
+<li><strong>Allow...</strong> adds the rule (Windows asks for an administrator&#39;s permission).</li>
+<li><strong>Remove rule</strong> takes it away again.</li>
+</ul>
+<p>A portable copy&#39;s rule names that copy&#39;s own program file, so each copy has its own. Uninstalling MDM removes its rule.</p>
+<p>Linux and macOS ask no such question for each program, so this is on Windows only.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="torrent-security.html">Torrents and your security: what others can see →</a></li>
+<li><a href="guide-torrent-some-files.html">How do I download only some files of a torrent? →</a></li>
+<li><a href="troubleshooting.html#cant-connect">MDM can&#39;t connect, but the browser can →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

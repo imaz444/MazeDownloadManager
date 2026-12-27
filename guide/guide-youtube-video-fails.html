@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why can't MDM download a YouTube video?: MazeDownloadManager</title>
+<meta name="description" content="Most often the site changed and yt-dlp, the helper that reads video pages, needs its newest version. MDM updates it by itself, and tries a failed video again with a newer one; to check now, open">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-youtube-video-fails.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Why can't MDM download a YouTube video?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-youtube-video-fails.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Why can't MDM download a YouTube video?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#1-read-the-message">1. Read the message</a></li><li><a href="#2-update-yt-dlp">2. Update yt-dlp</a></li><li><a href="#3-install-a-javascript-runtime">3. Install a JavaScript runtime</a></li><li><a href="#4-pass-your-sign-in-on">4. Pass your sign-in on</a></li><li><a href="#still-not-working">Still not working?</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Most often the site changed and yt-dlp, the helper that reads video pages, needs its newest version. MDM updates it by itself, and tries a failed video again with a newer one; to check now, open <strong>Tasks → Download video from a page</strong>, click <strong>Helpers...</strong> and click <strong>Check for updates</strong>. YouTube also needs a JavaScript runtime (Node.js), and some videos need you to be signed in.</p>
+<h2 id="1-read-the-message">1. Read the message</h2>
+<p>Point at the download&#39;s <strong>Status</strong> in the list, or open its progress window: it shows yt-dlp&#39;s message. The usual ones:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>The message says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>Unable to extract</em>, <em>HTTP Error 403</em>, <em>Requested format is not available</em></td>
+<td>Update yt-dlp (step 2).</td>
+</tr>
+<tr>
+<td><em>YouTube needs a JavaScript runtime to list its video qualities</em></td>
+<td>Install Node.js (step 3).</td>
+</tr>
+<tr>
+<td><strong>This video needs you to be signed in</strong>, or YouTube&#39;s <em>Sign in to confirm you&#39;re not a bot</em></td>
+<td>Pass your sign-in on (step 4).</td>
+</tr>
+<tr>
+<td><strong>No video this can download on that page</strong></td>
+<td>Check that the address is the video&#39;s own page, not a channel or a search.</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-update-yt-dlp">2. Update yt-dlp</h2>
+<ol>
+<li>Open <strong>Tasks → Download video from a page</strong>.</li>
+<li>Click <strong>Helpers...</strong>.</li>
+<li>Click <strong>Check for updates</strong>. Each helper then says <em>Up to date</em>, or downloads its newer version. <strong>Update</strong> in a helper&#39;s row gets its newest version at once.</li>
+<li>Try the video again.</li>
+</ol>
+<p><img src="images/help/howto-video-helpers-update.webp" width="500" height="523" loading="lazy" alt="Download video from a page with its Helpers... button ringed">
+<em>Helpers... opens the helpers&#39; window, with Check for updates.</em></p>
+<p>MDM does this by itself too: it checks yt-dlp a few seconds after it starts and every few hours, and when a video fails with an error that usually means yt-dlp is out of date, it looks for a newer one at once and tries that video again, once. <strong>Keep MDM&#39;s helpers up to date automatically</strong> in the same window turns that on or off.</p>
+<p>If you chose your own copy of yt-dlp with <strong>Use another program...</strong>, MDM doesn&#39;t update it: run <code>yt-dlp -U</code>, or update it with your package manager, or click <strong>Use MDM&#39;s own copy</strong> to let MDM keep it current.</p>
+<h2 id="3-install-a-javascript-runtime">3. Install a JavaScript runtime</h2>
+<p>YouTube hides most of its video qualities behind small puzzles that yt-dlp solves with a JavaScript runtime. Without one, the list of qualities is short or the look-up fails. Click <strong>Install Node.js</strong> next to MDM&#39;s message, or in the <strong>Helpers...</strong> window. A Node.js, Deno, QuickJS or Bun already on your computer works too.</p>
+<h2 id="4-pass-your-sign-in-on">4. Pass your sign-in on</h2>
+<p>Some videos play only when you are signed in (age-restricted or members-only videos, and YouTube&#39;s bot check). Use the <strong>Download video</strong> button over the video in your browser: it passes your sign-in on. Or let yt-dlp read your browser&#39;s cookies: see <a href="guide-video-signed-in.html">How do I download a video that needs me signed in?</a>.</p>
+<h2 id="still-not-working">Still not working?</h2>
+<ul>
+<li>Videos protected with DRM (most paid streaming services) can&#39;t be downloaded, and MDM doesn&#39;t try.</li>
+<li>Use <strong>Help → Report a problem</strong> and include the page&#39;s address.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="video.html#if-a-video-wont-download">If a video won&#39;t download: every message →</a></li>
+<li><a href="guide-video-quality-format.html">How do I choose the quality, MKV or only the sound? →</a></li>
+<li><a href="guide-video-from-page.html">Download a video from a page →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

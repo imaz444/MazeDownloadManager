@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshooting: MazeDownloadManager</title>
+<meta name="description" content="Every download keeps a log of its recent events: retries, redirects, the server's answers and">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/troubleshooting.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Troubleshooting">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/troubleshooting.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Troubleshooting</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#first-look-at-what-happened">First, look at what happened</a></li><li><a href="#a-download-says-error">A download says Error</a></li><li><a href="#mdm-cant-connect-but-the-browser-can">MDM can&#39;t connect, but the browser can</a></li><li><a href="#a-download-says-damaged">A download says Damaged</a></li><li><a href="#a-download-starts-over-instead-of-resuming">A download starts over instead of resuming</a></li><li><a href="#downloads-are-slow">Downloads are slow</a></li><li><a href="#the-browser-doesnt-send-downloads-to-mdm">The browser doesn&#39;t send downloads to MDM</a></li><li><a href="#the-scheduler-didnt-start-the-queue">The Scheduler didn&#39;t start the queue</a></li><li><a href="#a-video-wont-download">A video won&#39;t download</a></li><li><a href="#mdm-saved-something-in-another-folder">MDM saved something in another folder</a></li><li><a href="#a-magnet-link-takes-a-long-time">A magnet link takes a long time</a></li><li><a href="#mdm-uses-a-lot-of-memory">MDM uses a lot of memory</a></li><li><a href="#the-text-is-too-small-or-blurry">The text is too small or blurry</a></li><li><a href="#the-window-freezes-or-draws-wrongly">The window freezes or draws wrongly</a></li><li><a href="#the-setup-or-mdm-wont-start">The setup or MDM won&#39;t start</a></li><li><a href="#my-antivirus-or-virustotal-flags-mdm">My antivirus or VirusTotal flags MDM</a></li><li><a href="#https-downloads-fail-with-no-certificates-linux">HTTPS downloads fail with &quot;no certificates&quot; (Linux)</a></li><li><a href="#https-downloads-fail-with-not-trusted-or-unknown-issuer">HTTPS downloads fail with &quot;not trusted&quot; or &quot;unknown issuer&quot;</a></li><li><a href="#where-your-data-is">Where your data is</a></li><li><a href="#updates">Updates</a></li><li><a href="#reporting-a-problem">Reporting a problem</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<h2 id="first-look-at-what-happened">First, look at what happened</h2>
+<p>Every download keeps a log of its recent events: retries, redirects, the server&#39;s answers and errors.</p>
+<ul>
+<li>Hover over the download&#39;s <strong>Status</strong> in the list to see them.</li>
+<li>Or open its progress window (double-click an unfinished download). The connection table shows what each connection is doing, and <strong>Retrying</strong> with the reason when one fails.</li>
+<li><strong>File Properties</strong> (<strong>Alt+Enter</strong>) shows <strong>Last try</strong> and its <strong>Result</strong>.</li>
+</ul>
+<h2 id="a-download-says-error">A download says Error</h2>
+<ol>
+<li>Read the reason (hover over <strong>Status</strong>). <a href="guide-download-error-messages.html">What does a download&#39;s error mean?</a> explains the common ones: 403 Forbidden, 404 Not Found, the link expired, the server is busy, a missing drive.</li>
+<li>Select the download and click <strong>Resume</strong>. Many errors are a server or connection having a bad moment.</li>
+<li>If the link has expired (common for links from sites you sign in to, or links with a time limit in them), get a new one: right-click → <strong>Refresh download address</strong>, then start the download again in the browser, and MDM gives its new address to the download that waits for it, which continues (a Rapidgator download waits by itself: starting it again in the browser is enough). See <a href="guide-resume-broken-download.html">Resume a broken download</a>.</li>
+<li>If it says <strong>the file changed on the server</strong>, the file isn&#39;t the one MDM started with. Right-click → <strong>Redownload</strong> to start again from the beginning.</li>
+<li>If it says <strong>Google Drive won&#39;t give this file now</strong>, Drive&#39;s download limit for that file was reached. See <a href="adding-downloads.html#google-drive-links">Google Drive links</a>.</li>
+<li>If it says <strong>this site lets only browsers through</strong>, the site&#39;s bot check (Cloudflare&#39;s, for one) turned MDM away. MDM has already asked once more connecting the way your browser does, with your browser&#39;s cookies for that site, and once under its own name (some checks let a program that says what it is through), and the site still wants its check answered in a browser. Hold <strong>Alt</strong> (<strong>Option</strong> on a Mac) as you click the link: the browser opens it in the tab, runs the site&#39;s check there (&quot;Just a moment...&quot;, sometimes a box to tick), and keeps the download that comes after it. MDM leaves that download alone for a minute after your click. See <a href="browser-integration.html#keys-to-force-or-prevent-capture">Browser integration</a>.</li>
+<li>If it says <strong>the site sent a web page instead of the file</strong>, the link led to the site&#39;s own page: a file host&#39;s countdown, a captcha, a <strong>Download</strong> button to press, or a sign-in. MDM never saves that page as your file. Click <strong>Open in browser</strong> in the download&#39;s progress window (or open the link yourself), finish there, and when the browser starts the real download, MDM&#39;s extension hands it to MDM. Without the extension, let the browser download it.</li>
+</ol>
+<p><a id="cant-connect"></a></p>
+<h2 id="mdm-cant-connect-but-the-browser-can">MDM can&#39;t connect, but the browser can</h2>
+<p>When downloads fail with <strong>cannot connect to the server</strong> (or the server doesn&#39;t answer) while web pages open fine, something on your computer is usually stopping MDM, a program new to it. MDM works out what on its own and tells you once, in a window called <strong>Why MDM can&#39;t connect</strong>, with the steps for that program; the failed download&#39;s reason says it in a few words too. It looks only at your own computer and sends nothing anywhere:</p>
+<ul>
+<li><strong>A security program or firewall blocks MDM.</strong> When the system itself refused MDM&#39;s connection, MDM says so for sure; when servers simply don&#39;t answer, it names the security program that filters outgoing connections as the likely cause. It knows the steps for Windows Security, Avast, AVG, Kaspersky, ESET, Norton, Bitdefender and McAfee on Windows, Little Snitch and LuLu on macOS, and OpenSnitch and ufw on Linux; for any other it tells you where to look. macOS&#39;s own firewall only filters incoming connections, so it never blocks MDM&#39;s.</li>
+<li><strong>A Windows Firewall rule blocks MDM.</strong> Click <strong>Unblock</strong>: after Windows asks for your permission, MDM turns off just the rules that block its own program, nothing else (they stay listed, turned off, in Windows Defender Firewall → Advanced settings → Outbound Rules). <strong>Firewall settings</strong> opens Windows&#39; <strong>Allow an app through firewall</strong> page.</li>
+<li><strong>The proxy doesn&#39;t answer</strong>: the one set in <strong>Options → Proxy / Socks</strong>, or the system&#39;s.</li>
+<li><strong>The DNS chosen in Options → Connection → DNS doesn&#39;t answer</strong> while the system&#39;s does.</li>
+<li><strong>A VPN is connected</strong> and servers stop answering: turn it off once to see if it is the cause.</li>
+<li><strong>Secure connections fail</strong> because an antivirus reads HTTPS connections: add MDM to the exceptions of its web or HTTPS scanning.</li>
+</ul>
+<p>So that one dead server never blames your antivirus, MDM waits for a second server to fail too (or its own update check) before it names a likely cause; a refusal by the system itself is named at once. Once it&#39;s fixed, select the downloads that failed and click <strong>Resume</strong>.</p>
+<h2 id="a-download-says-damaged">A download says Damaged</h2>
+<p>Its archive&#39;s test found files in it that don&#39;t read back whole (<a href="link-grabber.html#testing-archives">Testing archives</a>): hover over <strong>Status</strong> to see which.</p>
+<ol>
+<li>Right-click → <strong>Redownload</strong> (or the <strong>Damaged archive</strong> window&#39;s <strong>Redownload</strong>) downloads it again from the start.</li>
+<li>A ZIP whose damaged parts MDM downloaded again and still came damaged, or a 7z or RAR that is damaged again after a <strong>Redownload</strong>, is probably damaged on the server itself: ask the site for another copy.</li>
+<li>To test it again by hand, right-click → <strong>Test archive</strong>.</li>
+</ol>
+<h2 id="a-download-starts-over-instead-of-resuming">A download starts over instead of resuming</h2>
+<ul>
+<li>Look at <strong>Resume capability</strong> in the progress window. <strong>No</strong> means the server can&#39;t send a file in parts, so MDM can&#39;t continue it later.</li>
+<li>Some servers report a new date for the same file every time. Tick <strong>Options → Downloads → Ignore file modification time changes when resuming a download</strong>.</li>
+</ul>
+<h2 id="downloads-are-slow">Downloads are slow</h2>
+<ul>
+<li>Check that the Speed Limiter is off: <strong>Downloads → Speed Limiter → Turn off</strong>. Also look at <strong>Downloads → Speed Limiter → Settings... → Limit all downloads together to</strong>, which applies even with the limiter off.</li>
+<li>Check the download&#39;s own <strong>Speed Limiter</strong> tab in its progress window.</li>
+<li>Check <strong>Options → Connection</strong>. A low <strong>Default max. conn. number</strong>, or an exception for the server, means fewer connections. Rows marked <strong>(auto)</strong> are servers that refused more connections; MDM can&#39;t do more there.</li>
+<li>Check <strong>Download limits</strong> in the Scheduler. When the limit is reached, downloads wait with <strong>Waiting: the download limit is reached (Scheduler)</strong>.</li>
+</ul>
+<h2 id="the-browser-doesnt-send-downloads-to-mdm">The browser doesn&#39;t send downloads to MDM</h2>
+<ol>
+<li>Was MDM installed with the setup, with <strong>Set up browser integration</strong> ticked? A portable copy can&#39;t take browser downloads. Run the setup again to add it.</li>
+<li>Is the extension loaded and turned on? Look for <strong>MazeDownloadManager</strong> on the browser&#39;s extensions page. In Firefox, add it again after each restart: Firefox does not keep it. See <a href="browser-integration.html">Browser integration</a>.</li>
+<li>Is <strong>Options → General → Use advanced browser integration</strong> on, and your browser ticked under <strong>Capture downloads from the following browsers</strong>?</li>
+<li>Is the file&#39;s type in <strong>Options → File types</strong>? Only listed types are taken automatically. <strong>Download with MazeDownloadManager</strong> on the right-click menu takes any link.</li>
+<li>Is the site in <strong>Don&#39;t start downloading automatically from the following sites</strong>?</li>
+</ol>
+<p>When none of this helps, the browser keeps the download, so nothing is lost. The extension&#39;s toolbar button says why it couldn&#39;t reach MDM; see <a href="browser-help.html">The browser and MDM aren&#39;t connected</a>.</p>
+<h2 id="the-scheduler-didnt-start-the-queue">The Scheduler didn&#39;t start the queue</h2>
+<ul>
+<li>MDM must be running at that time. Closing the window is fine (it stays in the tray); <strong>Tasks → Exit</strong> is not.</li>
+<li>Did you click <strong>Apply</strong> after setting the time?</li>
+<li><strong>Daily</strong> starts only on the ticked days. <strong>Once at</strong> starts only on that date.</li>
+<li>A computer that is asleep doesn&#39;t run anything until it wakes, unless the queue has <strong>Wake the computer to run this queue</strong> ticked (on Windows it needs <strong>Allow wake timers</strong> in the power plan; the Scheduler says when it&#39;s off). See <a href="queues-and-scheduler.html#wake-the-computer-to-run-a-queue">Wake the computer to run a queue</a>.</li>
+</ul>
+<h2 id="a-video-wont-download">A video won&#39;t download</h2>
+<p>See <a href="video.html#if-a-video-wont-download">If a video won&#39;t download</a>.</p>
+<p><a id="helpers-folder"></a></p>
+<h2 id="mdm-saved-something-in-another-folder">MDM saved something in another folder</h2>
+<p>When MDM can&#39;t write where it wants to, it doesn&#39;t stop with an error. It tries a short list of places that are usually writable, in order, checks each one with a real test write, uses the first that works, and tells you where things went:</p>
+<ul>
+<li><strong>Its helpers</strong> (yt-dlp, ffmpeg and the others, normally <code>tools</code> in <a href="#where-your-data-is">its data folder</a>): your user&#39;s own application folders (on Windows <code>%LOCALAPPDATA%\misterdownloadmanager\tools</code>, then <code>%APPDATA%</code>; on Linux <code>~/.local/share/misterdownloadmanager/tools</code>; on a Mac <code>~/Library/Application Support/misterdownloadmanager/tools</code>), then the system&#39;s temporary folder. MDM remembers the folder that worked and keeps using it. At every start it tries its own folder first, and goes back to it as soon as it can write there again.</li>
+<li><strong>A download</strong> whose folder can&#39;t be written (no permission, a read-only drive), before any of it was saved: <code>Downloads\MazeDownloadManager</code>, then <code>Documents</code>. Only that download moves. The window that says so offers <strong>Use this folder from now on</strong> (the download&#39;s category saves there from then on), <strong>Change...</strong> (pick another folder for this download) and <strong>Open folder</strong>. A drive or network share that is gone isn&#39;t a folder that can&#39;t be written: that download waits for it, as before.</li>
+<li><strong>A portable copy</strong> whose <code>data</code> folder is read-only (a write-protected USB stick, or a copy inside Program Files): its list and settings go to the installed copy&#39;s place (<code>%APPDATA%\misterdownloadmanager</code>), and MDM says so at every start until the folder can be written again. Move the copy to a folder you can write to, or turn off the stick&#39;s write protection.</li>
+</ul>
+<p>The log says, each time, which folder couldn&#39;t be written and why.</p>
+<h3 id="when-no-place-works">When no place works</h3>
+<p>Only if every place failed for the helpers does MDM show a window saying why, with <strong>Check again</strong>, <strong>Open folder</strong> and <strong>Help</strong>:</p>
+<ul>
+<li><strong>It can&#39;t save files there:</strong> the folder is read-only, belongs to another user, or its drive is full or gone. Give your user the right to write there (on Windows: the folder&#39;s <strong>Properties → Security</strong>; on Linux or macOS: <code>chmod u+w</code>) or free some space, then choose <strong>Check again</strong>.</li>
+<li><strong>Programs can&#39;t run there (Linux, macOS):</strong> the drive is mounted <code>noexec</code>. Mount it without <code>noexec</code>, or start MDM with its data folder on another drive (<code>MDM_DATA_DIR=/path/to/folder</code>).</li>
+<li><strong>MDM found no data folder:</strong> the system names no folder for programs&#39; data (your user folder is missing or not writable).</li>
+</ul>
+<p><strong>Don&#39;t show this again</strong> stops the window for that problem; MDM still checks and writes what it found to its log, and the window comes back if the folder works again and later breaks.</p>
+<h2 id="a-magnet-link-takes-a-long-time">A magnet link takes a long time</h2>
+<p>A magnet link has to get the torrent&#39;s file list from other peers first. That can take a minute or two, and longer for torrents with few peers. If nobody answers in about three minutes, MDM gives up; try again later, or use the <code>.torrent</code> file if the site offers one.</p>
+<h2 id="mdm-uses-a-lot-of-memory">MDM uses a lot of memory</h2>
+<p>Task Manager shows several figures, and they mean different things:</p>
+<ul>
+<li><strong>Memory</strong> (on the Processes tab) is what MDM holds for itself alone, its <em>private working set</em>. With the window open and nothing downloading, that is about 70 MB.</li>
+<li><strong>Working set</strong> (Details tab, add the column) adds memory shared with other programs. MDM draws its windows with the graphics card, so the graphics driver&#39;s memory counts here too, about 120 MB in all.</li>
+<li><strong>Commit size</strong> is memory MDM has reserved, whether in use or not.</li>
+</ul>
+<p>Closed to the notification area, MDM gives its memory back to Windows: <strong>Memory</strong> drops to under 10 MB within seconds and stays low while it waits. Downloads, queues and the scheduler go on as before. The list of every language (<strong>View → Language</strong>) loads fonts for every script while it&#39;s open; MDM lets them go when it closes.</p>
+<h2 id="the-text-is-too-small-or-blurry">The text is too small or blurry</h2>
+<p>MDM keeps Internet Download Manager&#39;s compact sizes. On a large or high-resolution screen, choose <strong>View → Interface size</strong> (110 %, 115 %, 120 %, 125 %, 150 %, 175 % or 200 %), or press <strong>Ctrl +</strong> and <strong>Ctrl −</strong> in any MDM window, as in a browser; <strong>Ctrl 0</strong> goes back to 100 %. Every window follows at once, and MDM starts at that size next time. It comes on top of Windows&#39; own display scale (<strong>Settings → System → Display → Scale</strong>).</p>
+<p>Where only the letters are too small, the sizes under <strong>View → Font</strong> draw the interface&#39;s text larger (or smaller) on its own: from 75 % to 150 % of the theme&#39;s sizes. The windows keep their compact layout, so nothing is pushed off the screen; the text is simply larger in the same place. <strong>View → Font</strong> also draws every window&#39;s text in a font file of your own (<strong>Choose a font file...</strong>, a TrueType, OpenType or collection file), and <strong>System font</strong> goes back to Segoe UI (Windows) or the computer&#39;s own font. While a file is in use, its own name sits checked in the menu, so what is on is always said. Both choices are saved for the next start. If the chosen file is moved or deleted, MDM draws with the system font until another one is chosen.</p>
+<p>A window larger than the screen at that size (Options at 200 % on a 1366 × 768 screen) opens as large as the screen allows, and the rest scrolls: with the scroll bars, the mouse wheel, or <strong>Tab</strong> to the next control.</p>
+<p>MDM tells Windows it draws for each monitor&#39;s own scale, so Windows never stretches its windows into blur, and it draws Windows&#39; fonts grid-fitted to whole pixels. If the text still looks blurred, tell us your screen&#39;s resolution and Windows&#39; display scale when you <a href="https://github.com/imaz444/MazeDownloadManager/issues">report it</a>.</p>
+<h2 id="the-window-freezes-or-draws-wrongly">The window freezes or draws wrongly</h2>
+<p>On Windows, MDM draws its windows with Direct3D 12; on Linux and macOS, with OpenGL, or with Vulkan (Linux) or Metal (macOS) when you choose them. A graphics driver can still misbehave: a window that holds still for seconds, stays black or blank, flickers, or shows wrong colours or blocks. Try the other one: choose <strong>View → Draw with → OpenGL</strong> (or <strong>Direct3D</strong>, <strong>Vulkan</strong>, <strong>Metal</strong>), then quit MDM (<strong>Tasks → Exit</strong>) and start it again. Choosing the first one goes back the same way.</p>
+<p><img src="images/help/draw-with.webp" width="306" height="274" loading="lazy" alt="View → Draw with open: OpenGL and Direct3D">
+<em>View → Draw with: the other way of drawing.</em></p>
+<ul>
+<li>If Direct3D, Vulkan or Metal can&#39;t start on your graphics card (no driver for it, some virtual machines), or its first window doesn&#39;t show within 10 seconds of its own (the time MDM spends loading your list and its icons doesn&#39;t count, however slow the computer is just after it starts), MDM draws with OpenGL, and <strong>View → Draw with</strong> says so and why. Choosing it again tries it again at the next start.</li>
+<li>On Linux, Vulkan needs your graphics card&#39;s Vulkan driver: Mesa&#39;s (<code>mesa-vulkan-drivers</code> on Ubuntu and Debian, <code>vulkan-radeon</code> or <code>vulkan-intel</code> on Arch) for AMD and Intel, NVIDIA&#39;s own driver for NVIDIA.</li>
+<li>If neither can start, MDM draws with a software renderer (Microsoft&#39;s on Windows, Mesa&#39;s on Linux), so the window still opens (Remote Desktop, a virtual machine without a graphics driver). It works, but keeps the processor busier while a window changes.</li>
+<li><strong>Software drawing, chosen.</strong> The same software renderer draws when you ask for it. If MDM&#39;s windows show <strong>stretched coloured triangles, icons as flat squares or text as black blocks</strong>, the graphics driver draws them wrongly without failing, and MDM can&#39;t see that. Choose <strong>View → Draw with → Software</strong>, quit MDM (<strong>Tasks → Exit</strong>) and start it again: the processor draws the windows instead of the graphics card. On Windows that is Mesa&#39;s llvmpipe once you downloaded it (below), else Microsoft&#39;s WARP; on Linux, Mesa&#39;s lavapipe (<code>mesa-vulkan-drivers</code> on Ubuntu and Debian, <code>vulkan-swrast</code> on Arch). It keeps the processor busier, so choose <strong>OpenGL</strong> or <strong>Direct3D</strong> again after a graphics driver update. A software start that fails or crashes is remembered, and the next start draws the usual way (<strong>No software renderer started here: the graphics card draws</strong>); choosing <strong>Software</strong> again tries it again. macOS has no software choice: its windows always draw with the Mac&#39;s own graphics.</li>
+<li>If the window can&#39;t be read well enough to reach that menu, start MDM once with <code>--software-drawing</code>: on Windows, press <strong>Win+R</strong> and run <code>&quot;%LOCALAPPDATA%\Programs\MazeDownloadManager\mazedownloadmanager.exe&quot; --software-drawing</code> (the installer&#39;s folder; a portable copy&#39;s own <code>mazedownloadmanager.exe</code> otherwise); on Linux, run <code>misterdownloadmanager --software-drawing</code> in a terminal. That start draws as <strong>Software</strong> does, and then <strong>View → Draw with → Software</strong> keeps it so. Quit MDM first if it is in the notification area.</li>
+<li>On Windows, Microsoft&#39;s software renderer (WARP) keeps the processor much busier than Mesa&#39;s (llvmpipe), the more so the larger the window. Wherever WARP draws, for want of a graphics driver or because you chose <strong>Software</strong>, MDM offers once to download llvmpipe (about 15 MB on 64-bit Windows and 13 MB on 32-bit, MDM&#39;s own build of Mesa on GitHub, made from pal1000&#39;s mesa-dist-win), and <strong>View → Draw with → Download Mesa&#39;s software renderer (llvmpipe)...</strong> offers it at any time. Nothing downloads until you press <strong>Download</strong>; it is checked against MDM&#39;s signed list of checked builds, as ffmpeg is, and kept in MDM&#39;s data folder (<code>tools\mesa</code>). MDM draws with it from its next start, before WARP, and <strong>View → Draw with</strong> says <strong>Software (llvmpipe)</strong> (with <strong>Software</strong> chosen: <strong>Software (llvmpipe) draws</strong>). If it can&#39;t start or draw there, MDM remembers that and draws with WARP again (<strong>Software (llvmpipe) didn&#39;t start here: WARP draws</strong>); a newer llvmpipe is tried again. To stop using it, quit MDM and delete the <code>tools\mesa</code> folder.</li>
+<li>On Windows, when OpenGL fails on a card without Direct3D 12, MDM draws with Direct3D on Microsoft&#39;s software renderer (WARP) from the next start, and <strong>View → Draw with</strong> says why: OpenGL couldn&#39;t start, it is too old to draw MDM (older than 3.0, such as Intel&#39;s first HD Graphics, whose OpenGL 2.1 drew MDM&#39;s windows as garbage), its first window didn&#39;t show within 10 seconds, MDM froze inside the graphics driver while OpenGL showed a frame (the older Intel HD Graphics and AMD Radeon cards&#39; drivers did), or MDM crashed inside it (<strong>OpenGL crashed inside its driver here</strong>). Choosing <strong>OpenGL</strong> there tries it again; so does a graphics driver update.</li>
+<li>If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards&#39; do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <strong>View → Draw with</strong> says why. If the card isn&#39;t back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.</li>
+<li>Updating the graphics driver from the card maker&#39;s site (Intel, AMD or NVIDIA) fixes many of these problems.</li>
+<li>A freeze whose report shows the window thread inside the graphics driver as it shows a frame (<code>ig4icd64.dll</code> or <code>ig9icd64.dll</code> for Intel, <code>nvoglv64.dll</code> for NVIDIA, <code>atio6axx.dll</code> for AMD, under <code>opengl32.dll</code>) is the driver&#39;s OpenGL stuck, not MDM: on Windows, choose <strong>View → Draw with → Direct3D</strong> (the default) and restart MDM, and update the graphics driver. If <strong>Draw with</strong> says Direct3D didn&#39;t start there, the line under it says why; MDM then remembers the freeze and draws with WARP from the next start.</li>
+<li>A crash report whose crashed thread is inside the graphics driver while MDM drew with OpenGL is the same: the driver&#39;s names above, or <code>d3d11.dll</code> alone with nothing of MDM&#39;s on the thread (NVIDIA&#39;s driver on a laptop with two graphics chips shows OpenGL&#39;s frames through Direct3D 11). On Windows, MDM remembers it and draws with Direct3D 12 from the next start, on WARP if the card can&#39;t; updating the graphics driver is still the real fix.</li>
+<li>A freeze or crash report says which one was drawing, on which graphics card and driver, and why that one (chosen, the default, or the other one failing), on its <code>Drawing with:</code> line near the top: include it when you report a problem. A freeze report also says whether MDM was busy, waiting, or hardly ran at all (a computer too busy to run it); see <a href="crash-reports.html">Crash reports</a>.</li>
+</ul>
+<h2 id="the-setup-or-mdm-wont-start">The setup or MDM won&#39;t start</h2>
+<ul>
+<li>If Windows says <strong>Windows protected your PC</strong>, click <strong>More info</strong>, check that the file is <code>MazeDownloadManager-&lt;version&gt;-setup.exe</code> from the <a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases</a> page, then click <strong>Run anyway</strong>.</li>
+<li><strong>The setup says a Microsoft component is missing:</strong> MDM needs Microsoft&#39;s Visual C++ Redistributable, and Windows couldn&#39;t load it (it is missing, or damaged, such as a 32-bit copy where the 64-bit one should be). Choose <strong>Download and install</strong>: the setup downloads it from Microsoft, checks that the file is signed by Microsoft, runs it (Windows asks for your permission) and checks again. Offline, install it yourself from Microsoft (<a href="https://aka.ms/vc14/vc_redist.x64.exe">x64</a>, <a href="https://aka.ms/vc14/vc_redist.arm64.exe">ARM64</a>, <a href="https://aka.ms/vc14/vc_redist.x86.exe">32-bit</a>); if it says it is installed already, choose <strong>Repair</strong>. MDM&#39;s own programs carry this runtime inside from version 0.6.0, so this is rare.</li>
+<li><strong>The setup says your graphics driver may be missing or too old:</strong> MDM found no way to draw its windows with Direct3D 12. It still tries OpenGL when it starts. Update the graphics driver through Windows Update or from your PC&#39;s or graphics card&#39;s maker (Intel, AMD or NVIDIA); see <a href="#the-window-freezes-or-draws-wrongly">The window freezes or draws wrongly</a>.</li>
+<li>To run the same check yourself, see <a href="command-line.html#check-that-mdm-can-run-here">Check that MDM can run here</a>.</li>
+<li>MDM runs only once. Starting it again brings the running copy&#39;s window to the front. If nothing appears, look for MDM&#39;s icon in the notification area.</li>
+<li><strong>Linux, from the AppImage or the tar.gz:</strong> if the system lacks a library MDM&#39;s window needs (such as <code>libxkbcommon-x11</code>), MDM names it on the terminal and in a message box, with the command that installs it (<code>sudo apt install libxkbcommon-x11-0</code>, or your distribution&#39;s). The .deb and .rpm bring these libraries themselves. In a Wayland session MDM opens its window on Wayland instead.</li>
+<li><strong>Linux, the first start is slow:</strong> MDM looks up the system&#39;s fonts for every script once, all together, while it starts (fontconfig); a first start on a busy computer can take a few seconds more. Install your distribution&#39;s Noto fonts if some scripts or symbols show as boxes.</li>
+</ul>
+<p><a id="antivirus"></a></p>
+<h2 id="my-antivirus-or-virustotal-flags-mdm">My antivirus or VirusTotal flags MDM</h2>
+<p>It is most likely a false alarm. Some antivirus programs judge a program they don&#39;t know by an educated guess, not by a known virus: detection names such as <code>Malware.AI</code>, <code>Gen:</code>, <code>ML</code> or <code>Heur</code> mean such a guess. What they flag most is a new download few people have run yet, from a small project, without a publisher&#39;s signature; MDM&#39;s installer isn&#39;t code-signed yet. On VirusTotal, a handful of engines flagging a new setup while most stay clean is the usual sign of a false positive.</p>
+<p><strong>Check that your copy is ours:</strong></p>
+<ol>
+<li>Download MDM only from <a href="https://github.com/imaz444/MazeDownloadManager/releases">GitHub Releases</a>.</li>
+<li>Get your file&#39;s SHA-256 checksum, with the downloaded file&#39;s name in place of <code>&lt;file&gt;</code>: on Windows, in PowerShell, <code>Get-FileHash &lt;file&gt;</code>; on Linux, <code>sha256sum &lt;file&gt;</code>; on macOS, <code>shasum -a 256 &lt;file&gt;</code>.</li>
+<li>Compare it with the same file&#39;s line in that release&#39;s <code>SHA256SUMS.txt</code> (capital or small letters don&#39;t matter). To be sure the list itself is ours, check its signature, <code>SHA256SUMS.txt.sig</code>, with MazeDownloadManager&#39;s key: <code>23C66E31AA6941718B296CE08E4CBB5AFE8B69C8</code>.</li>
+</ol>
+<p>If they match, it is the file we published. MDM is open source: each release has the source code it was built from beside it, so anyone can read what went into it and build it again.</p>
+<p><strong>Then:</strong></p>
+<ul>
+<li>Report the file to your antivirus as a false positive: <a href="https://www.microsoft.com/en-us/wdsi/filesubmission">Microsoft Defender</a>, <a href="https://help.malwarebytes.com/hc/en-us/articles/31589211404571-Report-a-false-positive-to-Malwarebytes-Support">Malwarebytes</a>, <a href="https://www.avast.com/report-false-positive">Avast</a>, <a href="https://www.avg.com/en-ww/report-false-positive">AVG</a>, <a href="https://www.bitdefender.com/consumer/support/answer/29358/">Bitdefender</a>, <a href="https://support.kaspersky.com/1870">Kaspersky</a>, <a href="https://support.eset.com/en/kb141">ESET</a>.</li>
+<li><a href="https://github.com/imaz444/MazeDownloadManager/issues">Tell us on GitHub</a> which antivirus it was, the detection&#39;s name and the file, so we can report it too.</li>
+<li>If your antivirus quarantined MDM, restore it and add an exception for its folder.</li>
+</ul>
+<p>If the checksum doesn&#39;t match, or the copy came from anywhere else, don&#39;t run it: delete it and <a href="https://github.com/imaz444/MazeDownloadManager/issues">tell us</a>.</p>
+<h2 id="https-downloads-fail-with-no-certificates-linux">HTTPS downloads fail with &quot;no certificates&quot; (Linux)</h2>
+<p>A minimal Linux system (often with the AppImage, the tar.gz or a build from source) may have no CA certificates, which MDM needs to check a secure server. Plain <code>http://</code> and <code>ftp://</code> downloads still work; each <code>https://</code> or <code>ftps://</code> one stops at once saying the computer has no certificates to check the server with. Install the <code>ca-certificates</code> package (<code>sudo apt install ca-certificates</code>, <code>sudo dnf install ca-certificates</code>), then resume the download. The .deb and .rpm bring it.</p>
+<h2 id="https-downloads-fail-with-not-trusted-or-unknown-issuer">HTTPS downloads fail with &quot;not trusted&quot; or &quot;unknown issuer&quot;</h2>
+<p>MDM checks a secure server&#39;s certificate the way your browser does: with your system&#39;s trusted certificates (Windows&#39;, macOS&#39;s, or the Linux CA bundle), and with Mozilla&#39;s, the ones Firefox carries. On Windows, Mozilla&#39;s are used only when Windows&#39; own don&#39;t complete the chain; on macOS and Linux they are added to the system&#39;s. A Windows 10 or 11 that hasn&#39;t been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox&#39;s list, so such a site still downloads. One consequence: a root you removed from the system&#39;s store, or marked as not trusted, is still trusted by MDM when Mozilla&#39;s list has it, as Firefox trusts it.</p>
+<p>If a site still says <em>not trusted (self-signed or from an unknown issuer)</em>, its certificate isn&#39;t from an issuer any browser trusts. On a company or school network, a proxy or an antivirus that inspects HTTPS shows its own certificate instead of the site&#39;s: MDM trusts it when it is installed in the system&#39;s store, as Edge and Chrome do (Firefox has its own setting for it). Opening the site in Edge (on Windows) shows the same certificate MDM sees.</p>
+<h2 id="where-your-data-is">Where your data is</h2>
+<ul>
+<li>Installed or the plain zip: <code>%APPDATA%\misterdownloadmanager</code>. The list and settings are in <code>downloads.json</code>.</li>
+<li>Portable: the <code>data</code> folder next to <code>mazedownloadmanager.exe</code>.</li>
+<li>Linux: <code>~/.local/share/misterdownloadmanager</code>; a Mac: <code>~/Library/Application Support/misterdownloadmanager</code>.</li>
+<li>Passwords (Sites Logins, the proxy, debrid accounts) are in the system&#39;s keychain, not in <code>downloads.json</code>; see <a href="options-sites-logins.html#where-passwords-are-kept">Options → Sites Logins</a>.</li>
+</ul>
+<p>To back up your list, quit MDM (<strong>Tasks → Exit</strong>) and copy <code>downloads.json</code>.</p>
+<h2 id="updates">Updates</h2>
+<p><strong>Help → Check for updates...</strong> tells you whether a newer version is out, and what is new in it. <strong>Check for updates at every start</strong> in that window lets MDM look by itself: a few seconds after it starts, and once a day while it stays open. When there&#39;s a new version, its window opens in front.</p>
+<p>When there is one, <strong>Update now</strong> downloads it, checks it, puts it in place and restarts MDM; your list, settings and downloads stay as they are:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You installed</th>
+<th>What Update now does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows, the setup</td>
+<td>Runs the new setup without its windows. An installation for all users asks for the administrator&#39;s permission.</td>
+</tr>
+<tr>
+<td>Windows, the portable or plain zip</td>
+<td>Replaces the programs in their folder (a portable copy&#39;s <code>data</code> folder is kept).</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td>Replaces the app in Applications.</td>
+</tr>
+<tr>
+<td>Linux, the AppImage or the .tar.gz</td>
+<td>Replaces the AppImage, or the programs in their folder.</td>
+</tr>
+<tr>
+<td>Linux, the .deb or .rpm</td>
+<td>Opens the checked package in your system&#39;s package installer, which asks for your password.</td>
+</tr>
+<tr>
+<td>Linux, another package manager&#39;s package (pacman, ...)</td>
+<td>Nothing: the window says so, and your system&#39;s updates bring the new version.</td>
+</tr>
+</tbody></table></div>
+<p>MDM installs an update only when the release&#39;s list of checksums is signed by MDM&#39;s release key and the file matches it; anything else is refused, and <strong>Download</strong> opens the <a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases</a> page instead. Updating this way starts with version 0.2.1: earlier versions open the Releases page.</p>
+<p>MDM asks GitHub&#39;s API for the newest version (of MDM, and of yt-dlp). GitHub answers 60 such questions an hour for each internet address, so on a network many people share (a mobile or home internet provider that puts many customers behind one address, a campus, an office) others can use them up. MDM then reads GitHub&#39;s ordinary release pages instead, with the same checks of what it downloads. If GitHub refuses those too, the window says <strong>api.github.com refused the request (403 Forbidden): too many requests from your network for now</strong>: try again in an hour, or from another network.</p>
+<p>The AppImage can also be updated by AppImage tools (AppImageLauncher, Gear Lever, AppImageUpdate): it carries the address of its updates, and each release has its <code>.AppImage.zsync</code> file, so those tools download only the parts that changed. This starts with the AppImage of the version after 0.2.4.</p>
+<p><strong>Help → About MazeDownloadManager</strong> shows the version you have.</p>
+<p><img src="images/help/about-updates.webp" width="420" height="261" loading="lazy" alt="About MazeDownloadManager: its version, licence and links">
+<em>Help → About: the version you have.</em></p>
+<h2 id="reporting-a-problem">Reporting a problem</h2>
+<p>Choose <strong>Help → Report a problem</strong>. It opens the bug report form on GitHub with your MDM version, your system and its version, how MDM was installed and its interface language already filled in. Describe what happened, what you expected and the steps that make it happen. For a download, include the address if you can share it, and the reason shown under <strong>Status</strong>.</p>
+<p>You can also <a href="https://github.com/imaz444/MazeDownloadManager/issues/new">open the form yourself</a>; it asks for the same details.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-resume-broken-download.html">Resume a broken download →</a></li>
+<li><a href="browser-integration.html">Browser integration →</a></li>
+<li><a href="./">Back to the docs index →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

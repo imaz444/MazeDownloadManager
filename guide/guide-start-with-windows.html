@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I stop MDM from starting with Windows?: MazeDownloadManager</title>
+<meta name="description" content="Open Options, and on the General page untick Launch MazeDownloadManager on startup, then click OK. MDM then starts only when you open it, or when the browser hands it a download. Tick it again to">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-start-with-windows.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I stop MDM from starting with Windows?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-start-with-windows.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I stop MDM from starting with Windows?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#what-it-does-when-ticked">What it does when ticked</a></li><li><a href="#mdm-still-starts-by-itself">MDM still starts by itself</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Options</strong>, and on the <strong>General</strong> page untick <strong>Launch MazeDownloadManager on startup</strong>, then click <strong>OK</strong>. MDM then starts only when you open it, or when the browser hands it a download. Tick it again to have MDM start, hidden in the notification area, each time you sign in.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar). The <strong>General</strong> page opens.</li>
+<li>Untick <strong>Launch MazeDownloadManager on startup</strong> to stop it, or tick it to start MDM with Windows.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-startup.webp" width="430" height="531" loading="lazy" alt="Options, General, with Launch MazeDownloadManager on startup ringed">
+<em>Ticked, MDM starts with Windows; unticked, only when you open it.</em></p>
+<h2 id="what-it-does-when-ticked">What it does when ticked</h2>
+<p>MDM starts when you sign in, in the notification area with its window hidden, and its downloads, queues and Scheduler run. Click its icon there, or start MDM again, to show the window.</p>
+<p>It is off by default. On Linux and macOS, it starts MDM with your session the same way. In a portable copy, which writes nothing to the registry, the box is greyed.</p>
+<h2 id="mdm-still-starts-by-itself">MDM still starts by itself</h2>
+<ul>
+<li>The browser add-on starts MDM when you click a download link and MDM isn&#39;t running. To stop that, see <a href="guide-stop-catching-downloads.html">How do I stop MDM from catching downloads?</a>.</li>
+<li>A queue with a start time can wake the computer, and MDM has to be running for it: see <a href="queues-and-scheduler.html#wake-the-computer-to-run-a-queue">Queues and the Scheduler</a>.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-close-or-keep-running.html">Why doesn&#39;t MDM close when I click X? →</a></li>
+<li><a href="options.html#general">Every General setting →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

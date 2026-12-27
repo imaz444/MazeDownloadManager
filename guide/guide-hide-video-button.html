@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I hide the Download video button over videos?: MazeDownloadManager</title>
+<meta name="description" content="Open Options, and on the General page click Edit... next to Customize MDM Download panels in browsers. Untick Show a download button over videos in browsers to hide it everywhere, or list the sites">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-hide-video-button.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I hide the Download video button over videos?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-hide-video-button.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I hide the Download video button over videos?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#hide-it-everywhere">Hide it everywhere</a></li><li><a href="#hide-it-on-one-site">Hide it on one site</a></li><li><a href="#hide-it-on-one-video-or-in-full-screen">Hide it on one video, or in full screen</a></li><li><a href="#make-it-smaller">Make it smaller</a></li><li><a href="#it-still-shows-or-it-never-shows">It still shows, or it never shows</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Options</strong>, and on the <strong>General</strong> page click <strong>Edit...</strong> next to <strong>Customize MDM Download panels in browsers</strong>. Untick <strong>Show a download button over videos in browsers</strong> to hide it everywhere, or list the sites under <strong>Never show it on these sites:</strong>. The same window makes the button smaller under <strong>Button size:</strong>.</p>
+<h2 id="hide-it-everywhere">Hide it everywhere</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar). The <strong>General</strong> page opens.</li>
+<li>Click <strong>Edit...</strong> next to <strong>Customize MDM Download panels in browsers</strong>.</li>
+<li>Untick <strong>Show a download button over videos in browsers</strong>.</li>
+<li>Click <strong>OK</strong> in that window, and <strong>OK</strong> in Options.</li>
+</ol>
+<p>Pages already open in the browser follow the change within a few seconds, without a reload.</p>
+<p><img src="images/help/howto-video-button-off.webp" width="380" height="290" loading="lazy" alt="The Download panels window with Show a download button over videos in browsers ringed">
+<em>Untick the switch at the top to hide the button on every site.</em></p>
+<h2 id="hide-it-on-one-site">Hide it on one site</h2>
+<ul>
+<li>In the same window, add the site to <strong>Never show it on these sites:</strong>. Separate several sites with spaces; wildcards such as <code>*.example.com</code> or <code>youtube.*</code> work.</li>
+<li>Or, on the site itself, open the button&#39;s menu (the arrow next to it) and choose <strong>Never on</strong> the site. MDM remembers the site. To show it there again, click <strong>Turn on</strong> on the button&#39;s grey <strong>Off on this site</strong> tab.</li>
+</ul>
+<h2 id="hide-it-on-one-video-or-in-full-screen">Hide it on one video, or in full screen</h2>
+<p>Open the button&#39;s menu (the arrow next to it):</p>
+<ul>
+<li><strong>Hide on this video</strong> (or press <strong>Esc</strong>) hides it on that video only.</li>
+<li><strong>Hide the download button in full screen</strong> keeps it away while a video plays in full screen.</li>
+</ul>
+<p><strong>✕</strong> on the button hides it on that video too.</p>
+<h2 id="make-it-smaller">Make it smaller</h2>
+<p>In the <strong>Download panels</strong> window, <strong>Button size:</strong> has a scale, <strong>80%</strong>, <strong>100%</strong> or <strong>120%</strong>, and three forms under it:</p>
+<ul>
+<li><strong>Automatic</strong>, as installed: only the logo, the arrow and <strong>✕</strong> in a feed and over a small player, the button with its words over a big one.</li>
+<li><strong>Full</strong>: the button with its words wherever they fit.</li>
+<li><strong>Compact</strong>: only the logo, the arrow and <strong>✕</strong> on every video.</li>
+</ul>
+<p><img src="images/help/howto-video-button-size.webp" width="380" height="290" loading="lazy" alt="The Download panels window with Button size ringed">
+<em>Compact keeps only MDM&#39;s logo, the arrow and ✕ on every video.</em></p>
+<h2 id="it-still-shows-or-it-never-shows">It still shows, or it never shows</h2>
+<p>The button follows the rest of the browser integration: it doesn&#39;t show when <strong>Use advanced browser integration</strong> is off in <strong>Options → General</strong>, or when that browser is unticked under <strong>Capture downloads from the following browsers</strong>. Over YouTube&#39;s miniplayer it stays hidden unless the add-on&#39;s popup has <strong>Settings → Show the download button over YouTube&#39;s miniplayer</strong> on.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="browser-integration.html#the-download-button-over-videos">The download button over videos, in detail →</a></li>
+<li><a href="guide-stop-catching-downloads.html">How do I stop MDM from catching downloads from a site? →</a></li>
+<li><a href="guide-video-from-page.html">Download a video from a page →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link grabber and archives: MazeDownloadManager</title>
+<meta name="description" content="Link grabber gathers many links at once, sorts them into packages, and lets you tick the ones to download. MDM can then extract the archives it downloaded (zip, 7z, rar and more), by itself or when">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/link-grabber.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Link grabber and archives">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/link-grabber.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Link grabber and archives</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#where-links-come-from">Where links come from</a></li><li><a href="#packages">Packages</a></li><li><a href="#folders">Folders</a></li><li><a href="#models-datasets-and-releases">Models, datasets and releases</a></li><li><a href="#google-drive-folders">Google Drive folders</a></li><li><a href="#clicknload">Click&#39;n&#39;Load</a></li><li><a href="#looking-links-up">Looking links up</a></li><li><a href="#a-long-list">A long list</a></li><li><a href="#the-package-box">The package box</a></li><li><a href="#adding-the-links">Adding the links</a></li><li><a href="#batch-download-in-the-same-window">Batch download, in the same window</a></li><li><a href="#extracting-archives">Extracting archives</a></li><li><a href="#testing-archives">Testing archives</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p><strong>Link grabber</strong> gathers many links at once, sorts them into packages, and lets you tick the ones to download. MDM can then extract the archives it downloaded (zip, 7z, rar and more), by itself or when you ask.</p>
+<p><img src="images/grabber.webp" width="640" height="544" loading="lazy" alt="Link grabber"></p>
+<h2 id="where-links-come-from">Where links come from</h2>
+<ul>
+<li><strong>The browser.</strong> Right-click a page for <strong>Download all links with MazeDownloadManager</strong>, or select part of it for <strong>Download selected links with MazeDownloadManager</strong>. The page&#39;s referrer and cookies go with each link. Both also send the pictures located on the page (or in the selection), hidden at first (see <strong>Hide images located on this web page</strong> below).</li>
+<li><strong>A page&#39;s images.</strong> The browser add-on&#39;s toolbar button, <strong>This page → Find images</strong>, sends the pictures of a page at the largest size it lists, those you kept by size and type (<a href="browser-integration.html#images-on-this-page">Images on this page</a>).</li>
+<li><strong>Tasks → Import → From text file</strong> and <strong>From IDM export file</strong>. An <code>.ef2</code> file brings each download&#39;s referrer and cookies, and its file name when the list gives one (a <code>filename:</code> line; only the name, never a folder).</li>
+<li>Several links, or a <code>.txt</code> or <code>.ef2</code> list, dropped on the download list.</li>
+<li><strong>The clipboard.</strong> <strong>Tasks → Add batch download from clipboard</strong> (<strong>Ctrl+B</strong>, also in the tray icon&#39;s menu) reads the copied text when you choose it and lists every download link in it: <code>http</code>, <code>https</code>, <code>ftp</code> and magnet links, in a list, a forum post, Markdown or HTML, each once. A <code>thunder://</code>, <code>flashget://</code> or <code>qqdl://</code> link is listed as the address wrapped in it, so the same file linked wrapped and plain is one row; this holds for pasted text and imported lists too.</li>
+<li><strong>Pasting.</strong> Choose <strong>Tasks → Link grabber...</strong> and press <strong>Ctrl+V</strong>: every download link in the copied text is added.</li>
+<li><strong>A web page&#39;s address.</strong> Paste or copy the address of a page (<code>https://example.com/downloads</code>) and MDM reads the page and lists the links on it, as the browser&#39;s <strong>Download all links</strong> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page&#39;s scripts add after it loads come only through the browser.</li>
+<li><strong>A web page&#39;s files, from Add URL.</strong> In <strong>Add URL</strong>, tick <strong>Add the page&#39;s files instead of the page</strong> and paste a page&#39;s address: MDM reads the page and lists here only the files it links to (<code>http</code>, <code>https</code> and <code>ftp</code> links whose address names a file, and magnet links; not the page itself, not other pages), all ticked, in a package named after the page. Pick the ones you want (<strong>Check all</strong>, <strong>Uncheck all</strong>, a click, <strong>Shift</strong>+click, <strong>Ctrl</strong>+click, then <strong>Space</strong>; see <a href="#a-long-list">A long list</a>); only the ticked files are added. A page without files, or an address that isn&#39;t a web page, is added as any address is, and a message says so. An address that names a file (<code>…/setup.exe</code>) is added as it is, unread. The box stays as you left it.</li>
+<li><strong>A folder.</strong> Paste or copy the address of an <code>ftp://</code> folder (<code>ftp://ftp.example.org/pub/</code>) or of the page a web server makes of a folder (&quot;Index of /pub/&quot;), and MDM lists every file in it and in its subfolders, each folder&#39;s files in a package of their own. See <a href="#folders">Folders</a>.</li>
+<li><strong>A Hugging Face model or dataset, a GitHub release.</strong> Paste the address of a model or dataset on Hugging Face, of a folder in one, or of a release on GitHub, in <strong>Add URL</strong> or here, and MDM lists every file in it, with its size and folder. See <a href="#models-datasets-and-releases">Models, datasets and releases</a>.</li>
+<li><strong>A Google Drive folder.</strong> Paste a shared folder&#39;s link (<code>https://drive.google.com/drive/folders/…</code>) in <strong>Add URL</strong> or here, or right-click it in the browser and choose <strong>Download with MazeDownloadManager</strong>, and MDM lists every file in it and in its subfolders. See <a href="#google-drive-folders">Google Drive folders</a>.</li>
+<li><strong>Click&#39;n&#39;Load</strong> buttons on link sites, once you turn it on. See <a href="#clicknload">Click&#39;n&#39;Load</a>.</li>
+</ul>
+<p>Magnet links are listed with the web links, from every one of these: a page&#39;s links in the browser, a page MDM reads, Add URL&#39;s page files, a pasted or copied text, a list. A magnet link shows as <strong>Magnet link</strong> and isn&#39;t looked up: once you click <strong>Start</strong> or <strong>Add to queue</strong>, MDM finds the torrent&#39;s files and adds it with all of them, in the package&#39;s folder (or the <strong>Torrents</strong> folder when the package has none), in the queue you chose. The same torrent is listed once, however its magnet links differ (its name, its trackers): MDM tells them apart by the torrent&#39;s hash.</p>
+<p>Links that come while the window is open join the ones already there. A link that is already in the window isn&#39;t added twice. A link that is already in your download list goes under <strong>Already in the list</strong>, unticked.</p>
+<h2 id="packages">Packages</h2>
+<p>Each package is a row you can open and close (click its arrow, double-click it, or press <strong>Right</strong> and <strong>Left</strong>). Ticking a package ticks all its links; its box is half-filled when only some are ticked.</p>
+<ul>
+<li><strong>The volumes of one archive</strong> (<code>movie.part1.rar</code>, <code>movie.part2.rar</code>…, or <code>backup.7z.001</code>, <code>backup.7z.002</code>…) form one package named after the archive, as long as they come from the same site.</li>
+<li><strong>The other links of one page</strong> form a package named after the page.</li>
+<li><strong>Everything else</strong> goes into <strong>Various files</strong>.</li>
+<li><strong>Links a site packed</strong> (Click&#39;n&#39;Load) keep the site&#39;s packages and names, with their archive password when the site gave one.</li>
+<li><strong>A folder&#39;s files</strong> form a package for each folder, named after it, whose <strong>Save to</strong> keeps the folder&#39;s tree (see <a href="#folders">Folders</a>).</li>
+<li><strong>A model&#39;s, a dataset&#39;s or a release&#39;s files</strong> form one package, whose <strong>Save to</strong> keeps their folders (see <a href="#models-datasets-and-releases">Models, datasets and releases</a>).</li>
+</ul>
+<h2 id="folders">Folders</h2>
+<p>Give Link grabber a folder&#39;s address, the way you give it a page&#39;s: paste it with <strong>Ctrl+V</strong>, copy it for <strong>Tasks → Add batch download from clipboard</strong>, put it in a list for <strong>Tasks → Import</strong>, or drop it on the download list.</p>
+<ul>
+<li><strong>An FTP folder</strong>: an <code>ftp://</code>, <code>ftpes://</code> or <code>ftps://</code> address that ends in <code>/</code> (<code>ftp://ftp.example.org/pub/</code>). MDM logs in as it does for a download from that address (its user name and password, else your Sites Logins, else as anonymous) and asks the server for the folder&#39;s list. Each file comes with the size the server lists, so it isn&#39;t looked up again.</li>
+<li><strong>A web server&#39;s folder listing</strong>: the page Apache, nginx, IIS and other servers make of a folder without its own page, titled <strong>Index of /pub/</strong> (or <strong>Directory listing for /pub/</strong>). MDM recognizes it, so it reads the folder instead of listing the page&#39;s links.</li>
+</ul>
+<p>Link grabber then lists every file in the folder and in its subfolders. Each folder&#39;s files are a package named after the folder, and its <strong>Save to</strong> is that folder under your download folder (<strong>Options → Save to</strong>), so the tree is kept: <code>ftp://ftp.example.org/pub/iso/disc.iso</code> goes to <code>Downloads\pub\iso\disc.iso</code>. Tick what you want; <strong>Hide web pages</strong> and the package boxes work as for any links.</p>
+<p><strong>Options → Archives and Link grabber → Folders: 3 levels deep, types: ...</strong> sets how far MDM goes and what it keeps:</p>
+<ul>
+<li><strong>Levels deep</strong>: how many levels of subfolders are read, 3 by default, at most 10. 0 lists the folder&#39;s own files only.</li>
+<li><strong>Types</strong>: only the files of these types, written as on the <strong>File types</strong> page (<code>ISO ZIP R0*</code>). Empty (the default) keeps every type.</li>
+</ul>
+<p>MDM stays inside the folder you gave. It never goes up to the folder above (<code>../</code>), never onto another site, never through a link the listing makes to somewhere else, and an FTP folder&#39;s links to other folders (symbolic links) aren&#39;t followed. A name that isn&#39;t a plain file or folder name (one with <code>/</code> or <code>\</code> in it, <code>..</code>) is left out. One folder lists at most 10,000 files, and MDM reads at most 500 folders for it; past that, the window&#39;s <strong>Source</strong> line says the folder was listed only in part (<strong>pub: only its first 10000 files</strong>).</p>
+<p>Folders are read only with <strong>Look links up when they arrive</strong> on (the default), as web pages are. An FTP address without its final <code>/</code> is taken for a file.</p>
+<h2 id="models-datasets-and-releases">Models, datasets and releases</h2>
+<p>Paste one of these addresses in <strong>Add URL</strong> (<strong>Ctrl+N</strong>), or in Link grabber with <strong>Ctrl+V</strong> (copied, imported or dropped works too):</p>
+<ul>
+<li><strong>A Hugging Face model or dataset</strong>: <code>https://huggingface.co/&lt;owner&gt;/&lt;name&gt;</code> or <code>https://huggingface.co/datasets/&lt;owner&gt;/&lt;name&gt;</code>, the whole repository.</li>
+<li><strong>A folder of one</strong>, at a branch, a tag or a commit: the address of the folder&#39;s page, <code>https://huggingface.co/&lt;owner&gt;/&lt;name&gt;/tree/&lt;revision&gt;/&lt;folder&gt;</code>.</li>
+<li><strong>A GitHub release</strong>: <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/releases/tag/&lt;tag&gt;</code>, or <code>…/releases/latest</code> for the newest one. A tag without a release lists its source code.</li>
+</ul>
+<p>MDM asks the site&#39;s public API for the list of files and opens Link grabber with all of them in one package: each file with its size and the folder it is in, <strong>unticked</strong>, so you tick only what you need (the package&#39;s box ticks them all). Its <strong>Save to</strong> is the address&#39;s path under your download folder (<strong>Options → Save to</strong>), and each file keeps its folder inside it: <code>onnx/model.onnx</code> of <code>huggingface.co/org/tiny</code> goes to <code>Downloads\org\tiny\onnx\model.onnx</code>, a dataset&#39;s files under <code>Downloads\datasets\…</code>, a release&#39;s under <code>Downloads\&lt;owner&gt;\&lt;repo&gt;\&lt;tag&gt;</code>. A folder of a repository keeps its place in it (<code>org\tiny\onnx\…</code>), so files you take later from another folder land beside it. <strong>Start</strong> or <strong>Add to queue</strong> adds them as one group, with one summary when the last is done.</p>
+<ul>
+<li><strong>Checked against the site&#39;s digest.</strong> Hugging Face publishes a SHA-256 for each large file, GitHub for each release file. MDM checks the finished file against it, as <strong>Verify checksum</strong> does; a file that doesn&#39;t match stays unfinished and says so (<strong>the file&#39;s SHA-256 checksum doesn&#39;t match</strong>), and <strong>Redownload</strong> fetches it again. Small files kept in the repository itself, and a release&#39;s source code, have no digest of their own to check.</li>
+<li><strong>One version.</strong> A repository&#39;s files are asked at the commit its branch or tag pointed to when it was listed, so a branch that moves on while they download never mixes two versions.</li>
+<li><strong>Straight from the sites.</strong> Files come from Hugging Face&#39;s and GitHub&#39;s own servers, never through a mirror, through MDM&#39;s own connections, speed limits and proxy, like any download.</li>
+<li><strong>Gated models.</strong> A repository whose files need its terms accepted downloads with your Hugging Face access token: accept the terms on its page, make a token in your Hugging Face settings, and add it in <strong>Options → Sites Logins</strong> with the site <code>huggingface.co</code>, any user name and the token as the password. It is kept with your other passwords, in the system&#39;s keychain, and sent only to <code>huggingface.co</code>, never on to the servers it sends the files from. The Source line says when a gated repository has no token yet.</li>
+<li><strong>Limits.</strong> Both sites let only so many requests through from a computer without an account (GitHub 60 an hour). When the limit is reached, the address&#39;s row says <strong>Try again later</strong>, and its tip says for how long.</li>
+</ul>
+<p>What a site&#39;s list says is checked before it is used: a file whose path would lead out of its folder (<code>..</code>, an absolute path, a drive letter, a device name such as <code>CON</code>) is left out, and the Source line counts them. At most 10,000 files are listed for one address. As folders are, they are read only with <strong>Look links up when they arrive</strong> on (the default).</p>
+<h2 id="google-drive-folders">Google Drive folders</h2>
+<p>Paste a shared folder&#39;s link, the one Drive&#39;s <strong>Share → Copy link</strong> gives (<code>https://drive.google.com/drive/folders/…?usp=sharing</code>), in <strong>Add URL</strong> (<strong>Ctrl+N</strong>) or in Link grabber with <strong>Ctrl+V</strong>. MDM reads the folder&#39;s page, the one your browser opens, and its subfolders&#39; pages, one after the other, and opens Link grabber with all their files in one package, <strong>ticked</strong>, each with its name and size and the subfolder it is in. Its <strong>Save to</strong> is a folder of the Drive folder&#39;s name under your download folder (<strong>Options → Save to</strong>), and each file keeps its subfolders inside it: <code>Day 2/hills.jpg</code> of a folder named <code>Holiday photos</code> goes to <code>Downloads\Holiday photos\Day 2\hills.jpg</code>. <strong>Start</strong> or <strong>Add to queue</strong> adds them as one group, with one summary when the last is done.</p>
+<ul>
+<li><strong>Each file as a single Drive file.</strong> Every file downloads the way a Drive file&#39;s own link does (<a href="adding-downloads.html#google-drive-links">Google Drive links</a>): from Google&#39;s own servers, through MDM&#39;s connections, speed limits and proxy, past the <strong>can&#39;t scan this file for viruses</strong> page as <strong>Download anyway</strong> does. When Drive refuses one (too many downloads lately, a sign-in needed, no access), that file says so in its row, and the others go on.</li>
+<li><strong>Google Docs, Sheets and Slides</strong> come as Word (<code>.docx</code>), Excel (<code>.xlsx</code>) and PowerPoint (<code>.pptx</code>) files, Drawings as <code>.png</code>; their size shows once they are looked up. <strong>Forms, shortcuts and Sites</strong> aren&#39;t files: they are left out, and the Source line says how many.</li>
+<li><strong>Folders shared with your account only.</strong> Sign in to Google in your browser, right-click the folder&#39;s link there and choose <strong>Download with MazeDownloadManager</strong>: the browser add-on passes your Google sign-in with it, and MDM uses it for the folder&#39;s pages and its files, on Google Drive only. Pasted without one, the folder&#39;s row says <strong>Needs a sign-in</strong>.</li>
+<li><strong>50 items a folder.</strong> Drive&#39;s page lists a folder&#39;s first 50 items, so a folder (or a subfolder) with more shows only 50 of them. The Source line says so when a folder shows 50; Drive&#39;s own <strong>Download</strong> on the folder gets all of it, as a zip, which the browser add-on hands to MDM.</li>
+<li><strong>Names.</strong> Drive lets a name hold characters a disk doesn&#39;t take (<code>a/b</code>, <code>x:y</code>) or be a Windows device&#39;s name (<code>CON</code>); MDM makes them plain names (<code>a_b</code>, <code>x_y</code>, <code>_CON</code>), as for any download. A name that is only dots (<code>..</code>) is left out, and the Source line counts it. A file&#39;s address is made from its Drive ID, never taken from the page.</li>
+</ul>
+<h2 id="clicknload">Click&#39;n&#39;Load</h2>
+<p>Many link sites have a <strong>Click&#39;n&#39;Load</strong> button that sends their links straight to a download manager on your computer, as JDownloader&#39;s documentation for web sites describes. Turn it on in <strong>Options → Archives and Link grabber → Accept Click&#39;n&#39;Load from web pages</strong> (off by default). MDM then listens on port 9666 of this computer only, and the links a page sends open in Link grabber, with the page&#39;s package name and archive password.</p>
+<p>Any web page can send links there, not only the link site you are on, so MDM is careful with them:</p>
+<ul>
+<li><strong>The first time a site sends links, MDM asks</strong>: <strong>Allow</strong> (that site&#39;s links go to Link grabber from now on), <strong>Block</strong> (they never do), or <strong>Not now</strong> (these links are dropped, and the site is asked again next time). The site is the one your browser names, never what the page claims. When the browser names none (a page that hides where it is, or one inside a sandboxed frame), the window says <strong>An unknown site</strong>: it is asked about every time, and its answer is never kept. Turning Click&#39;n&#39;Load off forgets the answers.</li>
+<li><strong>Links a page sent aren&#39;t looked up</strong>: Link grabber shows them as <strong>Not looked up</strong>, and no request leaves for them, with or without your Sites Logins or debrid accounts, until you add them to the queue. Nothing is downloaded before that.</li>
+<li><strong>Links to this computer or your network are left out</strong>: a link to <code>localhost</code>, to a private or link-local address (<code>192.168.…</code>, <code>10.…</code>, <code>172.16.…</code>, <code>169.254.…</code>, their IPv6 kin), or to a name without a dot or under <code>.local</code>, <code>.lan</code> or <code>.internal</code> never reaches Link grabber. A link site&#39;s files aren&#39;t there, and such an address could be your router or another device. MDM judges the address as written: a public-looking name that points into your network isn&#39;t recognized, so look at a package before you add it.</li>
+<li><strong>Limits</strong>: at most 10 posts a minute from one site, 500 links and 256 KB a post; more is refused, and one site&#39;s posts don&#39;t use up another&#39;s. At most 20 posts wait for an answer. A site brings MDM&#39;s window to the front at most once a minute; its links still arrive in Link grabber in between.</li>
+<li>The page&#39;s own address isn&#39;t sent as the links&#39; referrer: a page could name any.</li>
+<li><strong>MDM doesn&#39;t say it is JDownloader.</strong> Some sites first ask whether JDownloader is running (a script named <code>jdcheck.js</code>) and show their button only then. MDM doesn&#39;t answer that question, so such a site may say no program was found; a site that simply sends its form works.</li>
+<li>Only one program can listen on port 9666. If JDownloader is running, MDM says so: close it, then turn the option off and on again.</li>
+<li>A button that sends a DLC container instead of links isn&#39;t taken: reading one needs a key MDM can&#39;t use. The site&#39;s plain links, or its Click&#39;n&#39;Load button, are the way.</li>
+<li>Some sites hide the key in a script MDM doesn&#39;t run (only the plain form the documentation shows is read): then their button reports a failure, and the site&#39;s plain links are the way.</li>
+</ul>
+<h2 id="looking-links-up">Looking links up</h2>
+<p>As links arrive, MDM asks each server about its file, as IDM&#39;s <strong>Download all links</strong> does. A few links are checked at a time, and only a few from any one site. Each link then shows its real name and size, and a status:</p>
+<ul>
+<li><strong>Online</strong>: the server has the file.</li>
+<li><strong>Offline (404)</strong>: it doesn&#39;t. The link is unticked.</li>
+<li><strong>Needs a login</strong>: the server wants a user name and password, or the page&#39;s cookies.</li>
+<li><strong>Busy, try later</strong>: the server asked to wait.</li>
+</ul>
+<p>Turn the look-ups off in <strong>Options → Archives → Look links up when they arrive</strong>. Some file hosts count a look-up as a download. With the look-ups off, MDM asks nothing of the network until you start, so a web page&#39;s address isn&#39;t read for its links either.</p>
+<p><strong>Hide web pages</strong> (on by default) leaves out links to pages (<code>.html</code>, <code>.php</code> and the like, and any link whose look-up found a web page): they are neither shown nor downloaded.</p>
+<p><strong>Hide images located on this web page</strong> leaves out the pictures the browser found shown on the page (its images, at the largest size the page lists for each), so the list holds the page&#39;s links. It is ticked again each time a page&#39;s links come with such pictures, and not remembered: untick it to see the pictures and tick the ones you want; while it is ticked they are neither shown nor downloaded. A link to a picture (a thumbnail linking to its full size) is a link like any other and always shows, even when the same picture is also shown on the page.</p>
+<h2 id="a-long-list">A long list</h2>
+<p>With hundreds of links, make the window bigger: it resizes from any edge or corner and maximizes, the list takes all the room it gains, and it opens at the size you left it at next time.</p>
+<p>To tick or untick many rows at once, pick them as in the download list: Ctrl-click adds or drops a row, Shift-click (or Shift with the arrows) picks a run, Ctrl+A picks them all. Then press Space, or right-click them and choose <strong>Check</strong> or <strong>Uncheck</strong>.</p>
+<h2 id="the-package-box">The package box</h2>
+<p>The box under the list edits the package you selected:</p>
+<ul>
+<li><strong>Name</strong>: the package&#39;s name, kept with its downloads.</li>
+<li><strong>Save to</strong>: the folder its files go to. When a package holds several kinds of files, the box says <strong>Each file&#39;s category folder</strong>: each file goes to its category&#39;s folder (<strong>Options → Save to</strong>), as Import always did.</li>
+<li><strong>Password</strong>: the archives&#39; password, if they have one. It is kept in memory only and is never saved by itself: to keep one for other packages, add it to your <a href="#archive-passwords">archive passwords</a>.</li>
+<li><strong>Extract when done</strong>: ticked by itself when the package holds an archive.</li>
+<li><strong>Delete archives after extracting</strong>: once extracted, the archives go to the Recycle Bin (the Trash on macOS and Linux).</li>
+</ul>
+<h2 id="adding-the-links">Adding the links</h2>
+<ul>
+<li><strong>Queue</strong> (left of the buttons) is the queue the downloads go to: the <strong>Main download queue</strong> at first, then the one you chose last time. Web links and magnet links go to the same queue. It shows while <strong>Options → Downloads → Show queue selection panel on closing batch download dialogs</strong> is on (the default); turned off, everything goes to the <strong>Main download queue</strong>.</li>
+<li><strong>Start</strong> adds the ticked links to that queue and starts the queue. It downloads as many files at once as the queue allows.</li>
+<li><strong>Add to queue</strong> adds them to that queue without starting them, as IDM&#39;s import does.</li>
+<li><strong>Cancel</strong> closes the window and adds nothing.</li>
+</ul>
+<h2 id="batch-download-in-the-same-window">Batch download, in the same window</h2>
+<p>Link grabber has two tabs. <strong>Links</strong> is the list above; <strong>Batch download</strong> makes numbered addresses from one address with an asterisk (<code>https://example.com/photo*.jpg</code>, numbers or letters from–to, a login if the server needs one, a folder), as described in <a href="adding-downloads.html#batch-download-many-numbered-files">Batch download</a>. <strong>Tasks → Add batch download</strong> opens Link grabber on that tab, and so does <strong>Tasks → Add batch download from clipboard</strong> when the copied text is one numbered address; copied links open the <strong>Links</strong> tab.</p>
+<p>On the <strong>Batch download</strong> tab:</p>
+<ul>
+<li><strong>Add to queue</strong> and <strong>Start</strong> add every address the pattern makes to the queue chosen under the tabs, as Batch download&#39;s <strong>OK</strong> did.</li>
+<li><strong>Add to list</strong> puts them in the <strong>Links</strong> tab instead, as one package (named after the pattern, saved to the folder you chose): there they are looked up like any link, a missing number shows as not found and comes unticked, and you tick the ones you want before adding them with the other links.</li>
+</ul>
+<h2 id="extracting-archives">Extracting archives</h2>
+<p>MDM itself extracts zip archives (AES-encrypted and Deflate64 ones too), tar, tar.gz and tar.xz archives, and single <code>.gz</code> and <code>.xz</code> files.</p>
+<p><strong>7z and RAR archives need 7-Zip</strong>, a free program (<a href="https://www.7-zip.org/">7-zip.org</a>). MDM runs it when it is installed, for split and encrypted archives too. RAR&#39;s own extraction code can&#39;t be part of a free program like MDM, and 7-Zip extracts 7z best.</p>
+<p><strong>Options → Archives</strong> says whether 7-Zip was found. Without it, a 7z or RAR archive isn&#39;t extracted, and the <strong>7-Zip needed</strong> window says so, with a <strong>Get 7-Zip</strong> button. To silence future reminders from automatic extraction, tick <strong>Don&#39;t show this dialog again</strong> and choose <strong>OK</strong>. The download log still records the failure, and choosing <strong>Extract</strong> yourself still shows the explanation. On Linux, install your distribution&#39;s <code>7zip</code> (or <code>p7zip</code>) package: MDM finds <code>7zz</code>, <code>7z</code> or <code>7za</code> on its own.</p>
+<p>Another archiver built on 7-Zip does as well, so there is no need for a second copy. On Windows MDM finds the 7-Zip that <strong>PeaZip</strong> brings with it (<code>PeaZip\res\bin\7z\7z.exe</code> in Program Files) and <strong>NanaZip</strong>&#39;s command line (<code>NanaZipC.exe</code>) by itself, after 7-Zip&#39;s own folders. For any other, such as a portable copy or one installed for your user only, press <strong>Use another program...</strong> in <strong>Options → Archives</strong> and choose its 7-Zip command line program: <code>7z.exe</code>, <code>7za.exe</code> or <code>7zz</code>, not the archiver&#39;s own window. MDM runs it once to see that it answers as 7-Zip, then uses it for 7z and RAR archives, with the same arguments as always. <strong>Find 7-Zip automatically</strong> goes back to the one MDM finds, which is also used if the chosen program is removed.</p>
+<h3 id="in-place-with-hatchzip">In place, with HatchZip</h3>
+<p><a href="https://hatchzip.dev">HatchZip</a> is another free extractor (MIT or Apache-2.0), optional. MDM uses its command line program, <code>hatchzip</code>, when it is on the PATH (its installers and packages put it there; the desktop app alone isn&#39;t enough):</p>
+<ul>
+<li><strong>Options → Archives → Extract in place with HatchZip</strong> (off by default): HatchZip removes the archive while its files come out, so a 180 GB download that unpacks to 200 GB needs a little over 200 GB, not 380 GB. It reads zip, 7z, RAR and tar archives, split ones too; single <code>.gz</code> and <code>.xz</code> files are still extracted by MDM. A solid RAR archive can&#39;t be extracted in place (HatchZip says so before it changes anything): MDM then extracts it as usual, with 7-Zip, and keeps the archive. HatchZip&#39;s own release builds read RAR; a build from crates.io doesn&#39;t.</li>
+<li>Before it changes anything, HatchZip checks that the files fit and proves the password. A missing or wrong password, or too little room, changes nothing: the log says so, and the <strong>Archive password</strong> window asks as usual. The password goes to HatchZip through its environment, never on its command line.</li>
+<li>The files go where <strong>What an archive holds goes</strong> says, as with any other extraction. On the way they are in a folder named <code>&lt;archive&gt;.hatchzip-out</code> beside the archive.</li>
+<li>If it stops partway (MDM closed, the download deleted, the disk filled by something else), the files extracted so far stay in that folder and the rest is still in the archive. <strong>Extract</strong> continues where it stopped, even with the option off: only HatchZip can finish such an archive. MDM continues only a run it started itself (it keeps a note of it in its own data): a HatchZip progress file (<code>&lt;archive&gt;.hatchzip</code>) that comes with a download or a torrent starts nothing, and that archive is extracted as usual.</li>
+<li>Nothing HatchZip extracted is ever deleted, those files are no longer in the archive. Entries MDM leaves out (links, names leading outside the folder) stay in that folder, and so do the files a failed move couldn&#39;t put in place (a file held open by another program); the log says where. So after an extraction in place, a link an archive held that MDM considers unsafe is still in your download folder, inside <code>&lt;archive&gt;.hatchzip-out</code>: it is never followed or moved, but it isn&#39;t removed either, as it is by every other extraction. Look at what is left in that folder before you open it.</li>
+<li><strong>Then move the archives to the Recycle Bin</strong> has nothing to move afterwards: the archive is already gone.</li>
+<li>7z and RAR archives still need 7-Zip when the option is off.</li>
+</ul>
+<p>An archive is extracted:</p>
+<ul>
+<li>when its package says <strong>Extract when done</strong>,</li>
+<li>when <strong>Options → Archives → Extract archives when their download completes</strong> is on (off by default), for any other download,</li>
+<li>when you right-click a finished archive and choose <strong>Extract</strong>.</li>
+</ul>
+<p>A split archive is extracted once, when its last volume is downloaded. The files go next to the archive:</p>
+<ul>
+<li>into a folder named after the archive when it holds several things at its top (or always, or never: <strong>Options → Archives</strong>),</li>
+<li>a file that is already there is kept, and the new one is numbered: <code>report (1).txt</code>.</li>
+</ul>
+<p>Extracted files are marked as coming from the internet, as the archive is, so Windows still warns before running a program from it.</p>
+<p>MDM extracts safely. A name that would lead outside the folder is left out, and so is a link to somewhere else on the disk. An archive that would write far more than its size, or more than the disk has room for, stops before it fills it. When something goes wrong, nothing but the archive is left behind.</p>
+<p>The download&#39;s log (hover over it in the list) says what happened: <strong>Extracted 12 files to …</strong>, or why not, for example <strong>Couldn&#39;t extract movie.7z.001: volume 3 of it is missing</strong>. Every archive is tried without a password first. One that turns out to be encrypted is tried with its package&#39;s password, then with each of your saved passwords (<strong>Options → Archives → Archive passwords...</strong>), in their order, so an archive that needs no password never meets them. Only when none fits does the <strong>Archive password</strong> window open. Type the password and click <strong>Extract</strong>, or <strong>Cancel</strong> to leave the archive as it is. Tick <strong>Remember it for other archives</strong> (it starts unticked) to add it to the saved passwords. 7-Zip is given each password on its input, never on its command line, where other programs on the computer could read it.</p>
+<h3 id="archive-passwords">Archive passwords</h3>
+<p><strong>Options → Archives → Archive passwords...</strong> keeps the passwords you use again and again (a site&#39;s own, say), one per line. The download&#39;s log says <strong>Trying the saved archive passwords...</strong> while MDM tries them. The one that opens an archive moves to the top of the list, so the passwords you need most are tried first. A package&#39;s password (one you typed in Link grabber, or one that came with the links) is tried first and never added to the list by itself; when it is one of your saved passwords already, it moves to the top like any other. A password typed in the <strong>Archive password</strong> window is added only with <strong>Remember it for other archives</strong> ticked, and only once it fits. The list is kept in the system&#39;s keychain, as the other passwords are (see <a href="debrid.html#where-the-sign-in-is-kept">Where the sign-in is kept</a>).</p>
+<p>Each try starts the extraction again: with a long list and a large archive whose file names aren&#39;t encrypted, it can take a moment before the right one is found.</p>
+<h2 id="testing-archives">Testing archives</h2>
+<p>A finished archive can still be broken: a server sent wrong bytes, or a proxy on the way mangled part of the file. It shows only when someone opens it, often much later. So MDM tests ZIP, 7z and RAR archives, split ones too once every volume is in, when their download completes: <strong>Options → Archives → Test archives when their download completes</strong> is on by default, up to 4 GB. A test reads the whole archive, so a larger one is tested only when you ask: right-click a finished archive and choose <strong>Test archive</strong>, whatever its size.</p>
+<ul>
+<li>The test is 7-Zip&#39;s (<code>7z t</code>, with the 7-Zip that <strong>Options → Archives</strong> names): every file in the archive is read back and checked, and nothing is written. Without 7-Zip, MDM tests ZIP archives itself; 7z and RAR archives aren&#39;t tested.</li>
+<li>The download counts as done once its test is over. The list says <strong>Checking 45%</strong> meanwhile, its queue waits for it, and its <strong>Download complete</strong> window, its sound and its extraction come after the test.</li>
+<li>An archive protected by a password isn&#39;t tested, as its files can&#39;t be read without it: the log says <strong>Couldn&#39;t test photos.zip: it needs a password</strong>. Nor are tar, gz and xz files.</li>
+<li>A damaged archive says <strong>Damaged</strong> in the list, its log names the damaged files, and the <strong>Damaged archive</strong> window offers <strong>Redownload</strong>: it downloads the archive (every volume of a split one) again from the start. It isn&#39;t extracted by itself; <strong>Extract</strong> still tries it.</li>
+<li>A ZIP in one file is repaired instead, when MDM can tell where its damaged files are in it: their bytes alone are downloaded again, from the same server, and the archive is tested once more. The log says <strong>Downloading the damaged parts again (1.20 MB)</strong>, then <strong>Tested again: the archive has no errors now</strong>. The bytes come only from the same version of the file: MDM asks for them as it resumes any download (with the file&#39;s ETag or date, <code>If-Range</code>), and checks the bytes just before each part against the ones on disk. A file that changed on the server stops the download with <strong>the file changed on the server</strong> instead of mixing two versions: <strong>Redownload</strong> downloads the new one. An archive still damaged after that is offered for <strong>Redownload</strong>.</li>
+<li>7z and RAR archives keep their files in blocks whose place in the file 7-Zip&#39;s test doesn&#39;t give, and a split archive&#39;s volumes are separate downloads: those are tested, and offered for <strong>Redownload</strong> when damaged, never repaired in part.</li>
+<li>A split archive (<code>photos.zip.001</code>, <code>photos.z01</code>, <code>notes.7z.001</code>, <code>movie.part1.rar</code>, <code>movie.r00</code>) is tested once, from its first volume, when every volume is downloaded, whichever of them finishes last. Its volumes often finish one after another (a queue that downloads one at a time, a host that makes you wait between files), and the ones in so far read as an archive cut short, so they aren&#39;t tested on their own. <strong>Test archive</strong> on a split archive not complete yet says so: <strong>Not tested yet: photos.zip.001 isn&#39;t complete (volume 3 isn&#39;t there yet)</strong>.</li>
+<li>Closing MDM stops a test; the archive is tested again at the next start.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="adding-downloads.html">Adding downloads →</a></li>
+<li><a href="options-archives.html">Options → Archives →</a></li>
+<li><a href="browser-integration.html">Browser integration →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

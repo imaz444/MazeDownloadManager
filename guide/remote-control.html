@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control MDM from your phone: MazeDownloadManager</title>
+<meta name="description" content="Add a download from your phone, or from another computer at home, and watch it run on the computer where MDM is: paste a link or a magnet link, send a .torrent file, see the list with its progress,">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/remote-control.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Control MDM from your phone">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/remote-control.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Control MDM from your phone</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#turn-it-on">Turn it on</a></li><li><a href="#pair-your-phone">Pair your phone</a></li><li><a href="#what-the-page-does">What the page does</a></li><li><a href="#your-paired-devices">Your paired devices</a></li><li><a href="#send-downloads-to-a-phone-or-another-computer">Send downloads to a phone or another computer</a></li><li><a href="#where-it-listens">Where it listens</a></li><li><a href="#security">Security</a></li><li><a href="#for-developers-the-send-to-device-protocol">For developers: the Send to device protocol</a></li></ul></nav><article>
+<p>Add a download from your phone, or from another computer at home, and watch it run on the
+computer where MDM is: paste a link or a magnet link, send a <code>.torrent</code> file, see the list with
+its progress, and pause, start or remove downloads. Your phone opens a small page that MDM
+itself serves; nothing is installed on the phone, and no outside service is involved.</p>
+<p>The remote control is <strong>off until you turn it on</strong>, it answers <strong>only phones and computers you
+paired</strong> with a code MDM shows, and it listens <strong>only on your local network</strong> (your Wi-Fi or your
+cable), never on an address the internet can reach.</p>
+<p><img src="images/options-remote.webp" width="430" height="531" loading="lazy" alt="Options, Remote"></p>
+<p>The quickest way is <strong>Phone</strong> in the toolbar: it goes step by step through getting the Android app,
+letting phones in and typing the code, and then lists <strong>Your phones</strong>. The app connects from its
+<strong>Settings → My PC</strong> (<a href="android.html#connect-it-to-your-pc">MDM on Android</a>); an iPhone, or a phone
+without the app, uses its browser, as below.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<ol>
+<li><strong>Options → Remote</strong>.</li>
+<li>Tick <strong>Let phones and computers on the local network control MDM</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>The page then says <strong>On</strong> and shows the address to open, such as <code>https://192.168.1.20:8463/</code>.</p>
+<p>The first time, Windows may ask whether to let MDM communicate on networks: allow it on private
+networks, or the phone can&#39;t reach MDM.</p>
+<h2 id="pair-your-phone">Pair your phone</h2>
+<ol>
+<li>On the computer: <strong>Options → Remote → Pair a device...</strong> It shows a QR code, the address and an
+8-digit code.</li>
+<li>On the phone, on the same Wi-Fi: scan the QR code with the camera (or type the address).</li>
+<li>The browser warns that the connection&#39;s certificate isn&#39;t trusted. That is expected: MDM made
+its own certificate, on your computer, and no public authority knows it. To be sure the page is
+your MDM&#39;s, open the warning&#39;s details: the certificate&#39;s <strong>SHA-256 fingerprint</strong> is the one
+<strong>Options → Remote</strong> shows. Then continue to the page (<strong>Advanced → Proceed</strong> in Chrome,
+<strong>Show details → visit this website</strong> in Safari).</li>
+<li>The code is filled in when you scanned the QR code; otherwise type it. Give the phone a name,
+and tap <strong>Pair</strong>. The window on the computer says so, and closes with <strong>Done</strong>.</li>
+</ol>
+<p>A code works once, for ten minutes, and not after five wrong tries: click <strong>New code</strong> for
+another. To keep the page one tap away, add it to the phone&#39;s home screen (the browser&#39;s menu:
+<strong>Add to Home screen</strong>).</p>
+<p><img src="images/remote-phone.webp" width="390" height="844" loading="lazy" alt="The page on a phone"></p>
+<h2 id="what-the-page-does">What the page does</h2>
+<ul>
+<li><strong>Add</strong>: a download&#39;s address or a magnet link, or a <code>.torrent</code> file from the phone. Pick a
+<strong>Category</strong> (or let the file&#39;s type pick it), and <strong>When</strong>: <strong>Start now</strong>, or wait in a queue.
+A torrent is added with all its files, once MDM has read them (a magnet link can take a moment).</li>
+<li><strong>The list</strong>: every download with its progress, speed and size, with <strong>All</strong>, <strong>Unfinished</strong>
+and <strong>Finished</strong>. <strong>Pause</strong> and <strong>Start</strong> each one; <strong>×</strong> removes it from the list, and with
+<strong>Delete the file too</strong>, deletes its file from the computer.</li>
+<li><strong>The queues</strong>: start and stop each one.</li>
+<li>The bar at the top shows the total speed and the free space where your downloads go.</li>
+</ul>
+<p>Downloads added from the phone are like the ones you add on the computer: they go into the
+category&#39;s folder, follow the queues, the Scheduler and the speed limits, and go through the
+network adapter you chose in <strong>Options → Proxy / Socks</strong> (and stop when it disconnects). The
+page shows the language your phone uses when MDM has it, and follows its light or dark mode.</p>
+<h2 id="your-paired-devices">Your paired devices</h2>
+<p><strong>Options → Remote</strong> lists the paired devices, when each was paired and when it was last seen.
+Select one and click <strong>Remove</strong>: it is refused from its next request on, at once (no need for
+<strong>OK</strong>). On the phone, the page&#39;s <strong>⋮ → Forget this device</strong> does the same from that side.</p>
+<p>Lost your phone? Remove it in Options. To stop everyone at once, untick the box: nothing listens
+any more.</p>
+<h2 id="send-downloads-to-a-phone-or-another-computer">Send downloads to a phone or another computer</h2>
+<p>MDM can also hand a download to another MDM on the same network, a phone&#39;s or another
+computer&#39;s, so it downloads there instead of here: right-click a download → <strong>Send to ▸</strong> and
+the device&#39;s name. <strong>Download File Info</strong> and <strong>Download video</strong> have a <strong>Send to</strong> button too.</p>
+<ol>
+<li>On the other device, turn on its remote control (as above) and choose <strong>Pair a device...</strong>: it
+shows a code.</li>
+<li>Here: <strong>Options → Remote → Send to devices...</strong> (or right-click a download → <strong>Send to ▸ Pair
+a device...</strong>). The MDMs on this network are listed under <strong>Found on this network</strong>: click
+one, or type its address. Type the code it shows and click <strong>Pair</strong>.</li>
+<li>From then on, <strong>Send to ▸</strong> lists it.</li>
+</ol>
+<p>What is sent:</p>
+<ul>
+<li><strong>A download that isn&#39;t finished</strong> goes as its address, with what its request needs: the page
+it came from, the browser&#39;s cookies for it, its User-Agent and its file name. It starts there
+at once, in the category its type gives. The cookies go only to the paired device, inside the
+encrypted connection, and are never written to a log.</li>
+<li><strong>A finished download</strong> goes as its file: handed over in pieces, so a connection that drops
+goes on where it stopped when you send it again, and checked at the end against its SHA-256.
+It lands in the category&#39;s folder there, under a name of its own (never over another file),
+and joins its list as finished, <strong>Received from</strong> this computer. It is marked as coming from
+the internet, naming the address it was downloaded from, as every download is (<strong>Options →
+Save to</strong>&#39;s &quot;Mark downloaded files as coming from the internet&quot;).</li>
+<li><strong>A torrent</strong> goes as its magnet link.</li>
+<li><strong>A video</strong> (and an image gallery) is downloaded here first, then its file is sent: the other
+device doesn&#39;t need yt-dlp.</li>
+</ul>
+<p><strong>How pairing proves who&#39;s who.</strong> The code is never sent over the network. Both MDMs run
+SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it
+used the same code, and each proves it holds that key with a check over the whole exchange,
+which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone
+else on the network who doesn&#39;t know the code gets one guess per try (and the tries are limited
+as for a typed code), and someone relaying between the two, with a certificate of its own, is
+found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending
+MDM keeps the other&#39;s certificate and checks it on every connection: if it ever changes, nothing
+is sent and MDM says so; pair again only if you trust it. A device that moved to another address
+(a new DHCP lease) is found again on the network by itself, recognised by that certificate.</p>
+<p><strong>What a pairing allows:</strong> another MDM paired this way may say what it is, add a download (with
+what its request needs) and hand over files, nothing else: it can&#39;t list, pause or remove your
+downloads. The Android app connected from <strong>My PC</strong> may also see the PC&#39;s list, pause and start
+downloads, but not remove them; it asks for that when it pairs, and the devices paired before keep
+what they had. A phone&#39;s browser or the browser add-on keeps what it always had (list, add an
+address, pause, start, remove, queues) and can&#39;t hand over files.</p>
+<p><strong>Unpairing:</strong> select the device in <strong>Send to devices...</strong> and click <strong>Remove</strong>: it is
+unpaired on both sides (on the other one as soon as it answers). On the other device, removing
+this computer from its <strong>Paired devices</strong> does the same: the next send says it was unpaired,
+and it leaves the list.</p>
+<p>Sending needs no remote control of its own: only the device that receives has its remote
+control on.</p>
+<h3 id="finding-devices-on-the-network">Finding devices on the network</h3>
+<p>While its remote control listens on a local network address, MDM announces itself there with
+DNS-SD (multicast DNS, the service <code>_mdm._tcp</code>), with its name and an id that changes each time
+MDM starts, so the others can list it without anyone typing an address and nobody can follow it
+from one day to the next. Looking for devices goes on while <strong>Send to devices...</strong> is open, and
+stops a minute after; nothing about discovery listens on the network otherwise. <strong>Found on this network</strong> only lists: pairing
+still needs the code the device shows, and an announcement is never trusted for anything else.
+Some networks (guest Wi-Fi, some office networks) block multicast: type the address there
+(<strong>Options → Remote</strong> on the other device shows it).</p>
+<h3 id="editions">Editions</h3>
+<p>MDM for Android comes in two editions: the full one (GitHub, F-Droid), which downloads every
+address as the desktop does, and the Google Play one, which <strong>never downloads from YouTube or
+its video servers</strong> (<code>youtube.com</code>, <code>youtu.be</code>, <code>youtube-nocookie.com</code>, <code>googlevideo.com</code>),
+whoever sends the address. A computer sending such a download to a Play edition knows it (each
+MDM says its edition when asked) and downloads it itself, then hands the finished file over:
+the phone receives a file from your own paired computer and never contacts YouTube. If the
+address is sent anyway, the phone refuses it.</p>
+<h2 id="where-it-listens">Where it listens</h2>
+<ul>
+<li><strong>Listen on</strong>: <strong>Every local network address</strong> (the default) listens on each private address of
+the computer (<code>192.168.x.x</code>, <code>10.x.x.x</code>, <code>172.16–31.x.x</code>, and IPv6&#39;s <code>fd…</code>), one by one, and
+follows them when you join another network. <strong>This computer only</strong> listens on <code>127.0.0.1</code>. Or
+pick one address of one adapter.</li>
+<li><strong>Port</strong>: <code>8463</code> unless another program uses it; then pick another (1024 to 65535).</li>
+</ul>
+<p>Don&#39;t make MDM reachable from the internet (a router&#39;s port forwarding): the remote control is
+made for your home network. To reach it while away, use a VPN to your home network instead
+(WireGuard, Tailscale): with Tailscale, choose its address in <strong>Listen on</strong>.</p>
+<h2 id="security">Security</h2>
+<p>What keeps the remote control safe, in short:</p>
+<ul>
+<li><strong>Off by default</strong>, and nothing listens while it is off.</li>
+<li><strong>Paired devices only</strong>: every request but pairing needs the token the device got when it
+paired. A pairing code works once, for ten minutes, with five tries, and tries are slowed down.
+The settings keep a fingerprint of each token, not the token.</li>
+<li><strong>Your local network only</strong>: MDM listens on the computer&#39;s private addresses, one by one, never
+on every address at once.</li>
+<li><strong>Encrypted</strong>: HTTPS, with a certificate made on your computer and kept; its fingerprint is in
+Options, to compare with the one the phone&#39;s browser shows.</li>
+<li><strong>Web pages can&#39;t use it</strong>: requests must name MDM&#39;s own address, come from its own page, and
+carry the token; MDM&#39;s page can&#39;t be shown inside another site.</li>
+<li><strong>Only downloads</strong>: a paired device lists, adds, pauses, starts and removes downloads, hands
+over finished files (into the category&#39;s folder, under a name of their own, never over
+another file), and starts and stops queues. It can&#39;t change settings, open windows on the
+computer, or see folders (the list it gets has no paths).</li>
+<li><strong>Send to device</strong>: discovery only lists devices, sending needs a pairing, the paired
+device&#39;s certificate is pinned when paired, and only local network addresses (and this
+computer&#39;s) are paired with or sent to, never through a proxy.</li>
+</ul>
+<p>Found a problem? Please report it privately, as SECURITY.md says.</p>
+<h2 id="for-developers-the-send-to-device-protocol">For developers: the Send to device protocol</h2>
+<p>Another MDM pairs with SPAKE2 (Ed25519 group, RustCrypto&#39;s <code>spake2</code>) over the code:</p>
+<ol>
+<li><code>POST /api/pair/spake</code> <code>{msg, fp, name}</code>: the sender&#39;s SPAKE2 message (<code>A</code>, identities
+<code>mdm-send-to-device sender</code> / <code>receiver</code>), its own certificate&#39;s SHA-256 and its name. Paced and
+counted as a typed code (one try a second, five per address, twenty in all). Answered
+<code>{session, msg, left}</code>: the receiver&#39;s message (<code>B</code>). It gives no proof yet: a proof handed to
+an unauthenticated sender could be tested against every code offline.</li>
+<li>The sender finishes the exchange and <code>POST /api/pair/confirm</code> <code>{session, proof, control?}</code> with
+its own proof: HMAC-SHA256 under the key of <code>mdm-pair-v2</code>, the role (<code>sender</code>), both messages,
+the receiver&#39;s certificate&#39;s SHA-256 (the one it saw on this connection) and its own, each with
+its length, over a connection that takes that certificate only. The receiver checks it; a wrong
+one is refused (<code>403 wrong-code</code>) and the try is spent.</li>
+<li>Only then the receiver answers <code>{token, id, name, control, proof}</code> with its own proof (role
+<code>receiver</code>, over what it serves). The sender checks it before keeping the token or pinning: a
+relay&#39;s certificate fails here. <code>control: true</code> (the Android app&#39;s My PC) also asks for <code>GET /api/list</code>, <code>POST /api/act</code> with <code>pause</code> and <code>start</code>, and <code>POST /api/back</code>.</li>
+</ol>
+<p>A pairing link&#39;s <code>#pair=&lt;code&gt;&amp;fp=&lt;sha256 hex&gt;</code> (the QR code) gives the pin before the first
+connection. A token from this pairing is another MDM&#39;s: <code>GET /api/about</code>, <code>POST /api/add</code>,
+<code>/api/file…</code> and <code>/api/forget</code> only (<code>403 wrong-kind</code> elsewhere); a browser&#39;s token (<code>POST /api/pair</code>) keeps the page&#39;s routes and adds an address alone.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/about</code></td>
+<td><code>{name, edition, version, protocol, id}</code>: <code>edition</code> is <code>full</code> or <code>play</code> (an unknown one is taken as the strictest), <code>id</code> the install&#39;s id (said to paired MDMs only)</td>
+</tr>
+<tr>
+<td><code>POST /api/add</code></td>
+<td><code>{url, start, referer?, cookies?, user_agent?, name?}</code>; a Play edition answers <code>403</code> <code>edition-refuses</code> (with <code>site</code>) for YouTube&#39;s addresses</td>
+</tr>
+<tr>
+<td><code>POST /api/back</code></td>
+<td><code>{token, port}</code> from a phone paired with <code>control</code>: the PC may send it downloads with that token, on that port. The PC keeps it once the phone answers at the address it asks from, with the certificate it paired with (<code>502</code> <code>no-way-back</code>); <code>{}</code> takes it back</td>
+</tr>
+<tr>
+<td><code>POST /api/file</code></td>
+<td><code>{name, size, sha256, url?}</code> starts a file handover, or goes on with one: <code>{id, at}</code>, <code>at</code> the bytes it holds; <code>url</code> the address it came from, for its mark; <code>507</code> <code>no-space</code>, <code>429</code> <code>too-many-files</code> (eight at once per device)</td>
+</tr>
+<tr>
+<td><code>PUT /api/file/&lt;id&gt;?at=&lt;n&gt;</code></td>
+<td>one piece (at most 4 MB) at length <code>n</code>: <code>{at}</code>; <code>409</code> <code>wrong-offset</code> with its own <code>at</code></td>
+</tr>
+<tr>
+<td><code>POST /api/file/&lt;id&gt;/done</code></td>
+<td>checked by its SHA-256 and placed: the list&#39;s answer (<code>{id}</code>); <code>409</code> <code>short</code>, <code>422</code> <code>checksum-mismatch</code> (sent again from the start)</td>
+</tr>
+</tbody></table></div>
+<p>A handover&#39;s id is the same for the same file from the same device, so one cut off goes on
+after a restart of either side; one left a week is removed with its part file.</p>
+<h3 id="on-android">On Android</h3>
+<p>The Android app&#39;s side runs on the same code: the phone runs this same remote control.</p>
+<ul>
+<li><strong>Phone → computer:</strong> the phone pairs from <strong>Settings → My PC</strong> with the code the computer&#39;s
+<strong>Phone</strong> window shows, then <strong>Send to ▸ <computer></strong> on a download sends the address with its
+cookies, Referer and name through <code>POST /api/add</code>.</li>
+<li><strong>Computer → phone:</strong> no second code: after pairing, the phone gives the computer the way back
+(<code>POST /api/back</code>) while <strong>Get downloads from this PC</strong> is on, and only then listens. Android may
+stop a background app&#39;s network: the computer then says the device doesn&#39;t answer.</li>
+<li><strong>The Play edition</strong> answers <code>edition: play</code> and refuses YouTube&#39;s addresses at <code>POST /api/add</code>, as the app&#39;s own gate does for addresses typed or shared on the phone; files handed
+over are what it receives instead.</li>
+<li>CI runs a desktop MDM on the runner and the app in an emulator, which reaches it at
+<code>10.0.2.2</code>.</li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

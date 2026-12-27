@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I change where MDM saves downloads?: MazeDownloadManager</title>
+<meta name="description" content="MDM saves each download in its category's folder: Compressed, Documents, Music, Programs, Video, Torrents or General. At first they are all in your Downloads folder: Downloads\Compressed,">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-change-download-folder.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I change where MDM saves downloads?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-change-download-folder.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I change where MDM saves downloads?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#change-a-categorys-folder">Change a category&#39;s folder</a></li><li><a href="#keep-every-categorys-folder-inside-one-folder">Keep every category&#39;s folder inside one folder</a></li><li><a href="#save-everything-in-one-folder">Save everything in one folder</a></li><li><a href="#save-downloads-to-an-external-drive">Save downloads to an external drive</a></li><li><a href="#why-is-the-download-folder-greyed-out">Why is the download folder greyed out?</a></li><li><a href="#why-did-a-download-go-to-another-folder">Why did a download go to another folder?</a></li><li><a href="#choose-the-folder-for-one-download">Choose the folder for one download</a></li><li><a href="#make-a-category-of-your-own">Make a category of your own</a></li><li><a href="#move-or-rename-a-download">Move or rename a download</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>MDM saves each download in its category&#39;s folder: Compressed, Documents, Music, Programs, Video, Torrents or General. At first they are all in your Downloads folder: <code>Downloads\Compressed</code>, <code>Downloads\Documents</code>, <code>Downloads\Music</code>, <code>Downloads\Programs</code>, <code>Downloads\Video</code> and <code>Downloads\Torrents</code>, and General&#39;s downloads go to <code>Downloads</code> itself. To change one, open <strong>Options → Save to</strong>, choose the category, type a new folder in its <strong>Default download directory</strong> box (or click <strong>Browse</strong>) and click <strong>OK</strong>.</p>
+<p>To move them all at once, change General&#39;s folder: every category that has no folder of its own lives inside it (<a href="#one-parent-folder">below</a>). To put every download in one folder, with no folder per category, tick <strong>Save every download in &quot;General&quot; category&#39;s folder</strong> (<a href="#one-folder">below</a>).</p>
+<h2 id="change-a-categorys-folder">Change a category&#39;s folder</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar) and go to the <strong>Save to</strong> page.</li>
+<li>Choose the category at the top, for example <strong>Video</strong>.</li>
+<li>In <strong>Default download directory for &quot;Video&quot; category</strong>, type the folder, or click <strong>Browse</strong> to pick it.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-save-to.webp" width="430" height="531" loading="lazy" alt="Options, Save to, with the category and its folder ringed">
+<em>1 the category, 2 its folder.</em></p>
+<p>New downloads of that category go there. Downloads already in the list stay where they are.</p>
+<p><a id="one-parent-folder"></a></p>
+<h2 id="keep-every-categorys-folder-inside-one-folder">Keep every category&#39;s folder inside one folder</h2>
+<p>For example: everything under <code>D:\Downloads</code>, with videos in <code>D:\Downloads\Video</code>, music in <code>D:\Downloads\Music</code> and so on.</p>
+<ol>
+<li>Open <strong>Downloads → Options</strong> and go to the <strong>Save to</strong> page.</li>
+<li>Under <strong>Category</strong>, choose <strong>General</strong>.</li>
+<li>In <strong>Default download directory for &quot;General&quot; category</strong>, type <code>D:\Downloads</code>, or click <strong>Browse</strong> to pick it.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>General&#39;s folder holds the folder of every category that has no folder of its own. With <code>D:\Downloads</code>, Compressed saves to <code>D:\Downloads\Compressed</code>, Documents to <code>D:\Downloads\Documents</code>, Music to <code>D:\Downloads\Music</code>, Programs to <code>D:\Downloads\Programs</code>, Video to <code>D:\Downloads\Video</code> and Torrents to <code>D:\Downloads\Torrents</code>. A category of your own goes to a folder named after it, such as <code>D:\Downloads\Books</code>. General&#39;s own downloads go to <code>D:\Downloads</code> itself.</p>
+<p>A category that has a folder of its own keeps it. It has one when you typed a folder for it on this page, or when you picked another folder for one of its downloads in <strong>Download File Info</strong> while <strong>Remember this path for &quot;…&quot; category</strong> was ticked (it is, unless you turned it off). So after you change General&#39;s folder, check each category: choose it under <strong>Category</strong> and look at its <strong>Default download directory</strong> box. If it shows a folder outside the new one, type the folder you want for it, for example <code>D:\Downloads\Video</code>.</p>
+<p>Changing General&#39;s folder makes no folders by itself. A category&#39;s folder inside it is made when the first download of that category is saved there: a download that starts without <strong>Download File Info</strong> (for example one added from the <a href="command-line.html">command line</a> with <code>/n</code>) makes it without asking, if its drive is there; from <strong>Download File Info</strong>, <strong>Start Download</strong> first asks in a <strong>Create folder</strong> window whether to create it: <strong>Yes</strong> creates it and starts, <strong>No</strong> goes back to <strong>Download File Info</strong>. MDM makes every category&#39;s folder at once only at its first start, and again when you add a category or bring back a deleted built-in one (a portable copy never does).</p>
+<p>This is not the same as <strong>Save every download in &quot;General&quot; category&#39;s folder</strong>: that one saves every download straight into General&#39;s folder, with no Video or Music folder inside it.</p>
+<p><a id="one-folder"></a></p>
+<h2 id="save-everything-in-one-folder">Save everything in one folder</h2>
+<ol>
+<li>On the <strong>Save to</strong> page, choose <strong>General</strong> and set its folder.</li>
+<li>Tick <strong>Save every download in &quot;General&quot; category&#39;s folder</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>Every new download then goes to that one folder, whatever its category: from the browser, <strong>Add URL</strong>, batch downloads, videos and torrents alike. No folder is made for each category. The categories still sort the list. While it is ticked, the other categories&#39; <strong>Default download directory</strong> box shows General&#39;s folder, greyed; their own folders come back when you untick it.</p>
+<p><a id="external-drive"></a></p>
+<h2 id="save-downloads-to-an-external-drive">Save downloads to an external drive</h2>
+<p>Set General&#39;s folder to a folder on the drive, for example <code>E:\Downloads</code>, as <a href="#one-parent-folder">above</a>: every category without a folder of its own then saves there, in <code>E:\Downloads\Video</code>, <code>E:\Downloads\Music</code> and so on. To send only one category to the drive, set that category&#39;s folder instead. Keep the drive plugged in while MDM downloads to it. To carry MDM itself on the drive too, see <a href="guide-usb-stick.html">Carry MDM on a USB stick</a>.</p>
+<p><a id="greyed"></a></p>
+<h2 id="why-is-the-download-folder-greyed-out">Why is the download folder greyed out?</h2>
+<p><strong>Save every download in &quot;General&quot; category&#39;s folder</strong> is ticked on the <strong>Save to</strong> page. Every download then goes to General&#39;s folder, so only General&#39;s folder can be changed: choose <strong>General</strong> under <strong>Category</strong> to change it, or untick the box to give each category its own folder again.</p>
+<p><a id="other-folder"></a></p>
+<h2 id="why-did-a-download-go-to-another-folder">Why did a download go to another folder?</h2>
+<ul>
+<li><strong>Its type put it in another category.</strong> A ZIP goes to Compressed, a video to Video, a PDF to Documents. <strong>Download File Info</strong> shows the category and the folder before the download starts; choose another category there, or another folder.</li>
+<li><strong>You picked another folder once.</strong> With <strong>Remember this path for &quot;…&quot; category</strong> ticked in <strong>Download File Info</strong>, the folder you picked became that category&#39;s folder. Look at the category on the <strong>Save to</strong> page and type the folder you want.</li>
+<li><strong>Every download goes to one folder.</strong> <strong>Save every download in &quot;General&quot; category&#39;s folder</strong> is ticked (<a href="#one-folder">above</a>).</li>
+<li><strong>MDM couldn&#39;t write to the folder.</strong> MDM saved the download in another place and said so in a window with <strong>Use this folder from now on</strong>, <strong>Change...</strong> and <strong>Open folder</strong>. See <a href="troubleshooting.html#helpers-folder">MDM saved something in another folder</a>.</li>
+</ul>
+<h2 id="choose-the-folder-for-one-download">Choose the folder for one download</h2>
+<p><strong>Download File Info</strong> has a <strong>Save to</strong> box for each download. Pick another folder there. With <strong>Remember this path for &quot;…&quot; category</strong> ticked, that folder becomes the category&#39;s folder from then on; untick it to use the folder only this once. Picking the folder the category has already changes nothing.</p>
+<h2 id="make-a-category-of-your-own">Make a category of your own</h2>
+<ol>
+<li>On the <strong>Save to</strong> page, click <strong>New</strong>.</li>
+<li>Give it a name, the file types it takes (such as <code>EPUB MOBI</code>), and its folder. <strong>Sites</strong> limits it to files from some sites, if you like.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><strong>Edit...</strong> changes the selected category; the built-in ones can be renamed, retyped or deleted too. <strong>Restore the built-in categories</strong> brings them back as they came.</p>
+<p>To delete a category, right-click it in the main window&#39;s categories pane and choose <strong>Delete</strong>. MDM asks what happens to its downloads: <strong>Move its downloads to General</strong>, or <strong>Remove its downloads from the list</strong>. Their files stay where they are. General and Torrents can&#39;t be deleted.</p>
+<h2 id="move-or-rename-a-download">Move or rename a download</h2>
+<p>Right-click it in the list and choose <strong>Move/Rename</strong>. See <a href="guide-rename-or-move-download.html">How do I rename a download, or move it to another folder?</a></p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="options-save-to.html">Save to: every setting →</a></li>
+<li><a href="download-list.html#categories">Categories in the download list →</a></li>
+<li><a href="guide-rename-or-move-download.html">Rename or move a download →</a></li>
+<li><a href="guide-usb-stick.html">Carry MDM on a USB stick →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

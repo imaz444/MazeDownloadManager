@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI assistants (MCP): MazeDownloadManager</title>
+<meta name="description" content="MDM comes with an MCP server, mazedownloadmanager-mcp, so an AI assistant that supports MCP (Claude Desktop, Claude Code, Cursor, VS Code and others) can work with the downloads in your running MDM.">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/ai-assistants.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="AI assistants (MCP)">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/ai-assistants.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>AI assistants (MCP)</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#what-the-assistant-can-do">What the assistant can do</a></li><li><a href="#set-it-up">Set it up</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#when-it-doesnt-work">When it doesn&#39;t work</a></li></ul></nav><article>
+<p>MDM comes with an <a href="https://modelcontextprotocol.io">MCP</a> server, <code>mazedownloadmanager-mcp</code>, so an AI assistant that supports MCP (Claude Desktop, Claude Code, Cursor, VS Code and others) can work with the downloads in your running MDM. You ask in your own words:</p>
+<ul>
+<li>&quot;What is MDM downloading right now, and how long is left?&quot;</li>
+<li>&quot;Download <a href="https://example.com/big.iso">https://example.com/big.iso</a> to D:\ISOs tonight, don&#39;t start it yet.&quot;</li>
+<li>&quot;Pause everything that&#39;s downloading.&quot;</li>
+<li>&quot;Remove the finished downloads from the list but keep the files.&quot;</li>
+</ul>
+<p>The assistant starts the server itself; you only tell the assistant where it is, once. The server passes each request to the app through its <a href="command-line.html#the-automation-api">automation API</a>, on this computer only.</p>
+<h2 id="what-the-assistant-can-do">What the assistant can do</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list_downloads</code></td>
+<td>Lists your downloads, newest first: file, address, folder, status, size, how much is done, speed. It can list only one id, only one status (Queued, Downloading, Stopped, Complete, Error), only names and addresses that contain some text, or only one category or queue; reports available disk space too.</td>
+</tr>
+<tr>
+<td><code>add_download</code></td>
+<td>Adds a link and starts it, or only queues it, and says what became of it: added (with its id), in the list already, or waiting for your answer in MDM. It can say the folder, file name, category and queue, the checksum the finished file must have (as the command line&#39;s <code>--checksum</code>), and a Referer, User-Agent or Cookie header. A magnet link opens <strong>Add torrent</strong> in MDM, for you to choose the files. For a video, the assistant asks you which quality, unless you set one (below).</td>
+</tr>
+<tr>
+<td><code>add_downloads</code></td>
+<td>Adds up to 100 links at once, kept together in one folder (&quot;Course videos&quot;), and says what became of each.</td>
+</tr>
+<tr>
+<td><code>list_page_files</code></td>
+<td>Lists the files a web page links to, all or only some types (&quot;all the PDFs on this page&quot;).</td>
+</tr>
+<tr>
+<td><code>list_videos</code></td>
+<td>Lists a playlist&#39;s or channel&#39;s videos, for you to say which ones.</td>
+</tr>
+<tr>
+<td><code>retry_download</code></td>
+<td>Tries a failed download again, or goes on with it from a new address of the same file.</td>
+</tr>
+<tr>
+<td><code>explain_speed</code></td>
+<td>Says why a download is slow: a limit, its server failing or busy, other downloads, or nothing found.</td>
+</tr>
+<tr>
+<td><code>wait_for_downloads</code></td>
+<td>Waits until the downloads you mean have ended, and says how they did.</td>
+</tr>
+<tr>
+<td><code>search_downloads</code></td>
+<td>Finds a download by a question (&quot;PDF from last month&quot;), and by the words inside your files if you turned that on in <strong>Find in my downloads</strong>.</td>
+</tr>
+<tr>
+<td><code>look_in_zip</code></td>
+<td>Lists the files in a finished ZIP without unpacking it.</td>
+</tr>
+<tr>
+<td><code>download_statistics</code></td>
+<td>Says how much you downloaded today, in 7 or 30 days, this year or ever, from MDM&#39;s own statistics.</td>
+</tr>
+<tr>
+<td><code>send_to_phone</code></td>
+<td>Sends your connected phone a finished download, a link or a note. It can&#39;t send any other file of your computer.</td>
+</tr>
+<tr>
+<td><code>sort_downloads</code></td>
+<td>Shows what your own sorting rules would move. Nothing moves until you agree; no file is replaced, and <strong>Sorting rules</strong> can undo it.</td>
+</tr>
+<tr>
+<td><code>tune_download</code></td>
+<td>Changes one download&#39;s number of connections or its own speed limit, and says what it had, to put it back.</td>
+</tr>
+<tr>
+<td><code>set_speed_limit</code></td>
+<td>Limits the speed of each download, or takes the limit off.</td>
+</tr>
+<tr>
+<td><code>pause_downloads</code></td>
+<td>Pauses running downloads.</td>
+</tr>
+<tr>
+<td><code>resume_downloads</code></td>
+<td>Starts or resumes stopped, queued or failed downloads.</td>
+</tr>
+<tr>
+<td><code>remove_downloads</code></td>
+<td>Removes downloads from the list and keeps their files, or deletes the files too when asked. A running download must be paused first.</td>
+</tr>
+<tr>
+<td><code>start_queue</code></td>
+<td>Starts a download queue (the main queue by default, or by name), now or once at a time you say (&quot;at 2 in the night&quot;; MDM must be open then).</td>
+</tr>
+<tr>
+<td><code>stop_queue</code></td>
+<td>Stops a download queue (the main queue by default, or by name).</td>
+</tr>
+</tbody></table></div>
+<p>MDM&#39;s list says who added each download: the <strong>Added by</strong> column (right-click the column titles to show it), <code>status</code> and the download&#39;s event log name the assistant (or <strong>Terminal</strong>). It is the name the program gives, so it tells you which one it was, not what it may do.</p>
+<h2 id="set-it-up">Set it up</h2>
+<p><strong>Options → Remote → Command line and agents...</strong> has everything in one window.</p>
+<h3 id="1-choose-what-it-may-do">1. Choose what it may do</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In the window</th>
+<th>What the assistant can do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nothing ticked (the default)</td>
+<td>Add downloads, and read a page&#39;s or a playlist&#39;s links.</td>
+</tr>
+<tr>
+<td><strong>See the downloads, and pause, start or remove them</strong></td>
+<td>Also list your downloads and act on them, search and sort them, read the statistics and send to your phone. This is MDM&#39;s automation API, which <code>mazedownloadmanager-cli api on</code> turns on too.</td>
+</tr>
+<tr>
+<td><strong>Also delete downloaded files</strong></td>
+<td>Also delete files from the disk. Only this window turns it on.</td>
+</tr>
+</tbody></table></div>
+<p>These hold for every program that uses MDM&#39;s local channel, the command line too: MDM can&#39;t tell one from another. An assistant that may also run commands in your terminal can do there whatever you can.</p>
+<p><strong>Video quality</strong> says what a video takes when nobody names a quality: <strong>Ask me each time</strong> (the default: the assistant shows you the qualities and nothing starts until you choose), <strong>Best</strong>, <strong>1080p</strong>, <strong>720p</strong>, <strong>Most compatible</strong> or <strong>Sound only (MP3)</strong>. A video without the height set takes the nearest one below it. A quality you name always wins. When the better qualities need ffmpeg and MDM has none, nothing lower is taken in their place: the assistant and the terminal say so and show what there is.</p>
+<h3 id="2-find-the-server">2. Find the server</h3>
+<p><code>mazedownloadmanager-mcp</code> is next to the app:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You installed</th>
+<th>The server</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows, for you only (the installer&#39;s default)</td>
+<td><code>%LOCALAPPDATA%\Programs\MazeDownloadManager\mazedownloadmanager-mcp.exe</code></td>
+</tr>
+<tr>
+<td>Windows, for everyone</td>
+<td><code>C:\Program Files\MazeDownloadManager\mazedownloadmanager-mcp.exe</code></td>
+</tr>
+<tr>
+<td>Windows, a zip or <a href="portable.html">portable copy</a></td>
+<td><code>mazedownloadmanager-mcp.exe</code> in its folder</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>/Applications/MazeDownloadManager.app/Contents/MacOS/mazedownloadmanager-mcp</code></td>
+</tr>
+<tr>
+<td>Linux, the .deb or .rpm</td>
+<td><code>/usr/bin/mazedownloadmanager-mcp</code></td>
+</tr>
+<tr>
+<td>Linux, the .tar.gz</td>
+<td><code>mazedownloadmanager-mcp</code> in its folder (the AppImage doesn&#39;t expose it: use the .tar.gz)</td>
+</tr>
+</tbody></table></div>
+<p>A portable copy&#39;s server finds the portable copy&#39;s MDM by itself, from its own folder.</p>
+<h3 id="3-tell-your-assistant">3. Tell your assistant</h3>
+<p>The window&#39;s <strong>Copy for Claude Code</strong> and <strong>Copy for others</strong> copy the texts below with your own path in them. <strong>Copy the skill file</strong> copies a short text that teaches an assistant when and how to use MDM, also without this server, through the <a href="command-line.html#mdm-in-the-terminal"><code>mdm</code> command</a>; for Claude Code, save it as <code>~/.claude/skills/mdm-downloads/SKILL.md</code>.</p>
+<p><strong>Claude Desktop</strong>: <strong>Settings → Developer → Edit Config</strong> opens <code>claude_desktop_config.json</code>. Add the server, then restart Claude Desktop:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;mdm&quot;: {
+      &quot;command&quot;: &quot;C:\\Users\\you\\AppData\\Local\\Programs\\MazeDownloadManager\\mazedownloadmanager-mcp.exe&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Claude Code</strong>:</p>
+<pre><code>claude mcp add --scope user mdm -- &quot;C:\Users\you\AppData\Local\Programs\MazeDownloadManager\mazedownloadmanager-mcp.exe&quot;
+</code></pre>
+<p><strong>Cursor</strong>: the same <code>mcpServers</code> entry as Claude Desktop&#39;s, in <code>~/.cursor/mcp.json</code> (or add it in Cursor&#39;s MCP settings).</p>
+<p><strong>VS Code</strong>: in <code>.vscode/mcp.json</code>, or <strong>MCP: Add Server</strong> in the command palette:</p>
+<pre><code class="language-json">{
+  &quot;servers&quot;: {
+    &quot;mdm&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;C:\\Users\\you\\AppData\\Local\\Programs\\MazeDownloadManager\\mazedownloadmanager-mcp.exe&quot;
+    }
+  }
+}
+</code></pre>
+<p>Use the path from step 2 (in JSON, every <code>\</code> is written <code>\\</code>). Other assistants take the same thing: a command to start, no arguments.</p>
+<h2 id="privacy">Privacy</h2>
+<p>MDM itself still sends nothing anywhere: the server talks only to the MDM on this computer, over the token-protected local channel. But what the assistant reads, it passes to its own AI service: when it lists your downloads, their file names, addresses and folders go to that service, under that service&#39;s privacy terms. Turn the automation API off, or remove the server from the assistant, when you don&#39;t want that.</p>
+<h2 id="when-it-doesnt-work">When it doesn&#39;t work</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>The assistant says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MazeDownloadManager isn&#39;t running</td>
+<td>Start MDM. Adding a download starts it by itself (hidden, in the notification area); listing doesn&#39;t.</td>
+</tr>
+<tr>
+<td>Seeing and controlling downloads is turned off</td>
+<td>Tick it in <strong>Options → Remote → Command line and agents...</strong>, if you want that.</td>
+</tr>
+<tr>
+<td>Videos need yt-dlp</td>
+<td>Download any video from MDM&#39;s window once, or run <code>mazedownloadmanager-cli install-ytdlp</code>.</td>
+</tr>
+<tr>
+<td>Better qualities need ffmpeg</td>
+<td>Run <code>mazedownloadmanager-cli install-ffmpeg</code> once, or let MDM&#39;s <strong>Download video</strong> window install it.</td>
+</tr>
+<tr>
+<td>MDM didn&#39;t answer in time</td>
+<td>A window in MDM may be waiting for you (a question, <strong>Add torrent</strong>); answer it and ask again.</td>
+</tr>
+<tr>
+<td>MDM refused the request</td>
+<td>MDM&#39;s channel file is from an earlier start; restart MDM.</td>
+</tr>
+<tr>
+<td>The tools don&#39;t show up at all</td>
+<td>Check the path in the assistant&#39;s settings, and restart the assistant. Started by hand, <code>mazedownloadmanager-mcp --help</code> says what it is.</td>
+</tr>
+</tbody></table></div>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

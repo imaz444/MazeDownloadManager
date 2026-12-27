@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command line and automation: MazeDownloadManager</title>
+<meta name="description" content="MDM can be driven without its window in three">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/command-line.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Command line and automation">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/command-line.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Command line and automation</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#the-apps-command-line">The app&#39;s command line</a></li><li><a href="#mdm-in-the-terminal">mdm in the terminal</a></li><li><a href="#mazedownloadmanager-cli">mazedownloadmanager-cli</a></li><li><a href="#the-automation-api">The automation API</a></li></ul></nav><article>
+<p>MDM can be driven without its window in three ways:</p>
+<ul>
+<li><strong>The app&#39;s own command line</strong>, the same switches as IDM&#39;s: hand a download to the running app from a script, a batch file or another program.</li>
+<li><strong><code>mazedownloadmanager-cli</code></strong>, a separate command-line tool: download files, videos and torrents in a terminal, with progress, without the app.</li>
+<li><strong>The automation API</strong>: other programs list the running app&#39;s downloads (as JSON) and pause, start, remove or delete them, over a local, token-protected channel. AI assistants use it through MDM&#39;s MCP server: see <a href="ai-assistants.html">AI assistants</a>.</li>
+<li><strong>aria2&#39;s RPC</strong>: programs made for aria2 (AriaNg, browser add-ons, NAS tools, scripts) send their downloads to MDM with aria2&#39;s own JSON-RPC calls: see <a href="aria2-rpc.html">Use MDM as an aria2 RPC server</a>.</li>
+</ul>
+<p>To run the whole app without a window, on a home server or a NAS, see <a href="server.html">Run MDM on a server</a> (<code>misterdownloadmanager --headless</code>); to control it from a phone, <a href="remote-control.html">Control MDM from your phone</a>.</p>
+<p>The examples use Windows&#39; paths; on macOS and Linux the programs have the same names without <code>.exe</code>.</p>
+<h2 id="the-apps-command-line">The app&#39;s command line</h2>
+<pre><code>mazedownloadmanager.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/d URL</code></td>
+<td>The address to download.</td>
+</tr>
+<tr>
+<td><code>/p folder</code></td>
+<td>Save it in this folder (else the category&#39;s folder from <strong>Options → Save to</strong>).</td>
+</tr>
+<tr>
+<td><code>/f name</code></td>
+<td>Save it under this name.</td>
+</tr>
+<tr>
+<td><code>/a</code></td>
+<td>Add it to the main download queue without starting it.</td>
+</tr>
+<tr>
+<td><code>/n</code></td>
+<td>Silent: no <strong>Download File Info</strong> window, the download starts (or is queued, with <code>/a</code>) at once.</td>
+</tr>
+<tr>
+<td><code>/s</code></td>
+<td>Start the main download queue.</td>
+</tr>
+<tr>
+<td><code>/exit</code></td>
+<td>Save and close the running app (the installer uses it before an upgrade).</td>
+</tr>
+<tr>
+<td><code>/startup</code></td>
+<td>Start in the notification area, the window hidden: what <strong>Launch MazeDownloadManager on startup</strong> starts MDM with when you sign in. Where no notification area shows MDM&#39;s icon (some Linux desktops), MDM starts minimized. A running MDM stays as it is.</td>
+</tr>
+<tr>
+<td><em>a <code>.torrent</code> file or <code>magnet:</code> link</em></td>
+<td>Open it in <strong>Add torrent</strong> (what Windows passes when MDM opens torrents).</td>
+</tr>
+</tbody></table></div>
+<p>Switches can start with <code>/</code> or <code>-</code>, in any case. If MDM is running, the command goes to it; if not, MDM starts and carries it out. For example:</p>
+<pre><code>mazedownloadmanager.exe /d https://example.com/files/report.pdf /p D:\Reports /n
+mazedownloadmanager.exe /d https://example.com/big.iso /a
+mazedownloadmanager.exe /s
+</code></pre>
+<h3 id="check-that-mdm-can-run-here">Check that MDM can run here</h3>
+<pre><code>mazedownloadmanager.exe --self-check
+</code></pre>
+<p>Checks what MDM needs to run on this computer, without opening a window and without reading or
+writing MDM&#39;s data folder; the setup runs it as its last step. It prints one line for programs,
+then a line per check in words, and ends with a code:</p>
+<pre><code>mdm-self-check/1 code=0 missing= runtime=ok libraries=skipped renderer=ok helpers=skipped
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0</code></td>
+<td>Everything MDM needs is there.</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td><code>runtime</code>: Microsoft&#39;s Visual C++ runtime is missing (Windows).</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td><code>libraries</code>: a library MDM&#39;s window needs is missing (Linux; the line on the error output names it).</td>
+</tr>
+<tr>
+<td><code>12</code></td>
+<td><code>renderer</code>: MDM found no way to draw its windows (Windows: Direct3D 12, on a graphics card or on Microsoft&#39;s software renderer).</td>
+</tr>
+<tr>
+<td><code>13</code></td>
+<td><code>helpers</code>: MDM&#39;s helpers&#39; folder can&#39;t be used. Checked only when MDM starts (it says so in its own window), so <code>--self-check</code> always says <code>skipped</code>.</td>
+</tr>
+<tr>
+<td><code>20</code></td>
+<td>A check couldn&#39;t finish in time; nothing is known to be missing.</td>
+</tr>
+</tbody></table></div>
+<p>When several are missing, the code is the first one&#39;s in this order, and the line lists them all
+(<code>missing=runtime,renderer</code>). Each check says <code>ok</code>, <code>missing</code>, <code>unknown</code> or <code>skipped</code> (not
+needed, or not something it can check on this system). A program that can&#39;t start at all can&#39;t
+answer: Windows then ends it with its own code, such as <code>0xC0000135</code> (a library not found) or
+<code>0xC000007B</code> (the wrong library), which the setup reads as a missing runtime.</p>
+<p>MDM&#39;s window is a windowed program: in PowerShell, <code>.\mazedownloadmanager.exe --self-check | Out-Host; $LASTEXITCODE</code> waits for it and shows the code. For testing, <code>MDM_SELF_CHECK_TEST=renderer</code>
+(any of the names above, comma-separated) makes those checks report missing, and
+<code>MDM_SELF_CHECK_TEST=cannot-start</code> makes the program end as Windows&#39; loader ends one that can&#39;t
+start; only <code>--self-check</code> reads it.</p>
+<h2 id="mdm-in-the-terminal">mdm in the terminal</h2>
+<p>On Windows, <strong>Options → Remote → Command line and agents... → Turn on the mdm command</strong> lets you type <code>mdm</code> in any terminal opened from then on. (Elsewhere, and without it, the same commands are <code>mazedownloadmanager-cli</code>&#39;s.) A link after it is a download in MDM&#39;s own list:</p>
+<pre><code>mdm https://example.com/big.iso
+mdm https://example.com/big.iso --wait
+mdm --from links.txt --into &quot;Course videos&quot;
+mdm &quot;https://www.youtube.com/watch?v=...&quot; -q 1080p
+mdm status --watch
+</code></pre>
+<p>MDM is started, hidden in the notification area, if it isn&#39;t running. Put an address with <code>&amp;</code> in it in quotes.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--wait</code></td>
+<td>Shows the progress until the downloads end; exit code 0 when all are complete. Ctrl+C stops the waiting, not the downloads.</td>
+</tr>
+<tr>
+<td><code>--from FILE</code></td>
+<td>The links in a text file, one a line (<code>-</code>: from standard input).</td>
+</tr>
+<tr>
+<td><code>--into NAME</code></td>
+<td>Keeps them in a folder of this name inside MDM&#39;s download folder. <code>-o FOLDER</code> saves anywhere.</td>
+</tr>
+<tr>
+<td><code>-q QUALITY</code></td>
+<td>For a video: <code>best</code>, a height (<code>1080p</code>), <code>compatible</code>, <code>audio</code> or <code>ask</code>. Without it: what the same window&#39;s <strong>Video quality</strong> says; when that is to ask, a numbered list to choose from. In a script, where nobody can answer, it lists the qualities and adds nothing.</td>
+</tr>
+<tr>
+<td><code>--videos 1-5,8</code></td>
+<td>For a playlist: which of its videos (or <code>all</code>).</td>
+</tr>
+<tr>
+<td><code>--later</code></td>
+<td>Queues them without starting: in the main queue, or with <code>--queue NAME</code> in that one.</td>
+</tr>
+<tr>
+<td><code>--again</code></td>
+<td>Downloads a link once more that the list has already. Without it, <code>mdm</code> says which download that is and adds nothing, which is no failure (exit code 0).</td>
+</tr>
+<tr>
+<td><code>-f NAME</code>, <code>-r PAGE</code></td>
+<td>The file&#39;s name (one link), the Referer.</td>
+</tr>
+</tbody></table></div>
+<p><code>--wait</code> and <code>status</code> need listing turned on (the same window, or <code>api on</code>); adding doesn&#39;t.</p>
+<p>To download all the PDFs a page links to: <code>mdm page-files https://example.com/papers --type pdf | mdm --from -</code>.</p>
+<h2 id="mazedownloadmanager-cli">mazedownloadmanager-cli</h2>
+<p>It comes with every download of MDM, next to the app (the installer puts it in MDM&#39;s folder). It works on its own: the app needn&#39;t run, except for what works on its list (<code>status</code>, <code>pause</code>, <code>api</code> and the like).</p>
+<p>Its downloads leave the way the app&#39;s do: through <strong>Options → Proxy / Socks</strong> (no proxy, <strong>Use system settings</strong> (Windows&#39; own settings on Windows; elsewhere the <code>HTTPS_PROXY</code> / <code>HTTP_PROXY</code> / <code>ALL_PROXY</code> variables too) and the system&#39;s automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <strong>Network adapter</strong>, with the DNS of <strong>Options → Connection</strong>. That covers <code>get</code>, <code>resume</code>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <code>install-*</code> commands, and torrents when Torrent settings&#39; <strong>Use the proxy</strong> is on. For one run, <code>--proxy</code> takes the place of Options&#39; proxy: <code>none</code> (direct, yt-dlp and gallery-dl too, whatever the system&#39;s proxy), <code>system</code>, or a proxy&#39;s address, <code>http://127.0.0.1:7890</code>, <code>https://…</code>, <code>socks5://…</code>, <code>socks5h://…</code> (the proxy looks the sites&#39; names up), <code>socks4://…</code>, <code>socks4a://…</code>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<code>socks5://ann@127.0.0.1:1080</code>) and put the password in the <code>MDM_PROXY_PASSWORD</code> environment variable. <code>get</code> and <code>resume</code> also have <code>--dns</code> and <code>--adapter</code>, and <code>video-get</code> and <code>gallery-get</code> <code>--adapter</code> (<code>any</code> for none), for the same.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>get URL [-o folder|file] [-c connections] [-H &quot;Header: value&quot;]... [-r referer] [--user-agent agent] [--cookie cookie] [--checksum hash] [--dns choice] [--adapter name] [--proxy proxy] [--mirror URL]...</code></td>
+<td>Download a file with up to 8 connections (<code>-c</code>, 1 to 128), showing progress. <code>Ctrl+C</code> pauses it; <code>resume</code> continues. <code>-r</code> sets the referring page address (Referer header), <code>--user-agent</code> sets the request&#39;s User-Agent (then the only one sent; without it, MDM speaks as your default browser, and, when a site&#39;s bot check refuses that and the way a browser connects too, once more under its own name), <code>--cookie</code> sets the Cookie header (a cookie on the command line ends up in the shell&#39;s history; <code>-</code> reads it from standard input instead). <code>--checksum</code> checks the finished file: hex MD5, SHA-1, SHA-256, SHA-512 or CRC32, optionally named (<code>sha256:…</code>); a file that doesn&#39;t match fails. Without it, a checksum the server sends is checked, and a file that doesn&#39;t match it is kept with a <code>warning:</code> line (see <a href="download-list.html#verify-checksum">Verify checksum</a>). <code>--dns</code> picks the DNS instead of Options&#39;: <code>system</code>; a service and how to ask it, <code>cloudflare-https</code>, <code>quad9-tls</code>, <code>google-plain</code>, <code>adguard-https</code>, <code>nextdns-tls</code>; DNS servers&#39; addresses, <code>9.9.9.9,149.112.112.112</code>; or a DNS-over-HTTPS address. It never falls back to the system&#39;s DNS. <code>--adapter</code> sends every connection through one network adapter instead of Options&#39; (<code>any</code> for none), by its name (<code>Ethernet</code>, <code>wg0</code>) or one of its addresses; when it isn&#39;t connected, nothing is sent and the download fails. <code>--proxy</code> takes the place of Options&#39; proxy for this run (see above). <code>--mirror</code> gives another address of the same file (as many as you like): parts come from it too once it is shown to be the same file, it gets none of the download&#39;s cookies, Referer or headers, and one that fails is dropped while the download goes on (<a href="connections-and-speed.html#mirrors">Mirrors</a>); the lines starting <code>Mirror</code> say what each does, and at the end <code>get</code> says how much came from each. The app&#39;s <a href="connections-and-speed.html#site-rules">site rules</a> for the address apply too (their headers, User-Agent, browser-like connection, number of connections and proxy), where the command line gives none of the same: <code>--proxy</code> goes before every rule&#39;s proxy. A link from a file host that one of your debrid accounts (<strong>Options → Accounts</strong>) supports goes through that account, as in the app, and <code>get</code> says <code>through Real-Debrid</code>; <code>--direct</code> downloads the address itself (<a href="debrid.html">Debrid service accounts</a>).</td>
+</tr>
+<tr>
+<td><code>resume file.mdm.json [-c connections] [-H ...] [-r referer] [--user-agent agent] [--cookie cookie] [--checksum hash] [--dns choice] [--adapter name] [--proxy proxy] [--direct]</code></td>
+<td>Continue a paused or broken download from the <code>.mdm.json</code> file next to it. <code>-r</code>, <code>--user-agent</code> and <code>--cookie</code> set extra headers (<code>-</code> reads the cookie from standard input). <code>--checksum</code> verifies the finished file for that run. <code>--dns</code>, <code>--adapter</code> and <code>--proxy</code> set the connection&#39;s DNS, network adapter and proxy, as for <code>get</code>, and the app&#39;s site rules apply as for <code>get</code>. Through a debrid account, as <code>get</code>: the service gives a new link when the old one expired; <code>--direct</code> continues from the address itself.</td>
+</tr>
+<tr>
+<td><code>install-gallery-dl</code></td>
+<td>Install or update gallery-dl, for image galleries: its checksum list is checked against its author&#39;s signing key, the program against that list (Windows and Linux x86-64; elsewhere install it yourself).</td>
+</tr>
+<tr>
+<td><code>gallery-get URL [-o folder] [--limit N] [--adapter name]</code></td>
+<td>Download a gallery&#39;s pictures (a Wikimedia Commons category, a Flickr album, ...) into a folder named after it inside <code>-o</code>; <code>--limit</code> takes at most that many, the first the site lists. Started again, it fetches only the new ones. MDM&#39;s own downloader brings the pictures gallery-dl lists, 4 at a time. <code>--adapter</code> sends the connections, MDM&#39;s and gallery-dl&#39;s, through one network adapter, as for <code>get</code>.</td>
+</tr>
+<tr>
+<td><code>video-info URL</code></td>
+<td>What video a page holds (YouTube, Vimeo, ...), and the qualities to choose from.</td>
+</tr>
+<tr>
+<td><code>playlist-info URL [--from N] [--count N]</code></td>
+<td>A playlist&#39;s or channel&#39;s videos, one line each as they&#39;re listed: its place, length, title and address.</td>
+</tr>
+<tr>
+<td><code>playlist-get URL [-f selector] [-o folder] [-c pieces] [--split-chapters] [--subs langs] [--auto-subs] [--embed-subs] [--container mp4|mkv] [--from N] [--count N] [--name-template T]</code></td>
+<td>Download a playlist&#39;s or channel&#39;s videos one after another, into a folder named after the list inside <code>-o</code>. <code>-f</code> is one quality for all, as for <code>video-get</code> (by default each video&#39;s best; <code>bv*[height&lt;=720]+ba/b[height&lt;=720]</code> = up to 720p; <code>bv[vcodec^=avc]+ba[acodec^=mp4a]/b[vcodec^=avc][acodec^=mp4a]</code> = the most compatible, H.264 with AAC; <code>ba</code> = the original sound; <code>mp3:320</code>, <code>opus:</code>, <code>flac:</code> as for <code>video-get</code>). <code>-c</code>, <code>--split-chapters</code>, <code>--subs</code>, <code>--auto-subs</code>, <code>--embed-subs</code> and <code>--container</code> as for <code>video-get</code>, for every video (a video without the language asked is saved without subtitles; a sound alone has none). <code>--name-template &quot;{number} - {title}&quot;</code> names each video from a template, as the window&#39;s <strong>File names</strong> does (<a href="video.html#playlist-file-names">A playlist&#39;s file names</a>); by default its title.</td>
+</tr>
+<tr>
+<td><code>video-get URL [-f selector | -q height|compatible] [-o folder] [-c pieces] [--subs langs] [--auto-subs] [--embed-subs] [--split-chapters] [--container mp4|mkv] [--adapter name]</code></td>
+<td>Download a video. Without <code>-f</code> or <code>-q</code>, the best quality, the one the Download video window starts on: with ffmpeg the best picture with the best sound joined to it (a site whose pictures and sounds come apart, such as Bilibili, needs ffmpeg for a video), else the best file with both. <code>-q 1080</code> (or <code>720p</code>) takes that height, or the nearest below it the page offers (else the nearest above), and says so. <code>-q compatible</code> takes the most compatible quality, as the window&#39;s <strong>Most compatible (H.264 + AAC)</strong>: the best H.264 picture with AAC sound, in an MP4 that plays in every editor, TV and phone; a page without one says so (nothing is converted). <code>-f</code> takes a quality&#39;s selector from <code>video-info</code> (<code>b</code> = the best single file; <code>ba</code> = the sound alone as the site has it, not converted; <code>mp3:320</code>, <code>mp3:256</code>, <code>mp3:192</code> or <code>mp3:128</code> = the sound as an MP3 at that bitrate, <code>mp3:0</code> at its best variable one; <code>opus:</code> = as Opus; <code>flac:</code> = as FLAC, lossless but no better than the site&#39;s sound; conversions need ffmpeg; <code>subs:</code> = the subtitles alone, those <code>--subs</code> names, without the video, as the window&#39;s <strong>Subtitles only</strong>). <code>-c</code>: MDM&#39;s own downloader brings each stream yt-dlp finds over this many connections (8 by default, 1 to 128), a stream in pieces (HLS, DASH) this many pieces at once. <code>--subs</code> saves subtitles beside it: language codes from <code>video-info</code> (<code>en,fr</code>), or <code>all</code> for every one the uploader gave; <code>--auto-subs</code> takes the site&#39;s automatic captions instead; <code>--embed-subs</code> puts them into the video (needs ffmpeg, MP4 or MKV). With ffmpeg, the video&#39;s chapters go into the file too, as Download video&#39;s <strong>Embed chapters</strong> does. <code>--split-chapters</code> splits the video into numbered chapter files without re-encoding, beside the main video. <code>--container mkv</code> saves the video as an MKV, as the window&#39;s file type does: every stream copied into it as it comes, its sound and subtitle tracks kept, nothing encoded again (needs ffmpeg; without it the command stops and says so); <code>mp4</code>, the default, as before. A sound alone and the subtitles alone keep their own files. <code>--adapter</code> sends the downloads&#39; connections, and yt-dlp&#39;s (and ffmpeg&#39;s), through one network adapter, as for <code>get</code>; when it isn&#39;t connected, nothing starts. When no format of the page matches, the error lists the ones it offers, as <code>video-info</code> does.</td>
+</tr>
+<tr>
+<td><code>update-helpers</code></td>
+<td>Check MDM&#39;s own helpers (yt-dlp, ffmpeg, gallery-dl, Node.js) for newer versions now, install them (each checked as its first install was), and print their versions. A helper a download is using switches to its new version once that download ends. Programs you chose in Helpers, and your system&#39;s, are yours to update.</td>
+</tr>
+<tr>
+<td><code>install-ytdlp</code>, <code>install-ffmpeg</code>, <code>install-js-runtime</code></td>
+<td>Install or update the helpers videos need: yt-dlp (checked against its signing key), ffmpeg (MDM&#39;s own slim build for x64, ARM64 and 32-bit Windows, and for Linux and macOS on x64 and ARM64, named in MDM&#39;s signed list of checked builds; on Windows the copy MDM&#39;s installer or zip brought is put in place first, with no download; in a Flatpak MDM uses its runtime&#39;s) and MDM&#39;s own JavaScript runtime, which yt-dlp needs for YouTube&#39;s qualities: Node.js&#39;s newest LTS build (its checksum list checked against Node.js&#39;s releasers&#39; keys; Windows, Linux and macOS). A runtime already on your computer, or one chosen in Helpers, is still used first, and the command says so. <code>install-deno</code>, its earlier name, does the same.</td>
+</tr>
+<tr>
+<td><code>torrent-info SOURCE</code></td>
+<td>A torrent&#39;s name, files (numbered) and size; <code>SOURCE</code> is a magnet link or a <code>.torrent</code> file.</td>
+</tr>
+<tr>
+<td><code>torrent-get SOURCE [-o folder] [--files 0,2] [--use-existing]</code></td>
+<td>Download a torrent, or only some of its files. If some of its files are already in the folder, it stops and names them; <code>--use-existing</code> uses them instead (what matches is kept, the rest downloaded). With Torrent settings&#39; <strong>Add the trackers of this public list to public torrents</strong> on, a public torrent gets the list&#39;s trackers too, as in the app. Any trackers you listed in Torrent settings&#39; <strong>Own trackers...</strong> window are added to new public torrents the same way.</td>
+</tr>
+<tr>
+<td><code>torrent-create PATH -o file.torrent</code></td>
+<td>Make a <code>.torrent</code> of a file or folder, a folder&#39;s files listed by name (peers find it through the DHT).</td>
+</tr>
+<tr>
+<td><code>status [--id N] [-s status] [--search text] [-c category] [-q queue] [-l limit] [--watch]</code> (or <code>list</code>)</td>
+<td>The running app&#39;s downloads with their ids: a table in a terminal, JSON when a program reads it or with <code>--json</code> (the automation API must be on). <code>--watch</code> shows the table again every second. Optional flags filter by id, status, search string, category or queue, or limit the count.</td>
+</tr>
+<tr>
+<td><code>pause ID...</code>, <code>start ID...</code></td>
+<td>Pause running downloads, or start (resume) stopped, queued or failed ones, in the running app.</td>
+</tr>
+<tr>
+<td><code>remove ID...</code>, <code>delete ID...</code></td>
+<td>Take downloads off the running app&#39;s list: <code>remove</code> keeps their files, <code>delete</code> deletes them too. A running download is paused first (<code>pause</code>).</td>
+</tr>
+<tr>
+<td><code>add URL [-o folder] [-f name] [-c category] [-q queue] [--checksum hash] [-r referer] [--user-agent agent] [--cookie cookie] [--private] [-l] [-s]</code></td>
+<td>Hand a download to the running app. <code>-o</code> sets the folder, <code>-f</code> the file name, <code>-c</code> the category, <code>-q</code> the queue, <code>--checksum</code> sets the required hash, <code>-r</code> the referring page address (Referer header), <code>--user-agent</code> sets the request&#39;s User-Agent, <code>--cookie</code> sets the Cookie header (a cookie on the command line ends up in the shell&#39;s history; <code>-</code> reads it from standard input instead), <code>--private</code> marks it as a private window&#39;s download (kept apart from normal windows&#39; downloads, saved in the list only while <strong>Options → General → Keep private-window downloads in the list</strong> is on, as it is by default), <code>-l</code> queues it without starting, and <code>-s</code> skips the Download File Info dialog. Prints <code>{&quot;id&quot;: N}</code> on success, <code>{&quot;id&quot;: null, &quot;pending&quot;: true}</code> while a window in MDM asks you, or an error with a <code>code</code> (see <a href="#what-it-understands">below</a>).</td>
+</tr>
+<tr>
+<td><code>download LINK...</code></td>
+<td>What a link alone does: see <a href="#mdm-in-the-terminal">mdm in the terminal</a>.</td>
+</tr>
+<tr>
+<td><code>page-files PAGE [--type pdf,epub]</code></td>
+<td>The files a web page links to, one address a line.</td>
+</tr>
+<tr>
+<td><code>refresh ID URL</code></td>
+<td>Goes on with a stopped or failed download from a new address of the same file (automation API).</td>
+</tr>
+<tr>
+<td><code>why-slow ID</code></td>
+<td>Why a download is slow: its speed, the cause MDM found and what its server answered (automation API).</td>
+</tr>
+<tr>
+<td><code>tune ID [--connections 4] [--limit 2M]</code></td>
+<td>Changes one download&#39;s number of connections (0: the number Options gives it), its own speed limit (<code>off</code> for none), or both (automation API).</td>
+</tr>
+<tr>
+<td><code>limit 2M</code>, <code>limit 500K</code>, <code>limit off</code></td>
+<td>The most each download may take a second (automation API).</td>
+</tr>
+<tr>
+<td><code>skill</code></td>
+<td>Prints the text that teaches an <a href="ai-assistants.html">AI assistant</a> to use these commands.</td>
+</tr>
+<tr>
+<td><code>start-queue [name] [-q name] [--at 02:00]</code>, <code>stop-queue [name] [-q name]</code></td>
+<td>Start or stop a download queue in the running app (automation API). Starts or stops the main queue if omitted. <code>--at</code> starts it once at that time (<code>HH:MM</code> or <code>YYYY-MM-DD HH:MM</code>), if MDM is open then; a queue with a daily start in the Scheduler keeps it, and says so.</td>
+</tr>
+<tr>
+<td><code>pair</code></td>
+<td>Show a new code to pair a phone or remote browser with the running app&#39;s remote control: its web addresses, pairing code and a QR code.</td>
+</tr>
+<tr>
+<td><code>devices</code>, <code>pair-with ADDRESS CODE</code>, <code>send DEVICE [ID...] [--url URL]</code>, <code>unpair DEVICE</code></td>
+<td>Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM&#39;s remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See <a href="remote-control.html#send-downloads-to-a-phone-or-another-computer">Send downloads to a phone or another computer</a>.</td>
+</tr>
+<tr>
+<td><code>api on</code>, <code>api off</code></td>
+<td>Turn the running app&#39;s automation API on or off.</td>
+</tr>
+</tbody></table></div>
+<p><code>mazedownloadmanager-cli help &lt;command&gt;</code> shows every option. A command that fails (the app isn&#39;t running, it answers with an error, a download breaks) exits with code 1. For example:</p>
+<pre><code>mazedownloadmanager-cli get https://example.com/big.iso -o D:\Downloads -c 16 --checksum sha256:9f86d0…
+mazedownloadmanager-cli video-get &quot;https://www.youtube.com/watch?v=aqz-KE-bpKQ&quot; -q 720
+mazedownloadmanager-cli torrent-get &quot;magnet:?xt=urn:btih:…&quot; --files 0
+</code></pre>
+<h3 id="json-for-scripts-and-programs">JSON for scripts and programs</h3>
+<p>With <code>--json</code> (before or after the command), every command prints JSON instead of text, one object per line, for scripts and AI agents to read:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>get</code>, <code>resume</code></td>
+<td><code>{&quot;event&quot;: &quot;through&quot;, &quot;service&quot;}</code> first when the download goes through a debrid account, then a <code>{&quot;event&quot;: &quot;progress&quot;, &quot;downloaded&quot;, &quot;size&quot;, &quot;speed&quot;, &quot;connections&quot;, &quot;segments&quot;}</code> line every half second, then <code>{&quot;event&quot;: &quot;done&quot;, &quot;path&quot;, &quot;size&quot;, &quot;seconds&quot;}</code> (with <code>&quot;warning&quot;</code> when the file didn&#39;t match the checksum its server sent, and was kept; with <code>&quot;size_unchecked&quot;</code> when the server never said the file&#39;s size, not even when asked again, so whether all of it arrived couldn&#39;t be checked); with <code>--mirror</code>, <code>{&quot;event&quot;: &quot;mirror&quot;, &quot;text&quot;}</code> lines as the mirrors are checked, used or dropped, and <code>{&quot;event&quot;: &quot;sources&quot;, &quot;own&quot;, &quot;mirrors&quot;: [{&quot;url&quot;, &quot;bytes&quot;, &quot;state&quot;}]}</code> before <code>done</code>; or <code>{&quot;event&quot;: &quot;paused&quot;, &quot;state&quot;}</code> after <code>Ctrl+C</code> (<code>state</code> is the file <code>resume</code> takes).</td>
+</tr>
+<tr>
+<td><code>video-get</code></td>
+<td>Without <code>-f</code>, <code>{&quot;event&quot;: &quot;quality&quot;, &quot;label&quot;, &quot;format&quot;, &quot;height&quot;, &quot;asked&quot;, &quot;nearest&quot;}</code> first: the quality taken, <code>asked</code> the height of <code>-q</code> (<code>&quot;compatible&quot;</code> for <code>-q compatible</code>, else <code>null</code>) and <code>nearest</code> whether that height wasn&#39;t offered. Then <code>{&quot;event&quot;: &quot;progress&quot;, &quot;downloaded&quot;, &quot;size&quot;, &quot;speed&quot;}</code> lines, <code>{&quot;event&quot;: &quot;note&quot;, &quot;text&quot;}</code> for what the download&#39;s log says (a quality the servers don&#39;t give, taken at the nearest below), then <code>{&quot;event&quot;: &quot;done&quot;, &quot;path&quot;, &quot;subtitles&quot;, &quot;subtitle_problems&quot;}</code>: the subtitle files saved beside it, and the languages the site refused (<code>{&quot;code&quot;, &quot;name&quot;, &quot;reason&quot;, &quot;beside&quot;}</code>; <code>beside</code>: they came on a second try, beside the video instead of in it).</td>
+</tr>
+<tr>
+<td><code>torrent-get</code></td>
+<td><code>{&quot;event&quot;: &quot;progress&quot;, &quot;phase&quot;, &quot;downloaded&quot;, &quot;size&quot;, &quot;speed&quot;, &quot;peers&quot;, &quot;peers_seen&quot;}</code> lines, then <code>{&quot;event&quot;: &quot;done&quot;, &quot;path&quot;, &quot;size&quot;}</code>, or <code>{&quot;event&quot;: &quot;stopped&quot;, &quot;downloaded&quot;, &quot;seconds&quot;}</code> with <code>--seconds</code>.</td>
+</tr>
+<tr>
+<td><code>video-info</code></td>
+<td><code>{&quot;title&quot;, &quot;choices&quot;: [{&quot;label&quot;, &quot;format&quot;, &quot;size&quot;, &quot;approx&quot;, &quot;height&quot;, &quot;fps&quot;, &quot;codec&quot;, &quot;range&quot;}], &quot;subtitles&quot;: [{&quot;code&quot;, &quot;name&quot;, &quot;automatic&quot;}], &quot;declared&quot;}</code>; <code>declared</code> is the address of the video the page says it is about, when that one was looked up instead of the first player in its HTML (on a site yt-dlp has no reader of its own for), else <code>null</code>; a choice&#39;s <code>format</code> is what <code>video-get -f</code> takes (the very formats it was sized from, as <code>401+251</code>, then the nearest of the same codec and height should those be gone, then of any codec), <code>approx</code> says its <code>size</code> is an estimate, <code>codec</code> is <code>AV1</code>, <code>VP9</code>, <code>H.264</code>…, <code>range</code> is <code>HDR</code> (or <code>SDR</code> beside an HDR choice); a subtitle&#39;s <code>code</code> is what <code>--subs</code> takes.</td>
+</tr>
+<tr>
+<td><code>torrent-info</code></td>
+<td><code>{&quot;name&quot;, &quot;info_hash&quot;, &quot;size&quot;, &quot;files&quot;: [{&quot;index&quot;, &quot;size&quot;, &quot;path&quot;}]}</code>.</td>
+</tr>
+<tr>
+<td><code>torrent-create</code></td>
+<td><code>{&quot;info_hash&quot;, &quot;path&quot;}</code>.</td>
+</tr>
+<tr>
+<td><code>install-ytdlp</code>, <code>install-ffmpeg</code>, <code>install-js-runtime</code></td>
+<td><code>{&quot;tool&quot;, &quot;version&quot;, &quot;path&quot;}</code>; <code>install-js-runtime</code> adds <code>used</code>, the runtime yt-dlp uses (<code>{&quot;runtime&quot;, &quot;version&quot;, &quot;path&quot;}</code>).</td>
+</tr>
+<tr>
+<td><code>update-helpers</code></td>
+<td>One <code>{&quot;tool&quot;, &quot;status&quot;, &quot;version&quot;}</code> per helper; <code>status</code> is <code>up-to-date</code>, <code>updated</code>, <code>ready</code> (in use once its downloads end), <code>skipped</code> (you went back from the newest), <code>not-ours</code>, <code>busy</code> or <code>failed</code> (with <code>error</code>).</td>
+</tr>
+<tr>
+<td><code>status</code>, <code>pause</code>, <code>start</code>, <code>remove</code>, <code>delete</code>, <code>start-queue</code>, <code>stop-queue</code>, <code>add</code>, <code>pair</code>, <code>devices</code>, <code>pair-with</code>, <code>send</code>, <code>unpair</code>, <code>api</code></td>
+<td>The app&#39;s answer, which is JSON already (see below).</td>
+</tr>
+</tbody></table></div>
+<p>Sizes are in bytes (<code>null</code> while unknown), speeds in bytes per second. A failure prints <code>{&quot;error&quot;: &quot;…&quot;}</code> and exits with code 1; when <code>video-get</code> finds no format of the page to download, the error comes with <code>&quot;choices&quot;</code> (as <code>video-info</code>&#39;s) and <code>&quot;formats&quot;</code> (yt-dlp&#39;s own: <code>{&quot;id&quot;, &quot;ext&quot;, &quot;height&quot;, &quot;video&quot;, &quot;audio&quot;}</code>). For example:</p>
+<pre><code>mazedownloadmanager-cli --json get https://example.com/big.iso -o D:\Downloads
+{&quot;event&quot;:&quot;progress&quot;,&quot;downloaded&quot;:4194304,&quot;size&quot;:1073741824,&quot;speed&quot;:52428800,&quot;connections&quot;:8,&quot;segments&quot;:8}
+…
+{&quot;event&quot;:&quot;done&quot;,&quot;path&quot;:&quot;D:\\Downloads\\big.iso&quot;,&quot;size&quot;:1073741824,&quot;seconds&quot;:20.4}
+</code></pre>
+<h2 id="the-automation-api">The automation API</h2>
+<p>Other programs can ask the running app what it is downloading, and pause, start, remove or delete downloads. The API is <strong>off by default</strong>; turn it on with <code>mazedownloadmanager-cli api on</code> (and off with <code>api off</code>).</p>
+<h3 id="how-a-program-talks-to-mdm">How a program talks to MDM</h3>
+<ol>
+<li><p>While it runs, MDM listens on a port of <code>127.0.0.1</code> (this computer only) and writes the port and a secret token to <code>ipc.json</code> in its data folder:</p>
+<ul>
+<li>Windows: <code>%APPDATA%\misterdownloadmanager\ipc.json</code></li>
+<li>macOS: <code>~/Library/Application Support/misterdownloadmanager/ipc.json</code></li>
+<li>Linux: <code>~/.local/share/misterdownloadmanager/ipc.json</code></li>
+<li>A <a href="portable.html">portable copy</a>: <code>data\ipc.json</code> next to the program.</li>
+</ul>
+<p>The token changes at every start; only programs that can read your data folder (yours) can use it.</p>
+</li>
+<li><p>Connect to that port and send one line of JSON: the token and the command&#39;s fields, e.g. <code>{&quot;token&quot;: &quot;&lt;token&gt;&quot;, &quot;query&quot;: &quot;list&quot;}</code>.</p>
+</li>
+<li><p>MDM answers with one line: <code>ok</code> for a command, or a JSON object for a question.</p>
+</li>
+</ol>
+<h3 id="what-it-understands">What it understands</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fields (besides <code>token</code>)</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{&quot;query&quot;: &quot;list&quot;}</code></td>
+<td>Every download and the total speed: <code>{&quot;downloads&quot;: [{&quot;id&quot;, &quot;file&quot;, &quot;url&quot;, &quot;path&quot;, &quot;status&quot;, &quot;size&quot;, &quot;downloaded&quot;, &quot;speed&quot;, &quot;added&quot;, &quot;category&quot;, &quot;error&quot;}], &quot;speed&quot;: bytes per second, &quot;queues&quot;: [{&quot;name&quot;, &quot;running&quot;, &quot;ids&quot;}], &quot;categories&quot;: [{&quot;key&quot;, &quot;name&quot;}], &quot;free&quot;: bytes}</code>. <code>status</code> is <code>Queued</code>, <code>Downloading</code>, <code>Stopped</code>, <code>Complete</code> or <code>Error</code>; <code>size</code> is <code>null</code> while unknown; <code>error</code> (why it failed) is there only for a download in <code>Error</code>; <code>category</code> is a category&#39;s <code>key</code>; <code>free</code> is the free space where downloads go (<code>null</code> when unknown). Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;url&quot;: &quot;https://…&quot;, &quot;track&quot;: true, &quot;silent&quot;: true}</code></td>
+<td>Adds a download and answers what became of it: <code>{&quot;id&quot;: 7}</code>, <code>{&quot;id&quot;: null, &quot;pending&quot;: true}</code> while a window asks the user, or an error whose <code>code</code> is <code>duplicate</code> (with the <code>id</code>, <code>file</code> and <code>status</code> of the one there; <code>&quot;again&quot;: true</code> adds it all the same), <code>video-page</code> (a video: with the <code>quality</code> the user set for programs), <code>unknown-queue</code>, <code>unknown-category</code>, <code>unsupported</code> or <code>bad-request</code>. <code>&quot;into&quot;: &quot;Name&quot;</code> saves in a folder of that name inside the General category&#39;s; <code>&quot;client&quot;: &quot;Name&quot;</code> says who asks. Works with the API off. Without <code>track</code>, an add answers <code>ok</code>.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;limit&quot;, &quot;limit_kb&quot;: 2048}</code></td>
+<td>The Speed Limiter for each download, in KB per second; 0 turns it off. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;query&quot;: &quot;speed&quot;, &quot;ids&quot;: [3]}</code></td>
+<td>Why an unfinished download has the speed it has: <code>cause</code> (<code>speed_limit</code>, <code>server_failing</code>, <code>server_busy</code>, <code>connection_lost</code>, <code>server_connection_cap</code>, <code>other_downloads</code>, <code>torrent_peers</code>, <code>few_connections</code> or <code>server_or_line</code>), with its <code>speed</code>, <code>host</code>, <code>connections</code>, <code>limit_kb</code> and the server&#39;s recent errors. <code>try_connections</code> is a number worth trying, when there is one. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;tune&quot;, &quot;ids&quot;: [3], &quot;connections&quot;: 4, &quot;limit_kb&quot;: 0}</code></td>
+<td>One download&#39;s number of connections (0: the settings&#39; number), its own limit in KB per second (0: none), or both. Answers <code>{&quot;id&quot;: 3, &quot;was&quot;: {…}, &quot;now&quot;: {…}, &quot;starts_again&quot;: false}</code>; <code>null</code> in <code>was</code> is put back with 0. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;query&quot;: &quot;statistics&quot;, &quot;text&quot;: &quot;week&quot;}</code></td>
+<td>What was downloaded <code>today</code>, in a <code>week</code> (7 days), <code>month</code> (30 days), this <code>year</code> or in <code>all</code>, from the record on this computer: <code>bytes</code>, <code>files</code>, <code>failed</code>, <code>cancelled</code>, <code>seconds</code>, <code>speed</code>, <code>fastest</code>, <code>largest</code>, <code>busiest</code>, <code>categories</code>, <code>sites</code>, <code>failures</code>. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;query&quot;: &quot;find&quot;, &quot;text&quot;: &quot;pdf from last month&quot;}</code></td>
+<td>Finds downloads by a question, and by the text inside their files when <strong>Find in my downloads</strong> may read it (<code>searched_inside</code>): <code>{&quot;found&quot;: [{&quot;id&quot;, &quot;file&quot;, &quot;path&quot;, &quot;day&quot;, &quot;found&quot;, &quot;inside&quot;}], …}</code>. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;query&quot;: &quot;sort_plan&quot;}</code></td>
+<td>What the sorting rules would move: <code>{&quot;rules&quot;: 2, &quot;count&quot;: 1, &quot;moves&quot;: [{&quot;id&quot;, &quot;from&quot;, &quot;to&quot;}], &quot;plan&quot;: &quot;…&quot;}</code>. Nothing moves. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;sort&quot;, &quot;text&quot;: &quot;&lt;plan&gt;&quot;}</code></td>
+<td>Moves exactly what that plan showed; <code>{&quot;code&quot;: &quot;changed&quot;}</code> when it would be another one now. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;to_phone&quot;, &quot;ids&quot;: [3], &quot;url&quot;: &quot;https://…&quot;, &quot;text&quot;: &quot;a note&quot;}</code></td>
+<td>Gives the paired phone finished downloads, a web address, a note, or several of them. Answers <code>{&quot;sent&quot;: [3], &quot;skipped&quot;: [], &quot;link&quot;: true, &quot;note&quot;: true}</code>. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;refresh&quot;, &quot;ids&quot;: [3], &quot;fresh_url&quot;: &quot;https://…&quot;}</code></td>
+<td>Goes on with a stopped or failed file from a new address. Answers as the actions below. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;start_queue&quot;, &quot;at&quot;: &quot;02:00&quot;}</code></td>
+<td>Starts the queue once at that time. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;pause&quot;, &quot;ids&quot;: [3, 4]}</code></td>
+<td>Acts on downloads by id: <code>&quot;pause&quot;</code>, <code>&quot;start&quot;</code>, <code>&quot;remove&quot;</code> (file kept) or <code>&quot;delete&quot;</code> (file deleted too; <code>{&quot;code&quot;: &quot;delete-off&quot;}</code> unless <strong>Options → Remote → Command line and agents... → Also delete downloaded files</strong> is ticked). Answers <code>{&quot;done&quot;: [3], &quot;skipped&quot;: [{&quot;id&quot;: 4, &quot;why&quot;: &quot;not running&quot;}]}</code>; a running download must be paused before it is removed or deleted. <code>&quot;pause&quot;</code> on a finished torrent being shared stops its sharing, as <strong>Stop</strong> does. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;action&quot;: &quot;start_queue&quot;, &quot;queue&quot;: &quot;Main download queue&quot;}</code></td>
+<td>Starts (or with <code>&quot;stop_queue&quot;</code>, stops) the queue of that name (a name from the list&#39;s <code>queues</code>; default: the main download queue). Answers <code>{&quot;done&quot;: [], &quot;skipped&quot;: []}</code>, or <code>{&quot;error&quot;: …, &quot;code&quot;: &quot;unknown-queue&quot;}</code>. Only while the API is on.</td>
+</tr>
+<tr>
+<td><code>{&quot;api&quot;: true}</code> / <code>{&quot;api&quot;: false}</code></td>
+<td>Turns the API on or off: <code>{&quot;api&quot;: true}</code>.</td>
+</tr>
+<tr>
+<td><code>{&quot;url&quot;: &quot;https://…&quot;, &quot;dir&quot;: &quot;D:\\Files&quot;, &quot;name&quot;: &quot;a.zip&quot;, &quot;silent&quot;: true}</code></td>
+<td>Adds a download, as the command line&#39;s <code>/d /p /f /n</code> do (<code>&quot;later&quot;: true</code> is <code>/a</code>); <code>ok</code>. <code>&quot;category&quot;</code> (a key from the list&#39;s <code>categories</code>) puts it in that category&#39;s folder instead of the one its type picks; <code>&quot;queue&quot;</code> (a queue&#39;s name) is the queue it waits in with <code>&quot;later&quot;</code>. Also with the API off, like the command line.</td>
+</tr>
+<tr>
+<td><code>{&quot;start_queue&quot;: true}</code></td>
+<td>Starts the main download queue; <code>ok</code>.</td>
+</tr>
+</tbody></table></div>
+<p>An unknown question or action is answered <code>{&quot;error&quot;: &quot;…&quot;}</code>, as is a question while the API is off (then with <code>&quot;code&quot;: &quot;api-off&quot;</code>, for programs to check: the error text may change). A wrong token is answered <code>denied</code>. When MDM is already handling as many requests as it takes at once, it answers <code>busy</code>: nothing was done, and the line can be sent again a moment later.</p>
+<p>A command (answered <code>ok</code>) may carry an <code>&quot;id&quot;</code> of your own: letters, digits and <code>-</code>, at most 64, different for each command. If its answer doesn&#39;t come back (the line closed, or a wait ran out), send the same line again with the same <code>id</code>: MDM does it once, however many of those lines reach it, and answers <code>ok</code> to each. Without an <code>id</code>, each line is a new command. A second launch of the program (<code>mazedownloadmanager.exe /d …</code>, <code>/exit</code>) does this by itself.</p>
+<p>Every request and answer is described, field by field, in a JSON Schema: <a href="automation-api.schema.json">automation-api.schema.json</a>. It is made from the code the app answers with, so it stays exact; programs can check what they send and read against it, or generate their types from it.</p>
+<h3 id="examples">Examples</h3>
+<p>PowerShell (Windows):</p>
+<pre><code class="language-powershell">$ep = Get-Content &quot;$env:APPDATA\misterdownloadmanager\ipc.json&quot; | ConvertFrom-Json
+$client = New-Object Net.Sockets.TcpClient(&quot;127.0.0.1&quot;, $ep.port)
+$stream = $client.GetStream()
+$writer = New-Object IO.StreamWriter($stream); $reader = New-Object IO.StreamReader($stream)
+$writer.WriteLine((@{ token = $ep.token; query = &quot;list&quot; } | ConvertTo-Json -Compress))
+$writer.Flush()
+$reader.ReadLine() | ConvertFrom-Json | Select-Object -ExpandProperty downloads | Format-Table file, status, downloaded, size
+$client.Close()
+</code></pre>
+<p>Python:</p>
+<pre><code class="language-python">import json, os, socket
+
+ipc = os.path.join(os.environ[&quot;APPDATA&quot;], &quot;misterdownloadmanager&quot;, &quot;ipc.json&quot;)  # see above elsewhere
+ep = json.load(open(ipc))
+with socket.create_connection((&quot;127.0.0.1&quot;, ep[&quot;port&quot;])) as s:
+    s.sendall((json.dumps({&quot;token&quot;: ep[&quot;token&quot;], &quot;query&quot;: &quot;list&quot;}) + &quot;\n&quot;).encode())
+    answer = json.loads(s.makefile().readline())
+for d in answer[&quot;downloads&quot;]:
+    print(d[&quot;file&quot;], d[&quot;status&quot;], d[&quot;downloaded&quot;], d[&quot;size&quot;])
+</code></pre>
+<p>To add a download instead, send <code>{&quot;token&quot;: &quot;…&quot;, &quot;url&quot;: &quot;https://example.com/a.zip&quot;, &quot;silent&quot;: true}</code>.</p>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

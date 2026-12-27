@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The download list: MazeDownloadManager</title>
+<meta name="description" content="Every download, finished or not, has a row in the list. The categories on the left choose which rows you">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/download-list.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="The download list">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/download-list.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>The download list</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#columns">Columns</a></li><li><a href="#filters">Filters</a></li><li><a href="#categories">Categories</a></li><li><a href="#the-preview-pane">The preview pane</a></li><li><a href="#progress-on-the-taskbar-and-the-dock">Progress on the taskbar and the dock</a></li><li><a href="#dropping-links-and-files">Dropping links and files</a></li><li><a href="#opening-a-download">Opening a download</a></li><li><a href="#dragging-files-out-of-the-list">Dragging files out of the list</a></li><li><a href="#properties">Properties</a></li><li><a href="#convert-to-mp3">Convert to MP3</a></li><li><a href="#verify-checksum">Verify checksum</a></li><li><a href="#selecting-several-downloads">Selecting several downloads</a></li><li><a href="#finding-a-download">Finding a download</a></li><li><a href="#deleting-downloads">Deleting downloads</a></li><li><a href="#backing-up-the-list">Backing up the list</a></li><li><a href="#time-taken-and-average-speed">Time taken and average speed</a></li><li><a href="#moving-an-unfinished-download-to-another-computer">Moving an unfinished download to another computer</a></li><li><a href="#statistics">Statistics</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Every download, finished or not, has a row in the list. The categories on the left choose which rows you see.</p>
+<p>The strip under the list says how many downloads it shows and how many are selected, and while
+downloads run, how many and how fast in all (the tray icon&#39;s tip says the same). When the list
+is empty it says why: nothing in this category or queue, or the column filters hide everything
+(with <strong>Clear all filters</strong>).</p>
+<p>MDM opens where you left it: the window&#39;s place and size, the Categories pane, its open
+branches and the category or queue you were looking at.</p>
+<h2 id="columns">Columns</h2>
+<p><img src="images/help/list-columns.webp" width="780" height="345" loading="lazy" alt="The download list with its columns: Source, File Name, Q, Size, Status, Time left, Transfer rate and more">
+<em>Click a column title to sort; its funnel filters.</em></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Source</strong></td>
+<td><strong>Web</strong> (a web server) or <strong>Torrent</strong>.</td>
+</tr>
+<tr>
+<td><strong>File Name</strong></td>
+<td>The file&#39;s name, after its type&#39;s icon: your system&#39;s own (Windows Explorer&#39;s, macOS Finder&#39;s, your Linux desktop&#39;s icon theme), or MDM&#39;s where the system has none.</td>
+</tr>
+<tr>
+<td><strong>Q</strong></td>
+<td>A queue icon when the download is in a queue.</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>The file&#39;s size, when the server told it.</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>How far it is, or <strong>Complete</strong>, <strong>Error</strong> and so on.</td>
+</tr>
+<tr>
+<td><strong>Time left</strong></td>
+<td>While it downloads.</td>
+</tr>
+<tr>
+<td><strong>Download duration</strong></td>
+<td>How long the download was active (<code>MM:SS</code> or <code>HH:MM:SS</code>): only while it ran and wasn&#39;t waiting to retry, so paused, queued and stopped time, the time MDM was closed and torrent seeding don&#39;t count. Blank for a download that began before MDM kept this time. Hidden by default; enable it from the column header menu or <strong>Columns...</strong>.</td>
+</tr>
+<tr>
+<td><strong>Average speed</strong></td>
+<td>What came in over that active time (its size so far divided by its <strong>Download duration</strong>), so a download that was paused or waited isn&#39;t counted slower. Blank until it has active time. Hidden by default, like <strong>Download duration</strong>.</td>
+</tr>
+<tr>
+<td><strong>Added by</strong></td>
+<td>The program that sent the download: <strong>Terminal</strong>, or an <a href="ai-assistants.html">AI assistant</a>&#39;s name. Blank for your own. Hidden by default: right-click the column titles to show it.</td>
+</tr>
+<tr>
+<td><strong>Transfer rate</strong></td>
+<td>The current speed.</td>
+</tr>
+<tr>
+<td><strong>Upload speed</strong></td>
+<td>A torrent: what it sends to peers, while it runs.</td>
+</tr>
+<tr>
+<td><strong>Peers</strong></td>
+<td>A torrent&#39;s connected peers while it runs, seeders and leechers alike.</td>
+</tr>
+<tr>
+<td><strong>Share ratio</strong></td>
+<td>A torrent: what it has sent to peers against what it took.</td>
+</tr>
+<tr>
+<td><strong>Last Try Date</strong></td>
+<td>When it last ran.</td>
+</tr>
+<tr>
+<td><strong>Added</strong></td>
+<td>When you added it.</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Your note from <strong>Download File Info</strong> or <strong>Properties</strong>.</td>
+</tr>
+<tr>
+<td><strong>Save To</strong></td>
+<td>The folder the download is saved in (a torrent&#39;s or a gallery&#39;s own folder is in it).</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Sort:</strong> click a column title. Click again to reverse the order, and a third time to go back to the order of addition. <strong>View → Arrange files</strong> does the same from the menu (<strong>By Save Path</strong> sorts by the <strong>Save To</strong> column&#39;s folder).</li>
+<li><strong>Move a column:</strong> drag its title sideways.</li>
+<li><strong>Resize a column:</strong> drag the line between two titles; double-click it to fit the column to
+its contents. Every other list with columns in MDM (the Scheduler&#39;s files, Options&#39; lists, the
+progress window&#39;s tables, Link grabber, Add torrent) resizes the same way, and MDM remembers
+each list&#39;s widths for the next start.</li>
+<li><strong>Choose columns:</strong> right-click any column title and tick the ones you want. <strong>Reset columns</strong>
+in the same menu puts them back as they first were.</li>
+<li><strong>The Columns window:</strong> right-click a column title → <strong>Columns...</strong>, or <strong>View → Customize URL
+List...</strong>. Tick the columns to show and put them in order with <strong>Move up</strong> and <strong>Move down</strong>;
+<strong>Reset</strong> puts them back as they first were (widths too, on <strong>OK</strong>). From the keyboard: <strong>Up</strong>,
+<strong>Down</strong>, <strong>Home</strong>, <strong>End</strong> or typing a name picks a column, <strong>Space</strong> shows or hides it,
+<strong>Alt+Up</strong> and <strong>Alt+Down</strong> move it, <strong>Enter</strong> is <strong>OK</strong>. <strong>File Name</strong> always shows.</li>
+</ul>
+<p>MDM remembers the columns, their widths and the sort order. A list from an earlier version gets
+<strong>Save To</strong> at its end (shown), <strong>Added by</strong> after <strong>Added</strong>, and <strong>Download duration</strong> after <strong>Time left</strong> and <strong>Average speed</strong> after it (all three hidden by default);
+right-click any column title or open <strong>Columns...</strong> to show or hide them.</p>
+<h2 id="filters">Filters</h2>
+<p>Each column title has a faint funnel. Click it to filter the list by that column:</p>
+<ul>
+<li><strong>Source</strong>, <strong>Q</strong> and <strong>Status</strong> offer a few values to tick, such as only <strong>Error</strong> under <strong>Status</strong>, or only <strong>Not in a queue</strong> under <strong>Q</strong>.</li>
+<li>The other columns take text: type a word, and only rows whose cell contains it stay.</li>
+</ul>
+<p>A filtered column&#39;s funnel turns blue. To remove every filter, right-click a column title and choose <strong>Clear all filters</strong>. Filters last until you close MDM.</p>
+<h2 id="categories">Categories</h2>
+<p>The pane on the left has four branches:</p>
+<p><img src="images/help/list-categories.webp" width="151" height="190" loading="lazy" alt="The Categories pane: All Downloads with a category per file type, Unfinished, Finished and Queues">
+<em>All Downloads, Unfinished, Finished and Queues, each by category.</em></p>
+<ul>
+<li><strong>All Downloads</strong> — everything, with a node per category below it.</li>
+<li><strong>Unfinished</strong> — downloads that aren&#39;t complete yet, by category.</li>
+<li><strong>Finished</strong> — complete downloads, by category.</li>
+<li><strong>Queues</strong> — each queue; select one to see only its downloads.</li>
+</ul>
+<p>Each download falls into a category by its file type: <strong>General</strong>, <strong>Compressed</strong>, <strong>Documents</strong>, <strong>Music</strong>, <strong>Programs</strong> or <strong>Video</strong>. Torrents have their own <strong>Torrents</strong> category. <strong>Programs</strong> takes programs, installers and app packages (EXE, MSI, APK, IPA, DMG, PKG, DEB, RPM, AppImage, MSIX…), <strong>Compressed</strong> archives and disc images (ZIP, RAR, 7Z, TAR, XZ, ISO, IMG, VHD…), <strong>Documents</strong> text documents, spreadsheets and e-books (PDF, DOCX, XLSX, ODT, EPUB, MOBI…), <strong>Music</strong> audio (MP3, FLAC, OPUS, M4A…) and <strong>Video</strong> videos (MP4, MKV, WEBM…); every other file goes to General. Your own categories come before the built-in ones. Each category has its own folder, by default inside your Downloads folder (<code>Downloads\Compressed</code>, <code>Downloads\Video</code> and so on; General uses <code>Downloads</code> itself).</p>
+<p>Right-click a category for:</p>
+<ul>
+<li><strong>Browse</strong> — open its folder in Explorer.</li>
+<li><strong>Properties</strong> — change its name, its file types and its folder. General and Torrents only change their folder. A renamed category keeps its folder; a built-in one keeps its name in your language until you rename it.</li>
+<li><strong>Add category</strong> — make your own, for example <strong>Books</strong> for <code>EPUB MOBI</code> (they then go to Books, not Documents). Give it a name, the file types (separated by spaces, <code>*</code> allowed) and a folder.</li>
+<li><strong>Delete</strong> — remove a category, your own or a built-in one (not General or Torrents). MDM asks what happens to its downloads: <strong>Move its downloads to General</strong>, or <strong>Remove its downloads from the list</strong> (a download that is running moves to General instead). Their files stay where they are either way. From then on, files of its types go to another category that has them, or to General.</li>
+</ul>
+<p><img src="images/help/category-properties.webp" width="420" height="287" loading="lazy" alt="A category&#39;s properties: its name, file types and folder">
+<em>Right-click a category → Properties: its name, file types and folder.</em></p>
+<p>To bring the built-in categories back as they came, with their names, file types and folders, use <strong>Options → Save to → Restore the built-in categories</strong>. Your own categories, General and Torrents stay as they are.</p>
+<p>The top branches show how many downloads they hold. <strong>View → Hide categories</strong> gives the list
+the whole window.</p>
+<h2 id="the-preview-pane">The preview pane</h2>
+<p><strong>View → Show preview pane</strong>, the <strong>Preview</strong> button at the toolbar&#39;s end, or <strong>Alt+P</strong> opens a
+pane beside the list (on its left in right-to-left languages) with the selected download:</p>
+<ul>
+<li>its picture: the one your file manager shows (Windows&#39; thumbnail of a photo, a video, a PDF or
+a document, a program&#39;s own icon; on Linux your desktop&#39;s thumbnail, or one MDM makes of a
+photo or a video&#39;s frame), else its file type&#39;s large icon. Only a finished file has one;</li>
+<li>its name and type, its size (how much has come while it downloads, with its progress bar) and
+its status;</li>
+<li><strong>File:</strong> whether the finished file is <strong>still there</strong>, or was <strong>moved or deleted</strong> (MDM looks
+again every few seconds while it is shown), or its folder can&#39;t be reached now (a drive that
+isn&#39;t plugged in);</li>
+<li>where it was saved, its address and the web page it came from (right-click one to copy it),
+when it was added and when it finished.</li>
+</ul>
+<p>With several downloads selected it says how many, how many are finished and their total size.
+Drag the pane&#39;s edge to make it wider or narrower; its <strong>x</strong>, the button or Alt+P again hide it.
+MDM remembers it shown or hidden, and its width. In a language whose menu bar has P for a
+menu&#39;s letter (Polish, Croatian...), Alt+P opens that menu instead, as Windows&#39; menus do.</p>
+<h2 id="progress-on-the-taskbar-and-the-dock">Progress on the taskbar and the dock</h2>
+<p>While downloads run, MDM&#39;s button on the Windows taskbar fills with their progress, all of them
+as one bar: how much has come of every running download whose size is known. A download&#39;s
+progress window shows its own on its taskbar button. On Linux the same bar is drawn on MDM&#39;s
+icon in docks that show apps&#39; progress (Ubuntu Dock, Dash to Dock, KDE Plasma&#39;s task manager and
+others), and on macOS along the bottom of MDM&#39;s icon in the Dock. It goes away when nothing is
+downloading; paused and failed downloads aren&#39;t counted. Where the dock can&#39;t show progress,
+nothing changes.</p>
+<h2 id="dropping-links-and-files">Dropping links and files</h2>
+<p>Drag a link from a browser (or a page&#39;s text with links in it) onto the list to add it: one
+link opens <strong>Download File Info</strong>, several open <strong>Link grabber</strong> to choose which to add. Drop a
+<code>.torrent</code> file to add the torrent, an internet shortcut to add the address it holds (a Windows
+<code>.url</code> file, or a Linux desktop&#39;s link, a <code>.desktop</code> file of the Link type), or a list of addresses
+(<code>.txt</code>, <code>.ef2</code>) to import it. A shortcut that points somewhere MDM doesn&#39;t download (a file on
+your computer, a script) is not added, and MDM says why. The list is outlined while
+something you can drop is over it. On macOS and Linux, files can be dropped (links from a
+browser only on Windows).</p>
+<p>Right-click the list&#39;s blank space for <strong>Add new download</strong>, <strong>Select all</strong>, <strong>Arrange files</strong>,
+<strong>Clear all filters</strong>, <strong>Delete All Completed</strong> and <strong>Delete Missing</strong>.</p>
+<h2 id="opening-a-download">Opening a download</h2>
+<ul>
+<li><strong>Double-click</strong> or press <strong>Enter</strong> on an unfinished download to see its progress window.</li>
+<li>On a finished download, double-click shows its <strong>Properties</strong>. To open the file instead, right-click any download and choose <strong>On Double click → Open</strong>.</li>
+<li><strong>Alt+Enter</strong> always opens <strong>Properties</strong>.</li>
+<li><strong>Preview</strong> (right-click an unfinished video or sound file) opens it in its player while it
+downloads (<a href="https://github.com/anefzaoui/misterdownloadmanager/issues/2369">#2369</a>). MDM then downloads it in order from the start, so the part you watch
+first is there first; a torrent&#39;s Preview opens its largest chosen video or sound file and
+switches on <strong>Download in order</strong> until it finishes. It needs some of the file already
+downloaded, and stays greyed for other files, which can&#39;t be opened before they&#39;re complete.
+To open it under its own name, Preview makes a second name for the unfinished file in a
+<code>.mdm-preview</code> folder beside it; MDM removes that, and only that, once the preview is over
+(after a crash, at the next start). On Linux and macOS, Preview needs a drive that can give a
+file a second name (not FAT32 or exFAT).</li>
+<li><strong>Preview of a video from a page</strong> (<a href="https://github.com/anefzaoui/misterdownloadmanager/issues/2541">#2541</a>):
+a video that comes in pieces (an HLS <code>.m3u8</code> stream, or DASH) plays while it downloads too.
+MDM joins its pieces in order into one file as they arrive, so the start is there first and
+the disk holds each piece once; encrypted (AES-128) pieces are decrypted as they come. The
+player opens it by what the pieces hold (<code>.ts</code> for MPEG-TS, <code>.mp4</code> for fMP4). A video whose
+sound comes as a stream of its own plays without sound until its download ends, when MDM
+joins the two. Preview says why when it can&#39;t play one: a live stream being recorded, a
+protected stream, a video that comes as one file rather than in pieces, or nothing of it here
+yet. The finished file is the same as without Preview.</li>
+</ul>
+<h2 id="dragging-files-out-of-the-list">Dragging files out of the list</h2>
+<p>To put downloads in a queue, drag them onto the queue in the categories pane
+(<a href="queues-and-scheduler.html#put-downloads-in-a-queue">how</a>). Drag them out of MDM&#39;s window to drop
+their files elsewhere: drag a finished download from the list onto a folder, the desktop, a program (a player, an
+archive tool) or a chat to drop its file there. Select several to drag them all; downloads that
+haven&#39;t finished stay behind.</p>
+<ul>
+<li><strong>Windows</strong>: as when you drag files in Explorer, a folder on the same drive gets them moved and
+another drive gets copies (hold <strong>Shift</strong> to move them, <strong>Ctrl</strong> to copy them, <strong>Alt</strong> for
+shortcuts). A download follows its moved file: the list and <strong>Open</strong> find it in its new place.</li>
+<li><strong>Linux and macOS</strong>: the files are copied where you drop them, and the downloads keep theirs.
+Press <strong>Escape</strong> before you let go to cancel the drag. On Linux this works in X11 sessions and
+in Wayland sessions where MDM&#39;s windows run through XWayland (MDM&#39;s choice on GNOME, KDE Plasma
+and unscaled screens, see <a href="getting-started.html">Getting started</a>). Where MDM&#39;s windows are
+Wayland&#39;s own (<strong>View → Window system → Wayland</strong>, or a scaled screen on Hyprland, labwc or
+sway) there is no drag out yet, because the window library MDM uses can&#39;t start one there: use
+<strong>Open folder</strong> and drag the file from your file manager.</li>
+</ul>
+<p>The right-click menu has everything you can do with a download: <strong>Open</strong>, <strong>Open with...</strong>, <strong>Preview</strong>, <strong>Open folder</strong>, <strong>Move/Rename</strong>, <strong>Redownload</strong>, <strong>Resume Download</strong>, <strong>Stop Download</strong>, <strong>Refresh download address</strong>, <strong>Verify checksum...</strong>, <strong>Remove</strong>, <strong>Add to queue</strong> and <strong>Properties</strong>.</p>
+<p><strong>Open folder</strong> shows the file selected in your file manager. On Linux, if you chose another file manager for folders than the one your desktop asks to show a file (Nemo or Thunar on GNOME, Nautilus on KDE Plasma), MDM opens the folder in the one you chose, without the file selected: there is no way to ask for that which every file manager understands.</p>
+<h2 id="properties">Properties</h2>
+<p><strong>File Properties</strong> shows a download&#39;s type, status, size and folder, its address, your description, the page it came from (<strong>Referer</strong>), where its server is (<a href="connections-and-speed.html#where-the-server-is">country and round trip</a>, as its last run saw them) and a login for the site. <strong>Last try</strong> and <strong>Result</strong> tell you how its last attempt went. A finished download shows instead how long it took and its average speed (<a href="#time-taken-and-average-speed">Time taken</a>).</p>
+<ul>
+<li><strong>Move</strong> — move a finished file to another folder, or choose another folder for a download that hasn&#39;t started.</li>
+<li><strong>Address</strong> — for an unfinished download, you can paste a new address here. See <a href="guide-resume-broken-download.html">Resume a broken download</a>.</li>
+<li><strong>Connection...</strong> — for a stopped download: its own User-Agent, request headers, proxy, number of connections and mirrors (other addresses of the same file), for when it goes on. MDM still checks it is the same file before it writes anything. See <a href="connections-and-speed.html#one-downloads-settings">One download&#39;s settings</a>.</li>
+<li><strong>Open</strong> — open the file.</li>
+</ul>
+<p>Every value it shows can be selected and copied, the address and the page it came from too:
+double-click one to select all of it, then <strong>Ctrl+C</strong>, or right-click → <strong>Copy</strong>. A long address
+cut with &quot;...&quot; shows whole once you click it, and copies whole. On the phone, hold a word (or
+tap it twice) in a value or in any text field to select it, drag the handles, and use Android&#39;s own
+toolbar over it: <strong>Copy</strong> and <strong>Select all</strong>, <strong>Cut</strong> and <strong>Paste</strong> in a field, <strong>Share</strong> and the
+apps that work on text, such as Translate.</p>
+<p><img src="images/help/properties.webp" width="477" height="445" loading="lazy" alt="File Properties: the file&#39;s name, address, folder, size, status and description">
+<em>File Properties: change the address or the folder of a download.</em></p>
+<p><strong>Move/Rename</strong> (<strong>Ctrl+M</strong>) moves or renames the file of a finished download, or of one that hasn&#39;t started yet. With several downloads selected it asks for a folder and moves them all there, each under its own name.</p>
+<p><strong>Redownload</strong> downloads a file again from the start, one download at a time. A finished file stays as it is while the new copy comes in, and the new copy takes its place, under the same name, only once it is complete: if the new download fails or you stop it, you still have your file. If another program has the file open at that moment (on Windows), MDM keeps both, saves the new copy beside it with a number (<code>name (1).ext</code>) and tells you. Torrents, videos and image galleries don&#39;t have it: a torrent&#39;s <strong>Recheck files</strong> finds and fetches its damaged pieces, and a finished gallery&#39;s <strong>Resume Download</strong> fetches the files it is missing.</p>
+<h2 id="convert-to-mp3">Convert to MP3</h2>
+<p>Right-click a finished video (or several selected ones), open <strong>Convert to MP3</strong> and choose <strong>Best quality</strong>, <strong>320</strong>, <strong>256</strong>, <strong>192</strong> or <strong>128 kbps</strong>. MDM saves the video&#39;s sound as an MP3 in your Music folder and adds it to the list; the video stays as it is. The <strong>Status</strong> column shows how far it is, one video at a time, and <strong>Stop Download</strong> cancels it. A name already there gets a number (<code>name (1).mp3</code>). It works on MP4, M4V, MOV, MKV, WebM, FLV and TS files, with the ffmpeg MDM uses for videos; a video without sound is said to have none.</p>
+<h2 id="verify-checksum">Verify checksum</h2>
+<p>Many sites publish a checksum next to the download. Right-click the download, choose <strong>Verify checksum...</strong> and paste it. MDM reads MD5, SHA-1, SHA-256, SHA-512 and CRC32. A finished file is checked at once; an unfinished one is checked when its download ends. MDM then says <strong>The file matches</strong> or <strong>The file does NOT match</strong>.</p>
+<p>A checksum you give this way (or with the command line&#39;s <code>--checksum</code>), or one the site publishes and MDM reads itself (Hugging Face&#39;s and GitHub&#39;s, in <a href="link-grabber.html">Link grabber</a>), must match: a file that doesn&#39;t stays unfinished, says <strong>the file&#39;s SHA-256 checksum doesn&#39;t match</strong>, and <strong>Redownload</strong> fetches it again.</p>
+<p>Without one, MDM checks the file against the checksum its server sends with it, if any (<code>Content-MD5</code>, <code>Digest</code>, <code>Repr-Digest</code>, Google Cloud Storage&#39;s <code>x-goog-hash</code>). Servers sometimes send the checksum of the file as they store it rather than of what they send, so a file that doesn&#39;t match is still kept: its status says <strong>Checksum warning</strong>, and its tip, its log, <strong>Properties</strong> and <strong>Download complete</strong> say <em>Downloaded, but the server&#39;s MD5 checksum didn&#39;t match; the file may still be fine</em>. If it matters, check it with <strong>Verify checksum...</strong> and the checksum its site publishes: when it matches, the warning goes. A server&#39;s checksum isn&#39;t used at all when the server says it changed the file on the way (a compressed answer, or a file stored encoded, as PikPak&#39;s are).</p>
+<h2 id="selecting-several-downloads">Selecting several downloads</h2>
+<ul>
+<li><strong>Ctrl+click</strong> adds or removes one download.</li>
+<li><strong>Shift+click</strong> selects every download up to the one you click.</li>
+<li><strong>Drag on blank space</strong> to draw a box around downloads.</li>
+<li><strong>Ctrl+A</strong> selects all.</li>
+<li><strong>Shift+Up / Shift+Down</strong> makes the selection longer or shorter.</li>
+</ul>
+<p><strong>Resume</strong>, <strong>Stop</strong>, <strong>Remove</strong> and the queue commands then act on all the selected downloads. The other commands need one download. The full list of keys is in <a href="keyboard-shortcuts.html">Keyboard shortcuts</a>.</p>
+<h2 id="finding-a-download">Finding a download</h2>
+<p>Press <strong>Ctrl+F</strong> (or <strong>Downloads → Find</strong>), type part of the name and click <strong>Find</strong>. <strong>F3</strong> jumps to the next match. You can also search descriptions and addresses. Step by step in <a href="guide-find-in-long-list.html">Find a download in a long list</a>.</p>
+<p>Typing the start of a name while the list has the focus jumps to the first download whose name starts with it.</p>
+<p><img src="images/help/find.webp" width="345" height="266" loading="lazy" alt="Find file: a name to look for, with where to look">
+<em>Downloads → Find (Ctrl+F).</em></p>
+<h2 id="deleting-downloads">Deleting downloads</h2>
+<p>Select one or more downloads and press <strong>Delete</strong>, click <strong>Delete</strong> on the toolbar, or choose <strong>File → Remove</strong>. MDM asks first:</p>
+<ul>
+<li><strong>Also delete the file from disk</strong> — for a selection of unfinished downloads, the question remembers the last choice confirmed with <strong>Yes</strong>. Ticking it deletes the part downloaded so far. A selection with any finished downloads starts unticked. When finished downloads are among the ones you delete, the question says how many finished files go with them. Leave it unticked to take the downloads off the list and keep the files.</li>
+<li><strong>Don&#39;t show this dialog again</strong> — MDM stops asking: <strong>Delete</strong> then only takes downloads off the list and keeps their files. To be asked again, tick <strong>Options → General → Confirm before deleting downloads</strong>.</li>
+</ul>
+<p>Click <strong>Yes</strong> to delete, or <strong>No</strong> to keep everything.</p>
+<p>A finished file deleted this way goes to the <strong>Recycle Bin</strong> on Windows (the <strong>Trash</strong> on macOS and Linux), so you can restore it from there. A drive with no bin (a network share, a USB stick on Windows, a Linux drive other than your home folder&#39;s, a network volume on macOS) deletes it for good, and so does a Recycle Bin turned off for that drive or too small for the file (its <strong>Properties</strong> on Windows; a file near the bin&#39;s size counts as too big, to be safe); the question says so before anything is deleted: it counts the files that go to the bin and the ones deleted for good, and says the bin can&#39;t take those. To delete files for good every time, tick <strong>Options → General → Delete files for good, without the Recycle Bin</strong> (<strong>...without the Trash</strong>); the question then says they are deleted for good. What the question says is what happens: a file it said goes to the bin that the bin turns down after all stays where it is and MDM tells you, so nothing promised to the bin is ever deleted for good by MDM; if Windows does, MDM says so. What an unfinished download had downloaded so far is always deleted for good, and a torrent&#39;s files are deleted by the torrent itself, as before.</p>
+<p><strong>Shift+Delete</strong> (or <strong>Remove with files</strong>) opens the same question with <strong>Also delete the file from disk</strong> already ticked, for that time only. It always asks, even after <strong>Don&#39;t show this dialog again</strong>: MDM never deletes a file from the disk without asking. The shortcut leaves the ordinary <strong>Delete</strong> preference for unfinished downloads alone.</p>
+<p>After deleting, the next download in the list is selected, so you can press <strong>Delete</strong> again.</p>
+<p>A download that is running isn&#39;t deleted. Stop it first.</p>
+<p><strong>Delete Completed</strong> on the toolbar (or <strong>Downloads → Delete All Completed</strong>) removes every finished download from the list, with the same question. Their files stay unless you tick <strong>Also delete the files from disk</strong> in that question.</p>
+<p><img src="images/help/delete-confirm.webp" width="374" height="171" loading="lazy" alt="Confirm deletion of downloads, with Also delete the file from disk">
+<em>Tick Also delete the file from disk only if you want the file gone too.</em></p>
+<h3 id="downloads-whose-file-is-gone">Downloads whose file is gone</h3>
+<p>A finished download whose file was moved or deleted outside MDM shows greyed out in the list,
+and its tip (and a screen reader) says <strong>File is missing</strong>. A file only counts as missing when
+its folder is still there: a download on an unplugged drive or a network share that is offline
+isn&#39;t greyed out, since its file may come back. MDM looks only at the rows you see, without
+holding up the window, and again each time you come back to the window.</p>
+<p><strong>Delete Missing</strong> takes these downloads off the list: on the toolbar next to <strong>Delete
+Completed</strong>, in the <strong>Downloads</strong> menu, in the list&#39;s right-click menu, and in the phone&#39;s ⋮
+menu. It always asks first, saying how many entries will be removed; <strong>No</strong> is the default, so
+pressing Enter keeps everything. On <strong>Yes</strong>, MDM looks at the files once more and removes only
+the entries whose file is still gone. Only the list entries go: Delete Missing never deletes a
+file.</p>
+<h2 id="backing-up-the-list">Backing up the list</h2>
+<p><strong>Tasks → Export → Download list backup...</strong> saves the whole list in one file
+(<code>mdm-download-list.json</code>): every download with its address, folder, file name, category, queue,
+state and sizes, your queues and their schedules, your own categories, and your settings. Keep it
+as a backup, or take it to another computer.</p>
+<p><strong>Tasks → Import → Download list backup...</strong> reads such a file. Before anything changes, the
+<strong>Import download list</strong> window says how many downloads the file holds, how many it adds, and how
+many are in your list already (the same address saved to the same file): those are never added
+twice. <strong>Import</strong> adds the others at the end of the list. Queues and categories your list
+doesn&#39;t have yet are added by name, and the downloads join their queues. Nothing already in your
+list is changed or removed, a running download least of all.</p>
+<p>Nothing imported starts by itself, since a backup may come from someone else: unfinished
+downloads come in stopped, and new queues come with their schedule off (and nothing set to happen
+when they finish). Start a download or a queue yourself, or turn its schedule on again in
+<strong>Scheduler</strong>. Imported downloads don&#39;t join a queue of yours that starts on a schedule.</p>
+<p>Each download keeps its file name, and its folder when that folder is on this computer: finished
+downloads point at their files there. A download whose folder isn&#39;t on this computer saves to its
+category&#39;s folder here instead (put finished files there to find them again). So does one whose
+folder in the file isn&#39;t one downloads may go to: a system folder, a startup folder, a network
+share, a name Windows keeps for devices such as <code>CON</code>, or a path with <code>..</code> in it. The import
+window says how many go to their category&#39;s folder. The backup holds the list, not the downloaded
+data.</p>
+<p>Settings come in only if you tick <strong>Also import the settings</strong>. Then <strong>Options → Export /
+Import</strong> opens with the <a href="options.html#export-and-import-settings">import review</a>: you see each
+change and choose what to apply.</p>
+<p>Passwords and sign-ins are never in the file: the proxy&#39;s, the sites&#39; logins and the debrid
+accounts stay in the system&#39;s keychain, and a sign-in written in an address
+(<code>user:password@host</code>) or a download&#39;s own Cookie or Authorization header is left out. A file
+saved by a newer MDM is read as far as this version understands it; if it can&#39;t read the
+downloads at all, it says so and names the version to update to.</p>
+<p>To save only the addresses, use <strong>Tasks → Export → To text file</strong> or <strong>To IDM export file</strong>
+(<a href="adding-downloads.html#a-list-of-links">A list of links</a>).</p>
+<h2 id="time-taken-and-average-speed">Time taken and average speed</h2>
+<p>Every download keeps how long it took: the time it was actually downloading, added up over every
+run. Paused, queued or stopped time doesn&#39;t count, nor the time MDM was closed, the time it
+waited to retry after a lost connection, or a torrent&#39;s seeding. Its average speed is what came
+in over that time, so a download paused overnight isn&#39;t counted slow. Both are saved with the
+download and stay after a restart.</p>
+<ul>
+<li><strong>Download complete</strong> says it under the size: <em>Time taken: 6 min 12 sec, average speed: 11.300
+MB/sec</em>.</li>
+<li><strong>Properties</strong> of a finished download shows <strong>Time taken</strong> and <strong>Average speed</strong> where an
+unfinished one shows <strong>Last try</strong> and <strong>Result</strong>.</li>
+<li>The list&#39;s <strong>Download duration</strong> and <strong>Average speed</strong> columns show them for every download,
+running ones too (both hidden by default; turn them on in <strong>Columns...</strong> or the column header&#39;s
+menu).</li>
+<li><strong>Statistics</strong> adds them up over the period you choose (below).</li>
+</ul>
+<p>Speeds follow your choice of bytes or bits a second. A download that began before MDM kept this
+time (an older version) shows none rather than a wrong one, even when it is resumed and finished
+now.</p>
+<h2 id="moving-an-unfinished-download-to-another-computer">Moving an unfinished download to another computer</h2>
+<p>A download stopped part-way can go on on another computer, from where it stopped, with the data
+it already has: handy when a big file is half done on a laptop that has to leave, or when another
+computer has the faster connection.</p>
+<ol>
+<li>Stop the download, then right-click it → <strong>Export unfinished download...</strong> (or <strong>Tasks →
+Export → Unfinished download...</strong> with it selected).</li>
+<li>The <strong>Export unfinished download</strong> window says how much of it is downloaded. <strong>Export...</strong>
+saves one file, <code>&lt;file name&gt;.mdmpart</code>, wherever you choose: a USB drive, a shared folder. It
+holds the data downloaded so far (only that: a 6 GB file stopped at 1 GB makes a file of about
+1 GB), its address, referrer and file name.</li>
+<li>On the other computer, <strong>Tasks → Import → Unfinished download...</strong> and pick the file. The
+<strong>Import unfinished download</strong> window says what it holds; choose the folder to save it to
+(its category&#39;s folder at first) and click <strong>Import</strong>. Nothing already there is replaced: a
+name in use gets a number, as a new download&#39;s does.</li>
+<li>The download comes into the list stopped, at the same percentage. <strong>Resume</strong> goes on from
+there.</li>
+</ol>
+<p>Request headers and cookies hold your sign-ins on the site, so they stay out of the file unless
+you tick <strong>Include request headers and cookies</strong> in the export window (a sign-in written in an
+address, <code>user:password@host</code>, stays out too unless you tick it). A &quot;Use authorization&quot; password
+never goes in the file. Without the cookies, a site that needs you signed in may refuse the
+download on the other computer: download it once from the browser there, or tick the box.</p>
+<p>If the file changed on the server since you exported it (a new version under the same address),
+MDM finds it when the download resumes, says so, and downloads it again from the beginning
+instead of mixing two versions.</p>
+<p>A file that isn&#39;t an unfinished download from MDM, one cut short while it was copied, or one
+whose contents don&#39;t add up is refused with the reason, and nothing of it is kept. Only web and
+FTP downloads of MDM&#39;s own engine can be moved this way: torrents (copy their folder and add the
+same torrent there: MDM checks what is already downloaded), videos and galleries can&#39;t. The file
+system of a USB drive formatted as FAT32 takes files of at most 4 GB; use exFAT or NTFS for more.</p>
+<h2 id="statistics">Statistics</h2>
+<p><strong>Downloads → Statistics...</strong> (also in the <strong>Help</strong> menu) shows what MDM has downloaded for you:
+how much, how fast, from where and how reliably. Choose a period at the top: <strong>Today</strong>, <strong>Last 7
+days</strong>, <strong>Last 30 days</strong>, <strong>This year</strong> or <strong>All time</strong>.</p>
+<ul>
+<li><strong>Summary</strong>: the data downloaded, the files finished, the time spent downloading (only while
+data came in: paused, queued or waiting doesn&#39;t count) and the average speed, with a chart of
+the data per day (per month for a year or all time). Point at a bar for its day and size.</li>
+<li><strong>Where from</strong>: data and files by category and by kind of download (files, videos, torrents,
+FTP, galleries), and the five sites you downloaded the most from, with their average speed.</li>
+<li><strong>Reliability</strong>: how many downloads finished, failed or were removed before finishing, the most
+common reasons downloads failed, and the records: the largest file, the fastest download and
+the busiest day.</li>
+</ul>
+<p>MDM keeps its own record for this, one line for each download that finishes, fails or is removed
+before finishing, in <code>statistics.jsonl</code> in its data folder. Removing downloads from the list
+doesn&#39;t remove them from the statistics. The record keeps only a download&#39;s site name (never
+its address), and none for a torrent or a download from a private browser window. It stays on
+your computer: MDM never sends it anywhere. Downloads that ended before this version aren&#39;t in
+it.</p>
+<p>To empty it, press <strong>Reset statistics...</strong> at the foot of the Statistics window and answer
+<strong>Yes</strong>: every download counted so far is deleted from the statistics, for all periods. The
+downloads in the list and their files stay as they are.</p>
+<p>To stop the record, untick <strong>Keep download statistics</strong> in <strong>Options → General</strong>. MDM asks
+whether to delete the statistics kept so far as well (<strong>Yes</strong> deletes them when you press
+<strong>OK</strong>; <strong>No</strong> keeps them). While it is off, nothing is added to the record, and the Statistics
+window says so, with a <strong>Turn on</strong> button.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="connections-and-speed.html">Watch a download&#39;s connections →</a></li>
+<li><a href="queues-and-scheduler.html">Put downloads in a queue →</a></li>
+<li><a href="guide-find-in-long-list.html">Find a download in a long list →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

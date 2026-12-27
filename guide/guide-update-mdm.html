@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I update MDM to the newest version?: MazeDownloadManager</title>
+<meta name="description" content="Choose Help → Check for updates.... When a newer version is out, the window says what is new in it, and Update now downloads it, checks it, puts it in place and restarts MDM. Your list, settings and">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-update-mdm.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I update MDM to the newest version?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-update-mdm.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I update MDM to the newest version?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#what-update-now-does-by-how-you-installed-mdm">What Update now does, by how you installed MDM</a></li><li><a href="#which-version-do-i-have">Which version do I have?</a></li><li><a href="#too-many-requests-from-your-network">&quot;Too many requests from your network&quot;</a></li><li><a href="#updating-the-video-helpers">Updating the video helpers</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Choose <strong>Help → Check for updates...</strong>. When a newer version is out, the window says what is new in it, and <strong>Update now</strong> downloads it, checks it, puts it in place and restarts MDM. Your list, settings and downloads stay as they are. <strong>Check for updates at every start</strong> in the same window lets MDM look by itself.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>In MDM&#39;s main window, choose <strong>Help → Check for updates...</strong>.</li>
+<li>If a newer version is out, read what is new, and click <strong>Update now</strong>.</li>
+<li>MDM downloads the new version, checks it, and restarts.</li>
+</ol>
+<p><img src="images/help/howto-update.webp" width="440" height="121" loading="lazy" alt="Check for updates, here up to date, with Check for updates at every start ringed">
+<em>Up to date here; when a newer version is out, this window shows Update now.</em></p>
+<p>MDM installs an update only when it is signed by MDM&#39;s release key and the file matches; anything else is refused, and <strong>Download</strong> opens the <a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases</a> page instead.</p>
+<h2 id="what-update-now-does-by-how-you-installed-mdm">What Update now does, by how you installed MDM</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You installed</th>
+<th>What Update now does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows, the setup</td>
+<td>Runs the new setup without its windows. An installation for all users asks for the administrator&#39;s permission.</td>
+</tr>
+<tr>
+<td>Windows, the portable or plain zip</td>
+<td>Replaces the programs in their folder (a portable copy&#39;s <code>data</code> folder is kept).</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td>Replaces the app in Applications.</td>
+</tr>
+<tr>
+<td>Linux, the AppImage or the .tar.gz</td>
+<td>Replaces the AppImage, or the programs in their folder.</td>
+</tr>
+<tr>
+<td>Linux, the .deb or .rpm</td>
+<td>Opens the checked package in your system&#39;s package installer, which asks for your password.</td>
+</tr>
+<tr>
+<td>Linux, another package manager&#39;s package</td>
+<td>Nothing: the window says so, and your system&#39;s updates bring the new version.</td>
+</tr>
+</tbody></table></div>
+<h2 id="which-version-do-i-have">Which version do I have?</h2>
+<p><strong>Help → About MazeDownloadManager</strong> shows it.</p>
+<h2 id="too-many-requests-from-your-network">&quot;Too many requests from your network&quot;</h2>
+<p>MDM asks GitHub for the newest version, and GitHub answers a limited number of such questions an hour for each internet address. On a network many people share, others can use them up; MDM then reads GitHub&#39;s release pages instead. If GitHub refuses those too, try again in an hour, or from another network.</p>
+<h2 id="updating-the-video-helpers">Updating the video helpers</h2>
+<p>yt-dlp, ffmpeg and the other helpers MDM downloads keep themselves up to date, apart from MDM: see <a href="guide-youtube-video-fails.html#2-update-yt-dlp">Why can&#39;t MDM download a YouTube video?</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="troubleshooting.html#updates">Updates, in detail →</a></li>
+<li><a href="guide-move-to-new-computer.html">How do I move MDM to a new computer? →</a></li>
+<li><a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases and what changed →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

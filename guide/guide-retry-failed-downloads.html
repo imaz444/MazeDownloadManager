@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I make MDM retry failed downloads by itself?: MazeDownloadManager</title>
+<meta name="description" content="Open Options → Connection and set Retries when a download fails: to the number of tries you want (0, the default, means never). A download that failed because of the network, a busy server or a">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-retry-failed-downloads.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I make MDM retry failed downloads by itself?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-retry-failed-downloads.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I make MDM retry failed downloads by itself?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#what-mdm-retries-without-the-setting">What MDM retries without the setting</a></li><li><a href="#a-download-stays-at-99">A download stays at 99%</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Options → Connection</strong> and set <strong>Retries when a download fails:</strong> to the number of tries you want (0, the default, means never). A download that failed because of the network, a busy server or a timeout then starts again by itself, from where it stopped, a short wait apart. Connections that drop while a download runs are always retried on their own, without this setting.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar) and go to the <strong>Connection</strong> page.</li>
+<li>Set <strong>Retries when a download fails:</strong>, for example 3.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-retries.webp" width="430" height="531" loading="lazy" alt="Options, Connection, with Retries when a download fails ringed">
+<em>Retries when a download fails: how many times it starts again by itself.</em></p>
+<p>The tries are 16 seconds apart, then 30 (a busy server&#39;s own &quot;try again after&quot; wins), and each goes on from where the last one stopped. The download&#39;s status counts the wait down, such as &quot;Retrying in 12 s (1 of 3)&quot;. In a queue, it keeps its place. <strong>Stop</strong> during the wait stops it.</p>
+<p>Some failures are never tried again, because trying would not help: a missing file (404), a refused password, a full disk, or a file that changed on the server.</p>
+<h2 id="what-mdm-retries-without-the-setting">What MDM retries without the setting</h2>
+<ul>
+<li>A connection that fails while the download runs is opened again on its own; the progress window shows <strong>Retrying</strong> and the reason.</li>
+<li>A server that is down (it answers 500, 502, 504, or Cloudflare&#39;s 520 to 524 or 530) is waited out for up to 10 minutes.</li>
+<li>A download in a running queue that fails moves to the end of the queue and is tried again 30 seconds later. How many times is the queue&#39;s own setting: in <strong>Scheduler</strong>, on the queue&#39;s <strong>Schedule</strong> page, tick <strong>Number of retries for each file if downloading failed :</strong> and set the number.</li>
+</ul>
+<h2 id="a-download-stays-at-99">A download stays at 99%</h2>
+<p>Near the end, a connection that has nothing left to do takes over the last part of a connection that has gone quiet, so a download doesn&#39;t sit at 99% waiting for it. If one still stays there:</p>
+<ol>
+<li>Open its progress window and look at the table: <strong>Retrying</strong> and the reason show what each connection is doing.</li>
+<li>Click <strong>Pause</strong>, then <strong>Resume</strong>: MDM checks the file on the server is the same and goes on from where it was.</li>
+<li>If the server sends no size, see <a href="connections-and-speed.html#when-the-server-never-says-the-size">When the server never says the size</a>.</li>
+</ol>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-resume-broken-download.html">Resume a broken download →</a></li>
+<li><a href="troubleshooting.html#a-download-says-error">A download says Error →</a></li>
+<li><a href="guide-more-connections.html">How do I make MDM download faster with more connections? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

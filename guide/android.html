@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MDM on Android: MazeDownloadManager</title>
+<meta name="description" content="MDM runs on Android phones and tablets (Android 8.0 or later) with the same download engine as on a computer and an interface laid out for a">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/android.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="MDM on Android">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/android.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>MDM on Android</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#get-it">Get it</a></li><li><a href="#update-it">Update it</a></li><li><a href="#what-is-there">What is there</a></li><li><a href="#connect-it-to-your-pc">Connect it to your PC</a></li><li><a href="#links-shared-to-mdm">Links shared to MDM</a></li><li><a href="#build-it-yourself">Build it yourself</a></li></ul></nav><article>
+<p>MDM runs on Android phones and tablets (Android 8.0 or later) with the same
+download engine as on a computer and an interface laid out for a finger.</p>
+<h2 id="get-it">Get it</h2>
+<p>From version 1.6.7, each release on the <a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases</a>
+page has one Android file, <code>...-android-arm64-v8a.apk</code>, for phones and tablets with a 64-bit ARM
+processor (most since 2017).</p>
+<p>Open the file on the phone and let Android install it. The APK is the <strong>full edition</strong>. A
+<strong>Google Play edition</strong> is coming to Google Play; it never downloads from YouTube or its video
+servers, and never updates its helper programs by itself (the store updates the app). Everything
+else is the same. How the computer treats the two editions when you send a download:
+<a href="remote-control.html#editions">Control MDM from your phone</a>.</p>
+<h2 id="update-it">Update it</h2>
+<p><strong>Settings → About → Check for updates</strong> says when there is a new version and what is new in it.
+<strong>Update now</strong> downloads it, checks it against the release&#39;s signed list and opens Android&#39;s
+installer, which asks you to confirm. The first time, Android also asks you to allow installs from
+MDM: allow it, go back and choose <strong>Update now</strong> again (the file isn&#39;t downloaded twice). Your downloads and settings stay. <strong>Check for updates at every start</strong>, on the same page, lets
+MDM look by itself.</p>
+<h2 id="what-is-there">What is there</h2>
+<ul>
+<li><strong>Home</strong>, the dashboard: the speed of everything running with <strong>Pause all</strong>, four counts that
+open the downloads they count (<strong>Downloading</strong>, <strong>Unfinished</strong>, <strong>Finished</strong>, <strong>Failed</strong>), the
+free space where downloads are saved, the connection (metered or not) and when the next
+scheduled queue starts.</li>
+<li><strong>Downloads</strong>: the list with each file&#39;s type, name, source, progress and its own Pause, Resume
+or folder button. <strong>Add link</strong> rises from the bottom with the address, <strong>Paste</strong>, the file name
+and where it goes. A long press picks several downloads. Deleting can be undone.</li>
+<li><strong>Download video</strong> lists a video&#39;s qualities and sounds, as on the computer
+(<a href="video.html">Video downloads</a>). A site that needs you signed in works from the phone&#39;s browser.</li>
+<li><strong>Convert to MP3</strong>: long-press a finished video, open the menu and choose a quality. The MP3 goes to
+the Music folder and the video stays (<a href="download-list.html#convert-to-mp3">Convert to MP3</a>).</li>
+<li><strong>Why is it slow?</strong> on a download&#39;s page says what holds it back and what may help.</li>
+<li><strong>Torrents</strong>: magnet links and <code>.torrent</code> files, with their files shown by folder.</li>
+<li><strong>Queues</strong> and the <strong>Scheduler</strong>: a scheduled queue starts even while MDM is closed.</li>
+<li><strong>Browser</strong>: MDM&#39;s own web browser, with tabs, private tabs and an ad and tracker blocker
+(<a href="android-browser.html">The browser on Android</a>).</li>
+<li><strong>Settings</strong>: every setting as a phone page, in the light or dark look the phone is set to, with <strong>Export and import settings</strong> (<a href="options.html#export-and-import-settings">Options</a>).</li>
+<li><strong>My PC</strong> (in <strong>Settings</strong>): connect the phone to MDM on your PC, send it links, see its
+downloads, pause and start them, and get downloads from it (<a href="#connect-it-to-your-pc">below</a>).</li>
+</ul>
+<p>Downloads go on in the background. The notification says how they are going (&quot;2 downloading,
+1.25 MB/sec&quot;) and has <strong>Stop All</strong>; each finished or failed download gets one that says what
+happened. <strong>Back</strong> on the list sends MDM to the background, as Android&#39;s apps do. TalkBack reads
+the screens.</p>
+<h2 id="connect-it-to-your-pc">Connect it to your PC</h2>
+<ol>
+<li>On the PC, click <strong>Phone</strong> in MDM&#39;s toolbar and follow its steps: it shows a code.</li>
+<li>On the phone, on the same Wi-Fi, open <strong>Settings → My PC</strong> and tap the PC&#39;s name. If it isn&#39;t
+listed, tap <strong>Type an address</strong> and type the one the PC shows.</li>
+<li>Type the code and tap <strong>Connect</strong>.</li>
+</ol>
+<p>Then, in <strong>My PC</strong>:</p>
+<ul>
+<li><strong>Send a link to this PC</strong>: the PC downloads it.</li>
+<li><strong>This PC&#39;s downloads</strong>: its list; tap one to pause or start it. The phone can&#39;t remove the PC&#39;s
+downloads.</li>
+<li><strong>Get downloads from this PC</strong>: on the PC, right-click a download, then <strong>Send to</strong> and the
+phone&#39;s name. It works while MDM is open on the phone, on the same Wi-Fi.</li>
+<li><strong>Disconnect</strong>: the phone and the PC forget each other.</li>
+</ul>
+<p>To send a download that is in the phone&#39;s list, open its menu, then <strong>Send to</strong>.</p>
+<h2 id="links-shared-to-mdm">Links shared to MDM</h2>
+<p>In any app, <strong>Share</strong> a link and choose MDM: its <strong>Add link</strong> sheet opens with the address filled in.
+MDM can also be the phone&#39;s browser (see <a href="android-browser.html">The browser on Android</a>).</p>
+<h2 id="build-it-yourself">Build it yourself</h2>
+<p>The app&#39;s source and how to build it are in android/README.md.</p>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

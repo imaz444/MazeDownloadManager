@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I make MDM download faster with more connections?: MazeDownloadManager</title>
+<meta name="description" content="Open Options, go to the Connection page and raise Default max. conn. number (8 by default, up to 32; up to 128 after ticking Allow more than 32 connections). Click OK. More connections help only when">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-more-connections.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I make MDM download faster with more connections?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-more-connections.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I make MDM download faster with more connections?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#for-every-download">For every download</a></li><li><a href="#for-a-download-that-is-running">For a download that is running</a></li><li><a href="#for-one-server-or-site">For one server or site</a></li><li><a href="#why-isnt-it-faster">Why isn&#39;t it faster?</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Options</strong>, go to the <strong>Connection</strong> page and raise <strong>Default max. conn. number</strong> (8 by default, up to 32; up to 128 after ticking <strong>Allow more than 32 connections</strong>). Click <strong>OK</strong>. More connections help only when the server sends each one at a limited speed and allows that many from one address. For a download that is already running, change <strong>Number of connections:</strong> in its progress window, on the <strong>Speed Limiter</strong> tab.</p>
+<h2 id="for-every-download">For every download</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar) and go to the <strong>Connection</strong> page.</li>
+<li>Set <strong>Default max. conn. number</strong>: type the number or use the arrows, from 1 to 32.</li>
+<li>For more than 32, tick <strong>Allow more than 32 connections</strong> first (up to 128).</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-connections-default.webp" width="430" height="531" loading="lazy" alt="Options, Connection, with Default max. conn. number ringed">
+<em>Default max. conn. number: how many connections each download may use.</em></p>
+<p>New downloads use the new number. A stopped download resumes with it too: what is left is cut again into equal parts.</p>
+<h2 id="for-a-download-that-is-running">For a download that is running</h2>
+<p>Open its progress window (double-click it in the list) and go to the <strong>Speed Limiter</strong> tab. <strong>Number of connections:</strong> takes effect at once, without starting the download again.</p>
+<h2 id="for-one-server-or-site">For one server or site</h2>
+<p>Some servers allow only a few connections from one address, or send faster with fewer.</p>
+<ol>
+<li>On the <strong>Connection</strong> page, click <strong>New</strong> under <strong>Exceptions:</strong>.</li>
+<li>Type the server&#39;s name (<code>*.example.com</code> covers its subdomains) and the number of connections.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>Rows marked <strong>(auto)</strong> are limits MDM learned by itself from servers that refused more connections. They fade away by themselves.</p>
+<p><strong>Site rules...</strong> on the same page sets a site&#39;s number of connections together with its User-Agent, headers and proxy.</p>
+<h2 id="why-isnt-it-faster">Why isn&#39;t it faster?</h2>
+<ul>
+<li>The server may send everyone at a fixed speed, whatever the number of connections, or refuse more than one or two. MDM notices this and stops asking that server for more.</li>
+<li>Your connection may be the limit: compare with the speed your internet provider sells (<strong>Options → Regional → Show download speeds in bits per second (Mbit/s)</strong> shows speeds the way providers write them).</li>
+<li>A speed limit may be on: see <a href="guide-keep-speed-for-everything-else.html">How do I keep some speed for everything else?</a>.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="connections-and-speed.html#how-mdm-uses-connections">How MDM uses connections →</a></li>
+<li><a href="guide-use-proxy.html">How do I use a proxy or my VPN with MDM? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

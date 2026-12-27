@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial: keep some speed for everything else: MazeDownloadManager</title>
+<meta name="description" content="A download manager can fill your whole connection. These steps cap MDM so that browsing, video calls and games stay">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-keep-speed-for-everything-else.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Tutorial: keep some speed for everything else">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-keep-speed-for-everything-else.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Tutorial: keep some speed for everything else</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#cap-mdm-as-a-whole-recommended">Cap MDM as a whole (recommended)</a></li><li><a href="#cap-each-file-instead">Cap each file instead</a></li><li><a href="#slow-down-one-download-only">Slow down one download only</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>A download manager can fill your whole connection. These steps cap MDM so that browsing, video calls and games stay smooth.</p>
+<h2 id="cap-mdm-as-a-whole-recommended">Cap MDM as a whole (recommended)</h2>
+<ol>
+<li>Choose <strong>Downloads → Speed Limiter → Settings...</strong>.</li>
+<li>Tick <strong>Limit all downloads together to</strong> and type a speed in KBytes/sec. A good start is about two thirds of your connection&#39;s speed. (1 MByte/sec is about 1000 KBytes/sec.)</li>
+<li>Tick <strong>Only while I&#39;m using the computer</strong> if you want full speed when you&#39;re away. MDM goes back to full speed after a minute without mouse or keyboard input.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>This cap is shared by every download, however many run at once. It works on its own; you don&#39;t need to turn the Speed Limiter on.</p>
+<p>To remove it, open the same window and untick <strong>Limit all downloads together to</strong>.</p>
+<p><img src="images/help/speed-limiter.webp" width="453" height="222" loading="lazy" alt="Speed Limiter settings: the maximum speed for all downloads">
+<em>Downloads → Speed Limiter → Settings...: one speed for all of MDM.</em></p>
+<h2 id="cap-each-file-instead">Cap each file instead</h2>
+<ol>
+<li>In the same window, set <strong>Maximum download speed for one file</strong>. It starts at 10 KBytes/sec, which is very slow, so set it first.</li>
+<li>Click <strong>OK</strong>.</li>
+<li>Choose <strong>Downloads → Speed Limiter → Turn on</strong>.</li>
+</ol>
+<p>Each download is then held to that speed. <strong>Downloads → Speed Limiter → Turn off</strong> gives full speed again. Tick <strong>Always turn on Speed Limiter on MazeDownloadManager startup</strong> to have it on every time.</p>
+<h2 id="slow-down-one-download-only">Slow down one download only</h2>
+<ol>
+<li>Double-click the download to open its progress window.</li>
+<li>Open the <strong>Speed Limiter</strong> tab.</li>
+<li>Tick <strong>Use Speed Limiter</strong> and type the speed in <strong>Maximum download speed</strong>.</li>
+</ol>
+<p>The other downloads keep their speed.</p>
+<blockquote>
+<p>Some servers drop the connection when the speed is very low. Don&#39;t set a tight limit for a server that can&#39;t resume (<strong>Resume capability: No</strong> in the progress window).</p>
+</blockquote>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="connections-and-speed.html#speed-limiter">Speed Limiter and connections in detail →</a></li>
+<li><a href="guide-download-overnight.html">Download overnight →</a></li>
+<li><a href="queues-and-scheduler.html#download-limits">Download limits for capped internet plans →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

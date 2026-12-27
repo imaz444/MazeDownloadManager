@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy: MazeDownloadManager</title>
+<meta name="description" content="What MazeDownloadManager (&quot;MDM&quot;) and its browser extension do with your data: they collect nothing about you. No accounts, no analytics, no telemetry, no">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/privacy.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Privacy policy">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/privacy.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Privacy policy</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#the-app">The app</a></li><li><a href="#the-browser-extension">The browser extension</a></li><li><a href="#changes">Changes</a></li><li><a href="#questions">Questions</a></li></ul></nav><article>
+<p>What MazeDownloadManager (&quot;MDM&quot;) and its browser extension do with your data: they collect nothing about you. No accounts, no analytics, no telemetry, no ads.</p>
+<ul>
+<li>The app and the extension <strong>send nothing about you to us</strong>. We don&#39;t run servers that could receive it.</li>
+<li>The app talks to <strong>the servers you download from</strong>, to <strong>GitHub</strong> to check for updates when it starts (you can turn that off), and to GitHub again for <strong>yt-dlp and ffmpeg</strong> if you download videos.</li>
+<li><strong>Torrents</strong> are peer to peer: other people in a torrent&#39;s swarm see your IP address, as with every torrent client.</li>
+<li>The <strong>browser extension</strong> talks only to MazeDownloadManager on your own computer.</li>
+<li>Your download list and settings stay <strong>on your computer</strong>.</li>
+</ul>
+<p>MazeDownloadManager is free, open-source software: a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. Each version&#39;s whole source code is on its <a href="https://github.com/sspotter/MazeDownloadManager-releases/releases/latest">release</a>, so every network connection described here can be checked in the code.</p>
+<h2 id="the-app">The app</h2>
+<h3 id="what-stays-on-your-computer">What stays on your computer</h3>
+<p>Your download list, settings, logins you save in <strong>Sites Logins</strong>, the history of each download and the files you download are stored only on your computer: in <code>%APPDATA%\misterdownloadmanager</code> on Windows (or the <code>data</code> folder of the portable copy), and in the usual application-data folder on macOS and Linux. Nothing is uploaded anywhere. Uninstalling offers to delete them. From version 0.5.0, the passwords of Sites Logins, the proxy and debrid accounts go into the system&#39;s keychain instead (Windows Credential Manager, the keyring on Linux, the macOS keychain), still on your computer, when one is there and unlocked.</p>
+<h3 id="who-the-app-talks-to-and-why">Who the app talks to, and why</h3>
+<ul>
+<li><strong>The servers you download from.</strong> To download a file, MDM connects to the server that holds it and sends what any browser would: the request, and the cookies, referrer and browser identification the extension passed along, so downloads that need you to be signed in keep working. Those servers see your IP address, as they would if your browser downloaded the file.</li>
+<li><strong>Your proxy</strong>, if you set one in <strong>Options → Proxy / Socks</strong>, and your network&#39;s proxy auto-config script, if you point MDM at one.</li>
+<li><strong>GitHub, to check for updates.</strong> Each time it starts, and once a day while it stays open, MDM asks GitHub&#39;s public API for the latest release of MDM (<code>api.github.com/repos/sspotter/MazeDownloadManager-releases/releases/latest</code>). The request carries MDM&#39;s version in its User-Agent and nothing else. Turn the check off in <strong>Help → Check for updates</strong> (<strong>Check for updates at every start</strong>). If you choose <strong>Update now</strong>, MDM downloads the new version&#39;s file and its signed checksum list from the same GitHub release. The Android app does the same. GitHub&#39;s own privacy statement applies to these requests.</li>
+<li><strong>GitHub, for video helpers.</strong> If you use <strong>Download video from a page</strong>, MDM downloads yt-dlp (and ffmpeg, if you want merged qualities) from their official GitHub releases, checks them, and once per session asks GitHub whether yt-dlp has a newer release. yt-dlp then talks to the video site you asked for, as your browser would.</li>
+<li><strong>GitHub, after a crash.</strong> When MDM crashes or freezes, the report window may download that version&#39;s debugging symbols from MDM&#39;s GitHub release, so the report can say where in MDM&#39;s code it happened, and asks GitHub&#39;s search whether the same problem was reported already. The search carries only the report&#39;s signature, the kind of problem and the name of the function in MDM&#39;s code (such as <code>freeze in misterdownloadmanager::winui::combo_edit</code>). The report itself goes nowhere unless you send it.</li>
+<li><strong>Torrent peers and trackers.</strong> When you download a torrent, MDM connects to the trackers listed in the torrent, to the BitTorrent DHT network and to other peers, who see your IP address and which pieces you have. To accept connections it may ask your router to open a port (UPnP). This is how BitTorrent works; it ends when the torrent stops.</li>
+<li><strong>Your AI assistant, only if you connect one.</strong> MDM&#39;s MCP server (<code>mazedownloadmanager-mcp</code>) talks only to the MDM on your computer. But if you add it to an AI assistant (Claude, Cursor, VS Code…) and turn on the automation API, the assistant can read your download list, and what it reads (file names, addresses, folders) goes to that assistant&#39;s AI service, under its privacy terms. Nothing of this happens unless you set it up; see <a href="ai-assistants.html">AI assistants</a>.</li>
+</ul>
+<p>From version 0.5.0, only if you choose them:</p>
+<ul>
+<li><strong>The DNS you choose.</strong> With a DNS other than the system&#39;s in <strong>Options → Connection → DNS</strong> (Cloudflare, Google, Quad9, AdGuard, NextDNS or your own), MDM asks it, over HTTPS, TLS or TCP, for the addresses of the servers it downloads from. That service sees those names and your IP address, under its own privacy terms.</li>
+<li><strong>Your debrid accounts.</strong> A link or torrent you send through a Real-Debrid, AllDebrid, Premiumize or Mega-Debrid account in <strong>Options → Accounts</strong> goes to that service, which then serves the file. Its sign-in stays on your computer, with the passwords above.</li>
+<li><strong>Codeberg, for gallery-dl.</strong> If you download an image gallery, MDM installs gallery-dl from its official releases on Codeberg and checks its author&#39;s signature; gallery-dl then talks to the site you asked for.</li>
+<li><strong>Link sites, for Click&#39;n&#39;Load.</strong> Off until you turn it on in <strong>Options → Archives and Link grabber</strong>: then MDM listens on port 9666 of this computer only. The first time a site sends links MDM asks whether to allow it; what an allowed site sends opens in Link grabber, where nothing is looked up or downloaded until you add it. Links to this computer or your own network are left out.</li>
+<li><strong>A torrent IP blocklist</strong>, if you give one: MDM fetches it from the address you entered, again every 7 days.</li>
+<li><strong>A public tracker list for torrents</strong>, if you turn it on in <strong>Tasks → Torrent settings</strong>: MDM fetches it from GitHub (ngosang/trackerslist), or the address you entered, once a day (an hour later when a fetch failed). Its trackers then see which public torrents you have, as a torrent&#39;s own trackers do.</li>
+<li><strong>Your own trackers in Torrent settings</strong>, if you list any: every new public torrent contacts those trackers too, and they see which public torrents you add.</li>
+<li><strong>Your own devices, for the remote control.</strong> Off until you turn it on in <strong>Options → Remote</strong>: then MDM answers, over HTTPS on your local network, only the phones and computers you paired with its code.</li>
+</ul>
+<p>The server&#39;s country that <strong>Download File Info</strong> and the progress window show comes from a table inside MDM: no address is sent anywhere to look it up.</p>
+<p>MDM has <strong>no analytics, no automatic crash reporting, no telemetry and no advertising</strong> (a crash report goes only where you send it yourself). It never sends us your download list, the addresses you download, or anything else.</p>
+<h3 id="reporting-a-problem">Reporting a problem</h3>
+<p><strong>Help → Report a problem</strong> opens GitHub&#39;s bug report form in your browser with MDM&#39;s version, your system and its version, how MDM was installed and your language filled in. Nothing is sent until you choose to submit it on GitHub, where it becomes public; read it before you post.</p>
+<h3 id="the-automation-api">The automation API</h3>
+<p>The automation API is off by default. When you turn it on, it listens only on <code>127.0.0.1</code> (your own computer) and answers only programs that present the secret token from MDM&#39;s data folder.</p>
+<h2 id="the-browser-extension">The browser extension</h2>
+<p>The <strong>MazeDownloadManager</strong> extension for Chrome, Edge, Brave, Opera, Vivaldi and Firefox:</p>
+<ul>
+<li>When you start a download that MDM should take, it passes <strong>the download&#39;s address (and where its redirects led), the page it came from, the site&#39;s cookies for that address, your browser&#39;s User-Agent, and the file&#39;s name, size and type</strong> to MDM on your computer, through the browser&#39;s native-messaging channel. Nothing goes over the internet.</li>
+<li>Once you switch on <strong>Send downloads through this browser&#39;s proxy or VPN extension</strong> in its popup (Firefox asks you first), when the browser uses a proxy for a download (set by a VPN or proxy extension, or in its settings), the extension passes <strong>the proxy&#39;s address</strong>, or its <strong>proxy auto-config script</strong>, so MDM downloads through the same proxy. It never reads or passes the proxy&#39;s login. It notes only that a proxy asked for one, so MDM can tell you it can&#39;t use that proxy. Switched off (as installed), it reads nothing of the browser&#39;s proxy.</li>
+<li>When a download comes from a form you submitted, it passes <strong>the form&#39;s data</strong> too, so MDM can submit it again. It notes the data of forms you submit (in memory, used for two minutes at most, never stored) only for that.</li>
+<li>It notes the addresses of video streams (HLS and DASH playlists) a page&#39;s player loads, in memory for that tab, so the <strong>Download video</strong> button can pass the stream on. Its button reads the page only to find video and sound players and place itself. Clicking it passes the page&#39;s address, the video&#39;s address, the page&#39;s title, the site&#39;s cookies, the page that embeds the player and your browser&#39;s User-Agent to MDM.</li>
+<li><strong>Download selected links</strong> and <strong>Download all links</strong> read the links of the page (or of your selection) when you choose them, and pass them to MDM with the page&#39;s address and its site&#39;s cookies.</li>
+<li>It notes where page loads&#39; redirects started and ended (in memory, for two minutes), so MDM gets the address you clicked, not only where it led.</li>
+<li>A small script in every page notes only the links you click while holding <strong>Alt</strong>, so those downloads stay with the browser; the addresses are kept in memory for a few seconds.</li>
+<li>When you choose <strong>Download page as</strong> (or its commands for a selection, a link or a table), it reads that page as you see it, fetches the pictures and other files the page shows (from other sites without your sign-in there), and passes the finished file, its name and the page&#39;s address to MDM on your computer. A copy of several pages asks the site for each of them, as if you had opened it. For a PDF, MDM has Edge or Chrome on your computer print the file, with a temporary profile and no scripts. MDM deletes its temporary copies afterwards, and writes nothing of the page into its log. It keeps the last thing you right-clicked in the page&#39;s memory, to know which table you meant.</li>
+<li>Every message to MDM also says which browser it comes from (its name, as the browser tells it) and the extension&#39;s version.</li>
+<li>It stores its own settings (paused or not, MDM&#39;s file types and excluded sites, its connection status, where you dragged the video button on each of the last 200 sites, the sites whose volume you changed and their level; nothing from private windows) in the browser&#39;s extension storage, on your computer.</li>
+<li>It has <strong>no remote code, no analytics and no ads</strong>, and sends nothing to us or anyone else.</li>
+</ul>
+<p>Its permissions, and why: <em>downloads</em> to see and hand over downloads; <em>cookies</em> so signed-in downloads work in MDM; <em>nativeMessaging</em> to talk to MDM; <em>contextMenus</em> for the right-click items; <em>storage</em> for its settings; <em>webRequest</em> to see forms submitted and video streams loaded (it changes nothing); <em>declarativeNetRequestWithHostAccess</em> (Chrome, Edge and other Chromium browsers) to have the files the browser would open (a PDF) downloaded instead, for the types MDM takes; in Firefox, <em>webRequestBlocking</em> does that; <em>scripting</em> to read a page&#39;s links, or the page you save, when you ask, and to add the video button to pages already open when the extension is installed; <em>proxy</em> to read which proxy the browser uses, so downloads taken from a browser behind a VPN or proxy extension go through it too, only while you have that switched on in the popup (it never changes the browser&#39;s proxy; in Firefox it is optional, asked for when you switch it on; Chrome and the other Chromium browsers can&#39;t make it optional, and count it under the access to all sites); access to all sites because downloads and videos can come from any site.</p>
+<h2 id="changes">Changes</h2>
+<p>If MDM ever needs to use a new service, this page will say so first.</p>
+<h2 id="questions">Questions</h2>
+<p>Open an <a href="https://github.com/imaz444/MazeDownloadManager/issues">issue on GitHub</a>. What you write there is public.</p>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

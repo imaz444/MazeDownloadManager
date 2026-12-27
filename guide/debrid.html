@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrid service accounts: MazeDownloadManager</title>
+<meta name="description" content="A debrid service, such as Real-Debrid, AllDebrid, Premiumize, TorBox or Mega-Debrid, is a paid account that downloads files from file hosts on its own servers. It hands back a plain direct link,">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/debrid.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Debrid service accounts">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/debrid.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Debrid service accounts</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#add-your-account">Add your account</a></li><li><a href="#torrents-through-the-service">Torrents through the service</a></li><li><a href="#what-happens-to-a-link">What happens to a link</a></li><li><a href="#download-one-link-directly-instead">Download one link directly instead</a></li><li><a href="#your-account-your-rules">Your account, your rules</a></li><li><a href="#where-the-sign-in-is-kept">Where the sign-in is kept</a></li></ul></nav><article>
+<p>A debrid service, such as Real-Debrid, AllDebrid, Premiumize, TorBox or Mega-Debrid, is a paid account that downloads files from file hosts
+on its own servers. It hands back a plain direct link, without the host&#39;s waits, speed caps
+and captchas. With your account in MDM, a link from a host your service supports is unlocked
+through the service, then downloaded by MDM like any file: all its connections, pause and
+resume.</p>
+<p>MDM supports five services: <strong>Real-Debrid</strong>, <strong>AllDebrid</strong>, <strong>Premiumize</strong>, <strong>TorBox</strong> and <strong>Mega-Debrid</strong>.</p>
+<blockquote>
+<p><strong>Experimental:</strong> built from each service&#39;s public API documentation, not yet confirmed with a
+real paid account. AllDebrid&#39;s answers were also checked against its real API with the public
+demo key from its documentation, which answers with sample data, not a real file. If something
+doesn&#39;t work with your account, please
+<a href="https://github.com/imaz444/MazeDownloadManager/issues">open an issue</a> (never paste your
+token or key in it).</p>
+</blockquote>
+<h2 id="add-your-account">Add your account</h2>
+<ol>
+<li><strong>Options → Accounts → Add...</strong></li>
+<li>Pick the service, then either:<ul>
+<li><strong>Sign in in the browser</strong> (Real-Debrid, AllDebrid and TorBox): MDM shows a code and opens
+the service&#39;s page (TorBox&#39;s is also at <code>tor.box/link</code>). Type the code there (AllDebrid&#39;s
+page already has it) and allow MDM. The dialog notices on its own.</li>
+<li><strong>User name</strong> and <strong>Password</strong>, then <strong>Sign in</strong> (Mega-Debrid). Mega-Debrid blocks your
+connection for some minutes after a few wrong passwords. Each sign-in replaces the
+account&#39;s last one at Mega-Debrid, so another program signed in to the same account makes
+MDM sign in again on its next link, on its own. MDM itself signs in only when its token is
+refused, so its checks and its downloads at once don&#39;t end each other&#39;s. MDM keeps your
+password (in the keychain, see below) to sign in again.</li>
+<li>or paste your <strong>API token</strong> (<strong>Find my token</strong> opens the service&#39;s page that shows it),
+then <strong>Use the token</strong>. Premiumize signs in this way only: paste the API key from its
+Account page. On Mega-Debrid, make an application under <strong>My Account → API Key</strong> and paste
+its key; MDM then never needs your password, and doesn&#39;t keep it: the key is all it stores,
+and you can delete the key on that page at any time. Mega-Debrid doesn&#39;t say whether a
+key&#39;s account is premium, so the Accounts list says <strong>the service doesn&#39;t say whether it
+is premium</strong> for it; a free account&#39;s links are refused when you download them.</li>
+</ul>
+</li>
+<li>MDM checks the account and shows its name and whether it is premium. <strong>OK</strong> keeps it.</li>
+</ol>
+<p><img src="images/help/debrid-add.webp" width="418" height="330" loading="lazy" alt="Adding a debrid account: the service, Sign in in the browser, and the box for an API token">
+<em>Options → Accounts → Add...: choose the service, then sign in in the browser or paste a token.</em></p>
+<p>The list&#39;s order is the order accounts are asked: a link goes through the first account
+whose service supports its host. <strong>Up</strong> and <strong>Down</strong> change it.</p>
+<p><strong>Download supported file-host links through these accounts</strong> turns it all off and on.</p>
+<h2 id="torrents-through-the-service">Torrents through the service</h2>
+<p>Tick <strong>Send torrents and magnet links to the first account instead of to peers</strong> in
+<strong>Options → Accounts</strong>. A magnet link (Add URL, the browser, the clipboard, a drop) or a
+<code>.torrent</code> file (Add torrent&#39;s <strong>Download Now</strong> or <strong>Later</strong>) then goes to the first account in
+the list whose service takes torrents (Mega-Debrid doesn&#39;t, yet):</p>
+<ol>
+<li>The service downloads the torrent on its own servers. The list shows how far it is, such as
+<strong>45% at Real-Debrid</strong>. A torrent the service already has is ready at once.</li>
+<li>MDM then downloads its files from the service over HTTP, as any download, into the
+<strong>Torrents</strong> folder. A torrent of several files gets a folder of its own there.</li>
+<li>Once every file is here, MDM removes the torrent from the account&#39;s list. On Premiumize,
+only the transfer&#39;s record goes: its files stay in your cloud.</li>
+</ol>
+<ul>
+<li>Your computer never connects to the torrent&#39;s peers.</li>
+<li>A <code>.torrent</code> file is sent as its magnet link (its hash, its name and its trackers). Every file
+of the torrent is downloaded; the service fetches the whole torrent.</li>
+<li>Stopped, or after a restart, the download continues where it was: the service isn&#39;t sent the
+torrent again, and files already downloaded aren&#39;t downloaded again.</li>
+<li>A file name that would land outside the torrent&#39;s folder (<code>../</code>) stops the download, and
+nothing is written.</li>
+<li>If the service can&#39;t get the torrent (no peers, too big, refused), the list says why.</li>
+</ul>
+<h2 id="what-happens-to-a-link">What happens to a link</h2>
+<ul>
+<li>Add URL, the clipboard, the browser&#39;s <strong>Download with MazeDownloadManager</strong> link menu,
+and batch downloads go through the account when its service supports
+the link&#39;s host.</li>
+<li>A download the browser had already started (MDM took it over from the browser) is
+downloaded as it is: the host is already sending the file.</li>
+<li>The command line&#39;s <code>get</code> and <code>resume</code> use the same accounts, and say <code>through Real-Debrid</code>;
+<code>--direct</code> downloads the address itself (<a href="command-line.html">command line</a>).</li>
+<li>The list keeps the host&#39;s link. The direct link is never shown or copied: the services
+forbid sharing it. It lives only in the download&#39;s resume data, and when it expires MDM asks
+the service for a new one.</li>
+<li>A link the service can&#39;t give says why in the list: sign in again, premium needed, the host
+is down (MDM tries again later), the file is gone, and so on.</li>
+<li>AllDebrid sometimes needs a while to prepare a link. MDM waits for it, up to 10 minutes,
+and the list says so.</li>
+<li>TorBox first downloads the file to its own servers (at once when it has it already). MDM
+waits for it, up to an hour, and the list says how far it is, such as <strong>40% at TorBox</strong>.
+Once the download is done, or taken off MDM&#39;s list, it leaves your account&#39;s list of web
+downloads on TorBox; a paused one keeps its place there, to go on with.</li>
+<li>MDM asks each service well under its request limit: Real-Debrid at most 120 times a minute
+(it allows 250), AllDebrid 300 (it allows 600), Premiumize 60 (it publishes no limit), TorBox
+120 (it allows 300 a minute, and 60 new web downloads an hour), Mega-Debrid 60 (it allows 50
+a second). When a service says it&#39;s asked too often, MDM waits.</li>
+</ul>
+<h2 id="download-one-link-directly-instead">Download one link directly instead</h2>
+<ul>
+<li><strong>Download File Info</strong> says which account a link goes through: <strong>Download through
+Real-Debrid (your account)</strong>, ticked. Untick it to download that one link directly, without
+the service. MDM looks the address up again the new way, so the name and size shown are the
+ones you will get. A download the browser had already started shows it unticked.</li>
+<li>For a download already in the list, <strong>File Properties</strong> has the same choice beside the login:
+<strong>Through Real-Debrid</strong>. It can be changed while the download isn&#39;t running. The next start
+goes the new way, and continues from what is already downloaded when the file is the same.</li>
+<li>MDM keeps the choice with the download, after a restart too.</li>
+</ul>
+<h2 id="your-account-your-rules">Your account, your rules</h2>
+<ul>
+<li>Use only your own account. Sharing an account or its links breaks the services&#39; terms and
+can get the account suspended.</li>
+<li>MDM sends the service only the links you download through it, and your account&#39;s token or
+key (on Mega-Debrid, or its user name and password). Nothing else. Mega-Debrid&#39;s
+documentation puts them in the address; MDM sends them in the request&#39;s body instead, where
+no proxy or server log keeps them.</li>
+<li>MDM ships no list of hosts or links; the service says which hosts it supports.</li>
+</ul>
+<h2 id="where-the-sign-in-is-kept">Where the sign-in is kept</h2>
+<p>In the system&#39;s keychain, as are Sites Logins&#39; passwords and the proxy&#39;s. MDM&#39;s settings keep
+only a reference to it. <strong>Options → Accounts</strong> says where they are on your computer.</p>
+<ul>
+<li><strong>Windows</strong>: in <strong>Windows Credential Manager</strong> (Control Panel → Credential Manager → Windows
+Credentials), as entries named <code>MazeDownloadManager/…</code>, for your Windows account. They
+roam with your profile, as MDM&#39;s settings folder does.</li>
+<li><strong>Linux</strong>: in the system keyring through the Secret Service (GNOME Keyring, KeePassXC, KDE&#39;s
+wallet with its Secret Service on), its default collection, as items labelled
+<code>MazeDownloadManager: …</code>. MDM never unlocks a locked keyring and never asks for its
+password: when the keyring is locked (some desktops that log in on their own leave it
+locked) or there is none (many tiling window managers), the sign-ins stay in MDM&#39;s settings,
+in a data folder only you may read (0700), as before.</li>
+<li><strong>macOS</strong>: in the login keychain (<strong>Keychain Access</strong>), service <code>MazeDownloadManager</code>.
+macOS may ask once whether MDM may use them, after an update.</li>
+<li><strong>A portable copy</strong> writes nothing outside its folder: it keeps them in its own settings
+(Windows: encrypted for your Windows account).</li>
+</ul>
+<p>Sign-ins saved by an earlier version move to the keychain on the next start; the settings keep
+the old copy until the keychain has it. When the keychain can&#39;t be read (a locked keyring), the
+account shows <strong>in the locked keyring</strong> and comes back once the keyring is unlocked and MDM
+starts again. A removed account&#39;s entry leaves the keychain with it.</p>
+<p><strong>Uninstalling</strong> on Windows with <strong>remove the download list and settings</strong> removes MDM&#39;s
+entries from Credential Manager too. Elsewhere, or to remove them yourself:
+<code>misterdownloadmanager --forget-sign-ins</code> (only MDM&#39;s own entries).</p>
+<p>MDM never writes the token to its event log, crash reports, the automation API or the
+command line&#39;s output.</p>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

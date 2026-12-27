@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial: catch downloads from your browser: MazeDownloadManager</title>
+<meta name="description" content="Set up the extension once, and every download link you click in Firefox, Chrome, Edge, Brave, Opera, Vivaldi or Helium goes to">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-catch-browser-downloads.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Tutorial: catch downloads from your browser">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-catch-browser-downloads.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Tutorial: catch downloads from your browser</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#in-chrome-edge-brave-opera-vivaldi-or-helium">In Chrome, Edge, Brave, Opera, Vivaldi or Helium</a></li><li><a href="#in-firefox">In Firefox</a></li><li><a href="#choose-what-mdm-takes">Choose what MDM takes</a></li><li><a href="#download-a-link-the-browser-would-open">Download a link the browser would open</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Set up the extension once, and every download link you click in Firefox, Chrome, Edge, Brave, Opera, Vivaldi or Helium goes to MDM.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>On Windows, MDM must be installed with the setup, with <strong>Set up browser integration (Chrome, Edge, Brave, Firefox)</strong> ticked. It is ticked by default. If you&#39;re not sure, run the setup again. A portable copy can&#39;t do this. On Linux and macOS, start MDM once: it sets browser integration up itself.</p>
+<p>MDM&#39;s <strong>Add MazeDownloadManager to your browser</strong> window, which opens at each start until a browser&#39;s extension has reached MDM, leads you through the steps below: <strong>Add the extension</strong> beside a browser opens them, with buttons that open the browser and copy what you paste.</p>
+<p>Once it is set up, a download link goes like this:</p>
+<ol>
+<li><img src="images/help/catch-file-info.webp" width="570" height="291" loading="lazy" alt="Download File Info in MDM for a file clicked in the browser">
+<em>Click a download link in the browser: Download File Info opens in MDM.</em></li>
+<li><img src="images/help/catch-progress.webp" width="546" height="470" loading="lazy" alt="The progress window of a download coming in over several connections">
+<em>Start Download: the progress window shows it coming in.</em></li>
+<li><img src="images/help/catch-complete.webp" width="455" height="240" loading="lazy" alt="Download complete, with Open, Open with..., Open folder and Close">
+<em>Download complete: Open the file, or Open folder.</em></li>
+</ol>
+<h2 id="in-chrome-edge-brave-opera-vivaldi-or-helium">In Chrome, Edge, Brave, Opera, Vivaldi or Helium</h2>
+<p>The extension comes with MDM. It isn&#39;t in the browsers&#39; stores yet, and browsers don&#39;t let a program add one by itself, so you add it once per browser:</p>
+<ol>
+<li>In MDM&#39;s <strong>Add MazeDownloadManager to your browser</strong> window, click <strong>Add the extension</strong> beside your browser, then <strong>Open browser</strong>. That also copies the address of the extensions page.</li>
+<li>Click the browser&#39;s address bar, paste (<strong>Ctrl+V</strong>) and press <strong>Enter</strong>. Or type <code>chrome://extensions</code> yourself.</li>
+<li>Turn on <strong>Developer mode</strong> on that page.</li>
+<li>Click <strong>Copy folder</strong> in MDM, then <strong>Load unpacked</strong> in the browser.</li>
+<li>Paste (<strong>Ctrl+V</strong>) into the folder box and choose that folder. It is <code>extension\chromium</code> inside MDM&#39;s folder: <code>%LOCALAPPDATA%\Programs\MazeDownloadManager\extension\chromium</code> if you installed MDM for yourself.</li>
+<li><strong>MazeDownloadManager</strong> appears. Make sure it is turned on.</li>
+<li>Go to a web page and click a download link, for example a ZIP or an EXE: MDM opens <strong>Download File Info</strong>. Click <strong>Start Download</strong>.</li>
+</ol>
+<p>You don&#39;t need to start MDM first: if it isn&#39;t running, it starts by itself. An update of MDM brings the extension&#39;s too: restart the browser after one.</p>
+<p>Do you have <strong>Mister Download Manager</strong> from the Chrome Web Store? That is the original program&#39;s extension. Remove it, so that the browser doesn&#39;t run two.</p>
+<h2 id="in-firefox">In Firefox</h2>
+<p>Firefox, Zen, LibreWolf and Waterfox keep an extension from outside their store only until they close: add it again after restarting the browser.</p>
+<ol>
+<li>In MDM&#39;s <strong>Add MazeDownloadManager to your browser</strong> window, click <strong>Add the extension</strong> beside Firefox, then <strong>Open browser</strong>.</li>
+<li>Click the address bar, paste (<strong>Ctrl+V</strong>) and press <strong>Enter</strong>. Or type <code>about:debugging#/runtime/this-firefox</code> yourself.</li>
+<li>Click <strong>Copy file</strong> in MDM, then <strong>Load Temporary Add-on...</strong> in Firefox.</li>
+<li>Paste (<strong>Ctrl+V</strong>) into the file name box and open that file: <code>mdm-firefox.xpi</code>, in the <code>extension</code> folder inside MDM&#39;s folder.</li>
+</ol>
+<h2 id="choose-what-mdm-takes">Choose what MDM takes</h2>
+<ul>
+<li><strong>Which file types:</strong> <strong>Options → File types → Automatically start downloading the following file types</strong>. Add or remove types, separated by spaces.</li>
+<li><strong>Sites to leave alone:</strong> <strong>Options → File types → Don&#39;t start downloading automatically from the following sites</strong>. Add the site&#39;s name, for example <code>example.com</code>: it covers <code>www.example.com</code> and the site&#39;s other subdomains, and the files its pages link to on another server.</li>
+<li><strong>One browser only:</strong> <strong>Options → General → Capture downloads from the following browsers</strong>. Untick the ones MDM should leave alone.</li>
+</ul>
+<p><img src="images/help/catch-file-types.webp" width="430" height="531" loading="lazy" alt="Options, File types: the file types MDM takes from the browser, and the sites it leaves alone">
+<em>1 the file types MDM takes, 2 the sites it leaves to the browser.</em></p>
+<p>Everything MDM doesn&#39;t take stays with the browser.</p>
+<h2 id="download-a-link-the-browser-would-open">Download a link the browser would open</h2>
+<p>Links to a PDF or a video file, which the browser would open itself, go to MDM too when their type is listed. To leave one to the browser, hold <strong>Alt</strong> while clicking it: the browser opens it as a plain click would. Any other link: right-click it and choose <strong>Download with MazeDownloadManager</strong>, which takes any type.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="browser-integration.html">Browser integration in detail (Firefox, private windows, what is sent) →</a></li>
+<li><a href="troubleshooting.html#the-browser-doesnt-send-downloads-to-mdm">If the browser doesn&#39;t hand downloads over →</a></li>
+<li><a href="guide-download-overnight.html">Download overnight →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

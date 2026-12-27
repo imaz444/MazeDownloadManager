@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: General: MazeDownloadManager</title>
+<meta name="description" content="The General page of Options says how MDM starts and closes, what it takes from the clipboard and the browsers, what it keeps of past downloads, and the keyboard shortcut that shows its window. Open">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-general.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: General">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-general.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: General</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#start-mdm-with-windows">Start MDM with Windows</a></li><li><a href="#download-links-i-copy-to-the-clipboard">Download links I copy to the clipboard</a></li><li><a href="#manifest-2-chrome-extensions-greyed">Manifest 2 Chrome extensions (greyed)</a></li><li><a href="#let-the-browser-hand-downloads-to-mdm">Let the browser hand downloads to MDM</a></li><li><a href="#ask-before-deleting-downloads">Ask before deleting downloads</a></li><li><a href="#delete-files-without-the-recycle-bin">Delete files without the Recycle Bin</a></li><li><a href="#keep-downloads-from-private-windows">Keep downloads from private windows</a></li><li><a href="#turn-off-download-statistics">Turn off download statistics</a></li><li><a href="#minimize-mdm-to-the-tray">Minimize MDM to the tray</a></li><li><a href="#keep-downloading-after-closing-the-window">Keep downloading after closing the window</a></li><li><a href="#what-a-click-on-the-tray-icon-does">What a click on the tray icon does</a></li><li><a href="#hide-the-dock-icon-on-a-mac">Hide the Dock icon on a Mac</a></li><li><a href="#send-crash-reports-by-themselves">Send crash reports by themselves</a></li><li><a href="#a-keyboard-shortcut-to-show-or-hide-mdm">A keyboard shortcut to show or hide MDM</a></li><li><a href="#which-browsers-mdm-takes-downloads-from">Which browsers MDM takes downloads from</a></li><li><a href="#check-that-the-browser-reaches-mdm">Check that the browser reaches MDM</a></li><li><a href="#let-some-downloads-stay-in-the-browser">Let some downloads stay in the browser</a></li><li><a href="#the-browsers-right-click-menu-greyed">The browser&#39;s right-click menu (greyed)</a></li><li><a href="#the-download-button-over-videos">The download button over videos</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>General</strong> page of <strong>Options</strong> says how MDM starts and closes, what it takes from the clipboard and the browsers, what it keeps of past downloads, and the keyboard shortcut that shows its window. Open it with <strong>Downloads → Options</strong>, or <strong>Options</strong> on the toolbar; it is the first tab. <strong>OK</strong> saves what you changed; the window&#39;s close button or <strong>Esc</strong> throws it away.</p>
+<p><img src="images/help/options-general.webp" width="430" height="531" loading="lazy" alt="Options on its General page: start with the system, the clipboard, browser integration and the browsers MDM takes downloads from">
+<em>General: how MDM starts, and what it takes from the clipboard and the browsers.</em></p>
+<p><a id="launch-on-startup"></a></p>
+<h2 id="start-mdm-with-windows">Start MDM with Windows</h2>
+<p><strong>Launch MazeDownloadManager on startup</strong> starts MDM when you sign in. Off by default.</p>
+<p>It starts in the notification area with its window hidden, and its queues, Scheduler and unfinished downloads carry on as before; click its icon there (or start MDM again) to show the window. On Linux and macOS it starts with your session the same way. Where no notification area shows MDM&#39;s icon (some Linux desktops), it starts minimized instead, and the box&#39;s tooltip says so. MDM waits up to 30 seconds for the notification area to appear, as a desktop&#39;s can come up after MDM at sign-in.</p>
+<p>Turn it on when MDM should catch your browser&#39;s downloads and run the Scheduler without you starting it. It is greyed in a <a href="portable.html">portable copy</a>, which writes nothing to the system.</p>
+<p><img src="images/help/general-startup.webp" width="430" height="45" loading="lazy" alt="Options, General: the arrow points at Launch MazeDownloadManager on startup">
+<em>Tick Launch MazeDownloadManager on startup.</em></p>
+<p><a id="clipboard"></a></p>
+<h2 id="download-links-i-copy-to-the-clipboard">Download links I copy to the clipboard</h2>
+<p><strong>Offer to download links copied to the clipboard</strong> opens <strong>Download File Info</strong> when you copy a link to a file whose type is on the <a href="options-file-types.html">File types</a> page, ready to start. With <strong>Show start download dialog</strong> off (<a href="options-downloads.html#start-download-dialog">Downloads</a>), the download starts at once. On by default.</p>
+<p>It keeps to archives, programs, music, videos, PDF and the types you added yourself, so copying the address of a picture, a font or a 3D model to use somewhere else never starts a download. A link already in the download list, finished or not, isn&#39;t offered again (a <code>#</code> part at its end doesn&#39;t make it another link); <strong>Add URL</strong> still takes it. Untick it if copying links for other reasons keeps opening windows.</p>
+<p><a id="manifest-2"></a></p>
+<h2 id="manifest-2-chrome-extensions-greyed">Manifest 2 Chrome extensions (greyed)</h2>
+<p><strong>Extend the availability of Manifest 2 Chrome extensions</strong> is shown ticked and greyed. It is a Chrome policy older download managers used to keep their old extension working. MDM&#39;s extension is a current (Manifest 3) one, so there is nothing to change here.</p>
+<p><a id="advanced-integration"></a></p>
+<h2 id="let-the-browser-hand-downloads-to-mdm">Let the browser hand downloads to MDM</h2>
+<p><strong>Use advanced browser integration</strong> lets the browser extension hand downloads to MDM. On by default. Untick it to keep every download in the browser, for example while you use another download manager for a while; the extension then leaves them alone. <a href="browser-integration.html">Browser integration</a> says which downloads are handed over, and <a href="guide-catch-browser-downloads.html">Catch downloads from your browser</a> sets it up step by step.</p>
+<p><img src="images/help/general-integration.webp" width="430" height="45" loading="lazy" alt="Options, General: the arrow points at Use advanced browser integration">
+<em>Use advanced browser integration: unticked, every download stays in the browser.</em></p>
+<p><a id="confirm-delete"></a></p>
+<h2 id="ask-before-deleting-downloads">Ask before deleting downloads</h2>
+<p><strong>Confirm before deleting downloads</strong> asks before taking downloads off the list. On by default. <strong>Don&#39;t show this dialog again</strong> in that question turns it off; ticking it here turns it back on.</p>
+<p>With it off, <strong>Delete</strong> takes downloads off the list at once and keeps their files. <strong>Shift+Delete</strong> still asks, as deleting files from the disk always does. See <a href="download-list.html">Deleting downloads</a>.</p>
+<p><a id="delete-for-good"></a></p>
+<h2 id="delete-files-without-the-recycle-bin">Delete files without the Recycle Bin</h2>
+<p><strong>Delete files for good, without the Recycle Bin</strong> (<strong>Delete files for good, without the Trash</strong> on macOS and Linux) is off by default: a finished file deleted with its download goes to the Recycle Bin (the Trash), where its drive has one, so you can restore it. Ticked, it is deleted for good instead, and the question before deleting says so. Tick it when you delete large files often and don&#39;t want them to fill the Recycle Bin.</p>
+<p><a id="private-downloads"></a></p>
+<h2 id="keep-downloads-from-private-windows">Keep downloads from private windows</h2>
+<p><strong>Keep private-window downloads in the list</strong> saves downloads that come from a browser&#39;s private (incognito) window in MDM&#39;s list like any other, so an unfinished one is still there to resume after MDM closes or restarts. On by default.</p>
+<p>Unticked, they are kept in memory only, as the browser keeps them, and are gone when MDM closes. In the list, a private window&#39;s download has a small mask before its status; its tip says whether the list keeps it. The first time one comes, MDM says that they are kept and where to turn that off. Their cookies are never saved either way, and after a restart they still stay apart from normal windows&#39; downloads: a private download that waits for a new address isn&#39;t given one by a normal window&#39;s, and a private window&#39;s video never uses <strong>Cookies for video sites</strong> from <a href="options-sites-logins.html#cookies-for-video-sites">Sites Logins</a>. Turning it off later doesn&#39;t remove the ones already saved by an earlier session.</p>
+<p><a id="statistics"></a></p>
+<h2 id="turn-off-download-statistics">Turn off download statistics</h2>
+<p><strong>Keep download statistics</strong> counts each download that finishes, fails or is removed before finishing in <strong>Downloads → Statistics...</strong>: its size, time, site name and outcome, kept on this computer only. On by default.</p>
+<p>Untick it and nothing new is counted. MDM then asks whether to delete the statistics kept so far as well: <strong>Yes</strong> deletes them when you press <strong>OK</strong>, <strong>No</strong> keeps them. See <a href="download-list.html#statistics">Statistics</a>.</p>
+<p><a id="minimize-to-tray"></a></p>
+<h2 id="minimize-mdm-to-the-tray">Minimize MDM to the tray</h2>
+<p><strong>Minimize to the notification area</strong> makes Minimize hide the main window, and a download&#39;s progress window, in the notification area (the system tray); downloads go on. On by default. Where the tray has no icon, the main window minimizes to the taskbar instead.</p>
+<p>It is greyed where no tray shows MDM&#39;s icon (some Linux desktops). In a Wayland session the main window stays minimized in the dock, since Wayland can&#39;t hide a window.</p>
+<p><a id="close-to-tray"></a></p>
+<h2 id="keep-downloading-after-closing-the-window">Keep downloading after closing the window</h2>
+<p><strong>Keep running when closing the window</strong> makes the window&#39;s close button hide MDM in the notification area instead of quitting, and downloads, queues and schedules go on. On by default. Unticked, closing the window quits MDM (so a <a href="portable.html">portable copy</a>&#39;s folder can then be deleted).</p>
+<p>If there is no icon for MDM at all, not even behind the <strong>^</strong> of hidden icons, the window minimizes to the taskbar instead, so downloads continue and the window stays reachable. On macOS the window closes into the Dock, and a click on MDM&#39;s icon there (or in the menu bar) brings it back; <strong>Cmd+Q</strong> quits. It is greyed where no tray shows MDM&#39;s icon (some Linux desktops): closing quits there.</p>
+<p><img src="images/help/general-tray.webp" width="430" height="75" loading="lazy" alt="Options, General: Minimize to the notification area, Keep running when closing the window, with the arrow, and Show downloads when the notification area icon is clicked">
+<em>Keep running when closing the window: the close button hides MDM, downloads go on.</em></p>
+<p><a id="tray-panel"></a></p>
+<h2 id="what-a-click-on-the-tray-icon-does">What a click on the tray icon does</h2>
+<p><strong>Show downloads when the notification area icon is clicked</strong> makes a click on MDM&#39;s icon show a small panel over it with what is downloading, each download&#39;s progress, <strong>Pause</strong> and <strong>Cancel</strong>, and a button that opens the window; a double click opens the window (Windows). Unticked, a click shows or hides the window.</p>
+<p>It is on in a new copy of MDM; a copy set up before the panel existed keeps its click until you tick it. Greyed where no tray shows MDM&#39;s icon. See <a href="getting-started.html#the-tray-icon">The tray icon</a>.</p>
+<p><a id="hide-dock-icon"></a></p>
+<h2 id="hide-the-dock-icon-on-a-mac">Hide the Dock icon on a Mac</h2>
+<p><strong>Hide the Dock icon when closing the main window</strong> (macOS only) hides MDM&#39;s Dock icon while it keeps downloading in the menu bar. Off by default. It needs <strong>Keep running when closing the window</strong>; reopening the main window brings its Dock icon back.</p>
+<p><a id="crash-reports"></a></p>
+<h2 id="send-crash-reports-by-themselves">Send crash reports by themselves</h2>
+<p><strong>Send crash reports automatically</strong> sends MDM&#39;s crash, freeze and internal error reports to its developers by itself: where in MDM&#39;s code it happened, and which MDM and system it ran on. Nothing personal; the crash report window&#39;s <strong>See what&#39;s sent</strong> shows exactly what goes.</p>
+<p>Unticked, the crash report window offers <strong>Send automatically</strong> beside <strong>Send manually</strong> (from your browser), and choosing <strong>Send automatically</strong> there ticks this box. Once a report was filed, <strong>Last report: #…</strong> after the box opens its issue on GitHub, to follow it. See <a href="crash-reports.html#sending-reports-automatically">Crash reports</a>.</p>
+<p><a id="show-hide-shortcut"></a></p>
+<h2 id="a-keyboard-shortcut-to-show-or-hide-mdm">A keyboard shortcut to show or hide MDM</h2>
+<p><strong>Shortcut to show or hide window</strong> is a key combination that works in every program: press it and MDM&#39;s window comes to the front, press it again and it hides. None by default.</p>
+<ol>
+<li>Click the box beside the label. It says <strong>Press keys...</strong>.</li>
+<li>Press the combination: two or three keys, at least one of them Ctrl, Alt, Shift (or Cmd on a Mac), such as <strong>Ctrl+Alt+D</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><strong>Esc</strong> while the box waits leaves the shortcut as it was; <strong>Backspace</strong> or <strong>Delete</strong> there, or the <strong>Clear</strong> button, removes it. When another program already uses the combination, the line under the box says <strong>This shortcut is already in use</strong>: choose another. The shortcut works on Windows and macOS; on Linux the box is greyed and says <strong>Windows and macOS</strong> (a shortcut made in your desktop&#39;s own keyboard settings that starts <code>misterdownloadmanager</code> brings its window to the front).</p>
+<p><img src="images/help/general-shortcut.webp" width="430" height="53" loading="lazy" alt="Options, General: Shortcut to show or hide window, its box and the Clear button">
+<em>Click the box, press two or three keys, then OK; Clear removes the shortcut.</em></p>
+<p><a id="browsers"></a></p>
+<h2 id="which-browsers-mdm-takes-downloads-from">Which browsers MDM takes downloads from</h2>
+<p><strong>Capture downloads from the following browsers</strong> lists the browsers whose extension may hand downloads to MDM, each with its logo. All are ticked by default. Untick a browser to leave its downloads alone, for example a browser you keep for work, while the others still hand theirs over. Space ticks the selected row too.</p>
+<p><strong>Add browser...</strong> is greyed: the list already holds every browser MDM&#39;s extension is made for (<a href="browser-integration.html">Browser integration</a> lists them).</p>
+<p><img src="images/help/general-browsers.webp" width="430" height="95" loading="lazy" alt="Options, General: the list of browsers MDM captures downloads from, each ticked, with Test browser integration and Add browser under it">
+<em>Untick a browser to leave its downloads to it.</em></p>
+<p><a id="test-browser-integration"></a></p>
+<h2 id="check-that-the-browser-reaches-mdm">Check that the browser reaches MDM</h2>
+<p><strong>Test browser integration...</strong> checks, in order, what stands between a browser and MDM: that browser integration is on, that this is the installed copy, that the browsers can find MDM&#39;s helper program, and which browsers&#39; extension has connected (with its version). A check that fails says why, and <strong>How to fix it</strong> opens its section in <a href="browser-help.html">The browser and MDM aren&#39;t connected</a>. When something is missing, <strong>Set it up</strong> puts it back.</p>
+<p>Use it when a click on a download link in the browser doesn&#39;t reach MDM.</p>
+<p><img src="images/help/general-test.webp" width="438" height="238" loading="lazy" alt="Test browser integration: each check with its result, from browser integration being on to the extensions that connected">
+<em>Test browser integration: each check in order, and how to fix the first that fails.</em></p>
+<p><a id="keys"></a></p>
+<h2 id="let-some-downloads-stay-in-the-browser">Let some downloads stay in the browser</h2>
+<p><strong>Customize keys to prevent or force downloading with MDM → Keys...</strong> opens a small window:</p>
+<ul>
+<li>Hold <strong>Alt</strong> while clicking a link to let the browser download it instead of MDM, as the window reminds you.</li>
+<li><strong>Also take files the browser would open (PDF, music, video)</strong>: on by default. A PDF, a song or a video the browser would show in a tab comes to MDM as a download. Untick it to let the browser open them in a tab, as it would without MDM; a link whose file the browser saves still comes to MDM.</li>
+</ul>
+<p><img src="images/help/general-keys.webp" width="398" height="190" loading="lazy" alt="The Keys window: hold Alt while clicking a link to let the browser download it, and Also take files the browser would open">
+<em>Keys: Alt keeps a download in the browser; the box decides about PDF, music and video.</em></p>
+<p><a id="context-menu"></a></p>
+<h2 id="the-browsers-right-click-menu-greyed">The browser&#39;s right-click menu (greyed)</h2>
+<p><strong>Customize MDM menu items in context menu of browsers → Edit...</strong> is greyed. The extension&#39;s right-click menu items (<strong>Download with MDM</strong> and the others) are set in the browser itself: see <a href="browser-integration.html">Browser integration</a>.</p>
+<p><a id="download-panels"></a></p>
+<h2 id="the-download-button-over-videos">The download button over videos</h2>
+<p><strong>Customize MDM Download panels in browsers → Edit...</strong> sets the download button the extension shows over videos on web pages:</p>
+<ul>
+<li><strong>Show a download button over videos in browsers</strong>: on by default; untick it to hide the button everywhere.</li>
+<li><strong>Button size</strong>: <strong>Automatic</strong> (the default: only the logo, the arrow and ✕ in a feed and over a small player, its words over a big one), <strong>Full</strong> (its words wherever they fit) or <strong>Compact</strong> (only the logo, the arrow and ✕ on every video), and how large it is: <strong>80%</strong>, <strong>100%</strong> or <strong>120%</strong>.</li>
+<li><strong>Never show it on these sites</strong>: sites where the button never shows, separated by spaces. Wildcards work: <code>*.youtube.*</code>, <code>youtube.*</code> or <code>*.example.com</code>.</li>
+<li><strong>Export...</strong> and <strong>Import...</strong> save that list to a file and read it back.</li>
+</ul>
+<p>See <a href="browser-integration.html#the-download-button-over-videos">The download button over videos</a>.</p>
+<p><img src="images/help/general-panels.webp" width="380" height="290" loading="lazy" alt="Download panels: Show a download button over videos in browsers, its size, and the sites it never shows on">
+<em>Download panels: the button over videos, its size, and where it never shows.</em></p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-file-types.html">Options: File types →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

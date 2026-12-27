@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Save to: MazeDownloadManager</title>
+<meta name="description" content="The Save to page of Options sets where downloads go: each category's file types and folder, one folder for everything, and how finished files are dated and marked. Open Downloads → Options and click">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-save-to.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Save to">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-save-to.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Save to</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#choose-the-category-to-change">Choose the category to change</a></li><li><a href="#make-your-own-category">Make your own category</a></li><li><a href="#only-files-from-some-sites">Only files from some sites</a></li><li><a href="#get-the-built-in-categories-back">Get the built-in categories back</a></li><li><a href="#which-file-types-go-to-a-category">Which file types go to a category</a></li><li><a href="#change-where-a-categorys-downloads-are-saved">Change where a category&#39;s downloads are saved</a></li><li><a href="#keep-every-categorys-folder-inside-one-folder">Keep every category&#39;s folder inside one folder</a></li><li><a href="#remember-the-last-folder-i-chose">Remember the last folder I chose</a></li><li><a href="#save-every-download-in-one-folder">Save every download in one folder</a></li><li><a href="#keep-the-servers-date-on-finished-files">Keep the server&#39;s date on finished files</a></li><li><a href="#mark-downloads-as-coming-from-the-internet">Mark downloads as coming from the internet</a></li><li><a href="#temporary-directory-not-used">Temporary directory (not used)</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Save to</strong> page of <strong>Options</strong> sets where downloads go: each category&#39;s file types and folder, one folder for everything, and how finished files are dated and marked. Open <strong>Downloads → Options</strong> and click the <strong>Save to</strong> tab.</p>
+<p><img src="images/help/options-save-to.webp" width="430" height="531" loading="lazy" alt="Options on its Save to page: a category, its file types and its folder">
+<em>Save to: each category&#39;s file types and folder.</em></p>
+<p><a id="category"></a></p>
+<h2 id="choose-the-category-to-change">Choose the category to change</h2>
+<p><strong>Category</strong> picks the category whose settings show below it: <strong>General</strong>, <strong>Compressed</strong>, <strong>Documents</strong>, <strong>Music</strong>, <strong>Programs</strong>, <strong>Video</strong>, <strong>Torrents</strong> and your own. A new download goes to the category whose file types (and sites, when it has some) match it, and so to that category&#39;s folder; one that matches none goes to General.</p>
+<p><a id="new-category"></a></p>
+<h2 id="make-your-own-category">Make your own category</h2>
+<p><strong>New</strong> makes a category of your own: its name, its file types, its sites and its folder. <strong>Edit...</strong> changes the selected one the same way. The built-in categories (Compressed, Documents, Music, Programs, Video) can be renamed, given other file types and deleted like your own; a renamed one keeps its folder. General and Torrents change only their folder.</p>
+<p>For example, to send every ISO file to a folder of its own:</p>
+<ol>
+<li>Click <strong>New</strong>.</li>
+<li>Type a name (<code>Disk images</code>), the file types (<code>ISO IMG</code>) and choose the folder.</li>
+<li>Click <strong>OK</strong>, then <strong>OK</strong> in Options.</li>
+</ol>
+<p>The category also shows in the main window&#39;s categories tree, where right-click → <strong>Properties</strong> changes it later. See <a href="download-list.html">Categories</a>.</p>
+<p><img src="images/help/saveto-new.webp" width="430" height="85" loading="lazy" alt="Options, Save to: the Category list with its New and Edit buttons">
+<em>New makes a category; Edit... changes the selected one.</em></p>
+<p><a id="category-sites"></a></p>
+<h2 id="only-files-from-some-sites">Only files from some sites</h2>
+<p><strong>Sites</strong> (in <strong>New</strong> and <strong>Edit...</strong>) limits a category to files from those sites, so the same file type from another site still goes to its own category. The site is the page you downloaded from (the browser&#39;s page, else the Referer it sent); a link with no page is matched by its own address. Separate the sites by spaces: <code>*.example.com</code> covers the site and every part of it, a plain <code>example.com</code> is that site alone (with or without <code>www.</code>), and an empty box takes files from every site. A magnet link or a file another device hands over has no site, so a category limited to sites never takes it.</p>
+<p><a id="restore-categories"></a></p>
+<h2 id="get-the-built-in-categories-back">Get the built-in categories back</h2>
+<p><strong>Restore the built-in categories</strong> brings back the built-in categories you renamed, retyped or deleted, as they were shipped: their names, file types and folders. It asks first, naming them. Your own categories, General and Torrents stay as they are, and downloads already moved to General stay there.</p>
+<p><a id="category-file-types"></a></p>
+<h2 id="which-file-types-go-to-a-category">Which file types go to a category</h2>
+<p><strong>Automatically put in &quot;…&quot; category the following file types</strong> lists the file extensions that go to the chosen category, separated by spaces. A built-in category whose list you never changed gains the types a new version adds; one you edited stays as it is.</p>
+<p><a id="category-folder"></a></p>
+<h2 id="change-where-a-categorys-downloads-are-saved">Change where a category&#39;s downloads are saved</h2>
+<p><strong>Default download directory for &quot;…&quot; category</strong> is the category&#39;s folder. Type a path, or click <strong>Browse</strong> to choose one. Downloads already in the list stay where they are; new ones go to the new folder.</p>
+<p><img src="images/help/saveto-folder.webp" width="430" height="53" loading="lazy" alt="Options, Save to: the category&#39;s folder and its Browse button">
+<em>Type the folder or click Browse.</em></p>
+<p><a id="general-folder"></a></p>
+<h2 id="keep-every-categorys-folder-inside-one-folder">Keep every category&#39;s folder inside one folder</h2>
+<p>General&#39;s folder holds the folder of every category that has no folder of its own. Change General&#39;s folder, and those categories move inside it, each in a folder of its own name. For example, with General&#39;s folder set to <code>D:\Downloads</code>, videos go to <code>D:\Downloads\Video</code>, music to <code>D:\Downloads\Music</code> and archives to <code>D:\Downloads\Compressed</code>; a category of your own without a folder goes to <code>D:\Downloads\&lt;its name&gt;</code>.</p>
+<ol>
+<li>Choose <strong>General</strong> under <strong>Category</strong>.</li>
+<li>Type the folder under <strong>Default download directory for &quot;General&quot; category</strong>, or click <strong>Browse</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>A category with a folder of its own keeps it: one you typed for it here, or one you picked for its downloads in <strong>Download File Info</strong> with <strong>Remember this path for &quot;…&quot; category</strong> ticked (<a href="#change-folder-on-last">below</a>). Choose each category to see its folder, and type the one you want where it isn&#39;t inside General&#39;s. The steps, and when MDM makes the folders: <a href="guide-change-download-folder.html#one-parent-folder">Keep every category&#39;s folder inside one folder</a>.</p>
+<p>This is not <strong>Save every download in &quot;General&quot; category&#39;s folder</strong> (<a href="#one-folder">below</a>), which puts every download straight into General&#39;s folder, with no folder per category.</p>
+<p><a id="change-folder-on-last"></a></p>
+<h2 id="remember-the-last-folder-i-chose">Remember the last folder I chose</h2>
+<p><strong>Change folder for &quot;…&quot; category on last selected</strong>: when you pick another folder in <strong>Download File Info</strong>, it becomes the category&#39;s folder from then on. On by default. It sets the first state of <strong>Remember this path for &quot;…&quot; category</strong> in that window, where you can still untick it for one download. Starting a download in the folder the category has already changes nothing: a category that follows General&#39;s folder goes on following it.</p>
+<p><a id="one-folder"></a></p>
+<h2 id="save-every-download-in-one-folder">Save every download in one folder</h2>
+<p><strong>Save every download in &quot;General&quot; category&#39;s folder</strong> sends every new download to General&#39;s folder, whatever its category: from the browser, <strong>Add URL</strong>, <strong>Batch download</strong>, Link grabber, queues, the command line, videos and torrents alike. Off by default. The categories still sort the list. For example, a video and a ZIP both go to <code>D:\Downloads</code>, with no <code>Video</code> or <code>Compressed</code> folder inside it. To keep a folder per category inside General&#39;s instead, leave this off (<a href="#general-folder">above</a>).</p>
+<ol>
+<li>Choose <strong>General</strong> under <strong>Category</strong>.</li>
+<li>Set its folder under <strong>Default download directory</strong>.</li>
+<li>Tick <strong>Save every download in &quot;General&quot; category&#39;s folder</strong> and click <strong>OK</strong>.</li>
+</ol>
+<p>Meanwhile another category&#39;s <strong>Default download directory</strong> box shows General&#39;s folder, greyed, and its <strong>Browse</strong> is greyed: only General&#39;s folder can change. Each category keeps its own folder for when it is off again. A single download can still go elsewhere: change its folder in the window that starts it (<strong>Remember this path</strong> then changes General&#39;s folder). Downloads already in the list stay where they are.</p>
+<p><img src="images/help/saveto-one-folder.webp" width="430" height="45" loading="lazy" alt="Options, Save to: Save every download in General&#39;s folder">
+<em>One folder for every download, whatever its category.</em></p>
+<p><a id="creation-date"></a></p>
+<h2 id="keep-the-servers-date-on-finished-files">Keep the server&#39;s date on finished files</h2>
+<p><strong>Set file creation date as provided by the server</strong> gives finished files the date the server reports for them, not the date you downloaded them. Off by default. Tick it to sort a folder by when files were published.</p>
+<p><a id="mark-of-the-web"></a></p>
+<h2 id="mark-downloads-as-coming-from-the-internet">Mark downloads as coming from the internet</h2>
+<p><strong>Mark downloaded files as coming from the internet</strong> is on by default. Every file MDM downloads (from the browser, a link you add, a video, a gallery, a torrent, and the files extracted from an archive) carries the mark a browser&#39;s downloads carry:</p>
+<ul>
+<li>On Windows, the Mark of the Web: SmartScreen checks a program before it first runs, and Office opens a document in Protected View.</li>
+<li>On a Mac, the quarantine attribute Gatekeeper checks.</li>
+<li>On Linux, where the file came from, which file managers show.</li>
+</ul>
+<p>Unticked, no download is marked. On Windows, MDM also follows the Group Policy <strong>Do not preserve zone information in file attachments</strong>, as browsers do: when it is on (for the computer or for you), no download is marked, whatever this box says. Keep it on unless another tool of yours needs unmarked files.</p>
+<p><a id="temporary-directory"></a></p>
+<h2 id="temporary-directory-not-used">Temporary directory (not used)</h2>
+<p><strong>Temporary directory</strong> says <strong>Not used: file parts are written next to the file</strong>. MDM writes every connection straight into the final file (a part file next to it), so there is no temporary folder to set and nothing to put together when a download finishes. A download needs room only on the drive it is saved to.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-downloads.html">Options: Downloads →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

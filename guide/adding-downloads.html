@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adding downloads: MazeDownloadManager</title>
+<meta name="description" content="There are several ways to give MDM something to download. Most of them end in the same window, Download File Info, where you choose where the file">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/adding-downloads.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Adding downloads">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/adding-downloads.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Adding downloads</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#add-url">Add URL</a></li><li><a href="#ftp-and-ftps">FTP and FTPS</a></li><li><a href="#google-drive-links">Google Drive links</a></li><li><a href="#wetransfer-links">WeTransfer links</a></li><li><a href="#download-file-info">Download File Info</a></li><li><a href="#download-later">Download Later</a></li><li><a href="#from-the-clipboard">From the clipboard</a></li><li><a href="#drag-and-drop">Drag and drop</a></li><li><a href="#batch-download-many-numbered-files">Batch download: many numbered files</a></li><li><a href="#a-list-of-links">A list of links</a></li><li><a href="#when-the-address-is-already-in-the-list">When the address is already in the list</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>There are several ways to give MDM something to download. Most of them end in the same window, <strong>Download File Info</strong>, where you choose where the file goes.</p>
+<h2 id="add-url">Add URL</h2>
+<ol>
+<li>Copy the file&#39;s address (in a browser: right-click the link → <strong>Copy link</strong>).</li>
+<li>Click <strong>Add URL</strong> on the toolbar, choose <strong>Tasks → Add new download</strong>, or press <strong>Ctrl+N</strong>.</li>
+<li><strong>Enter new address to download</strong> opens. If the clipboard holds a web address, it is already filled in. The arrow at the end of <strong>Address</strong> lists the last 20 addresses you entered; pick one to use it again. Right-click the box for <strong>Cut</strong>, <strong>Copy</strong>, <strong>Paste</strong>, <strong>Delete</strong> and <strong>Select all</strong>.</li>
+<li>If the server needs a user name and password, tick <strong>Use authorization</strong> and type them. On a phone, if a file returns HTTP 401, tap the shield on its failed row. <strong>Sign in</strong> shows the server, asks for the user name and password, and <strong>Retry</strong> resumes the same download.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>MDM takes <code>http://</code>, <code>https://</code>, <code>ftp://</code>, <code>ftps://</code>, <code>ftpes://</code> and <code>magnet:</code> addresses. Anything else gets <strong>Invalid address</strong>.</p>
+<p>A <code>thunder://</code>, <code>flashget://</code> or <code>qqdl://</code> link is one of those addresses wrapped in base64, as download pages made for Thunder (Xunlei), FlashGet and QQ&#39;s downloader write them. MDM unwraps it and downloads from the address inside, here, from the clipboard and in <strong>Link grabber</strong>; the download is listed under that address. A link that wraps anything else, or that can&#39;t be read, gets <strong>Invalid address</strong> too.</p>
+<p><img src="images/help/add-url.webp" width="560" height="140" loading="lazy" alt="Enter new address to download, with the Address box, Use authorization and OK">
+<em>The numbers are the steps above: 3 the address, 4 a login if the server needs one, 5 OK.</em></p>
+<p><strong>Add the page&#39;s files instead of the page</strong>, under the sign-in, is for a web page that links to files (<code>https://example.com/downloads/</code>): MDM reads the page and opens <strong>Link grabber</strong> with the files it links to, all ticked, so you pick the ones you want before any becomes a download. A page without files, or an address that isn&#39;t a web page, is added as any address is, and a message says so. MDM keeps the box as you left it. See <a href="link-grabber.html#where-links-come-from">Link grabber</a>.</p>
+<p>If the address is a video&#39;s page (YouTube, Vimeo, TikTok and others), the video window opens instead. See <a href="video.html">Video downloads</a>. A magnet link opens <strong>Add torrent</strong>; see <a href="torrents.html">Torrents</a>.</p>
+<h2 id="ftp-and-ftps">FTP and FTPS</h2>
+<p>FTP downloads work like web downloads: several connections at once, pause and resume, and the
+same progress window.</p>
+<ul>
+<li><code>ftp://</code> — plain FTP.</li>
+<li><code>ftpes://</code> — FTP secured with TLS from the start of the session (explicit FTPS, <code>AUTH TLS</code>, usually port 21). Use it when the server says it supports TLS.</li>
+<li><code>ftps://</code> — implicit FTPS, port 990 unless the address gives another.</li>
+</ul>
+<p>The server&#39;s certificate is checked against Windows&#39; (or the system&#39;s) trusted certificates, as
+for <code>https://</code>, and against Mozilla&#39;s, the ones Firefox carries, where the system lacks the root
+a server&#39;s certificate comes from (an older Windows that hasn&#39;t fetched it yet). A Linux system without them (a minimal install without the <code>ca-certificates</code>
+package) still downloads over plain HTTP and FTP; each secure download then fails at once, saying
+to install that package.</p>
+<p>An <code>https://</code> site whose certificate is refused (expired, self-signed or from an issuer the system doesn&#39;t
+trust, made for another site name) isn&#39;t downloaded from: Download File Info, the progress window
+and the list say which of these it is, as a browser warns about the same site. MDM has no way
+around it.</p>
+<p><strong>Logging in.</strong> Write the login in the address (<code>ftp://user:password@server/folder/file.iso</code>),
+tick <strong>Use authorization</strong>, or save it in <strong>Options → Sites Logins</strong>. Without one, MDM logs in as
+<code>anonymous</code>. The path is relative to the folder the login starts in; to start from the server&#39;s
+root, write <code>%2F</code> after the server (<code>ftp://server/%2Fpub/file.iso</code>).</p>
+<p><strong>Resuming.</strong> MDM keeps the file&#39;s size and modification time. If either has changed when you
+resume, it says the file changed on the server instead of mixing two versions
+(<strong>Options → Downloads → Ignore file modification time changes</strong> skips the time check). The
+password is not written to the resume file next to the download: MDM gives it again when it
+resumes.</p>
+<p><strong>Connections.</strong> Passive mode is used by default. <strong>Options → Proxy / Socks → Use FTP in PASV
+mode</strong> switches it off for servers that only take active connections. FTP goes through a SOCKS
+proxy set in <strong>Options → Proxy / Socks</strong> (passive then, always; <code>ftps://</code> can&#39;t go through one
+yet), and connects to the server directly when the proxy is an HTTP one.</p>
+<p>Browsers no longer download <code>ftp://</code> links themselves. Right-click one and choose <strong>Download with
+MazeDownloadManager</strong>, or copy it and use <strong>Add URL</strong>.</p>
+<h2 id="google-drive-links">Google Drive links</h2>
+<p>Paste a Google Drive link as it is, the one <strong>Share → Copy link</strong> gives:</p>
+<ul>
+<li><code>https://drive.google.com/file/d/…/view?usp=sharing</code>, with or without <code>/view</code>;</li>
+<li><code>https://drive.google.com/uc?id=…&amp;export=download</code> and <code>https://drive.google.com/open?id=…</code>;</li>
+<li><code>https://docs.google.com/document/d/…/edit</code> (and Sheets, Slides, Drawings).</li>
+</ul>
+<p>MDM downloads the file itself, as it was uploaded (a video comes in its own format, not the
+player&#39;s copy), with its real name and size, over several connections, and it can resume. For a
+large file, Drive shows a page that says it <strong>can&#39;t scan this file for viruses</strong>; MDM goes past
+it as <strong>Download anyway</strong> does.</p>
+<p><strong>Google Docs, Sheets and Slides</strong> come as Word (<code>.docx</code>), Excel (<code>.xlsx</code>) and PowerPoint
+(<code>.pptx</code>) files, and Drawings as <code>.png</code>. These files are made when they are asked for, so their
+size is unknown until they arrive and they can&#39;t be resumed: a cut-off download starts again.</p>
+<p><strong>Files that aren&#39;t shared with everyone.</strong> Right-click the link in the browser and choose
+<strong>Download with MazeDownloadManager</strong>, or use Drive&#39;s own <strong>Download</strong> button: the extension
+passes your browser&#39;s Google sign-in with the download. MDM never asks for or keeps your
+password. Without a sign-in, MDM says the file <strong>needs you to sign in</strong>.</p>
+<p><strong>When Drive won&#39;t give a file.</strong> Drive limits how often a file can be downloaded: after many
+downloads in a day it answers &quot;too many users have viewed or downloaded this file recently&quot;.
+MDM shows Drive&#39;s own words and writes nothing. Try again later (it can take up to a day), or
+sign in to Google in your browser and download from there, which often gets past the limit. MDM
+doesn&#39;t try to get around it. A file whose owner turned off downloading, or that your account
+can&#39;t open, gets <strong>no access</strong>.</p>
+<p><strong>The video button over a Drive video</strong> downloads the original file, not one of the player&#39;s
+smaller copies.</p>
+<p><strong>Folders:</strong> paste a shared folder&#39;s link (<code>https://drive.google.com/drive/folders/…</code>) in <strong>Add
+URL</strong>, or right-click it in the browser and choose <strong>Download with MazeDownloadManager</strong>, and
+Link grabber lists its files and its subfolders&#39; to download into the same folders. See
+<a href="link-grabber.html#google-drive-folders">Google Drive folders</a>.</p>
+<h2 id="wetransfer-links">WeTransfer links</h2>
+<p>A WeTransfer transfer downloads through MDM whichever way it comes:</p>
+<ul>
+<li>click <strong>Download</strong> on the transfer&#39;s page in the browser, with the add-on on;</li>
+<li>or paste the transfer&#39;s link in <strong>Add URL</strong>: its page (<code>https://wetransfer.com/downloads/…</code>,
+or its preview, <code>https://wetransfer.com/previews/…</code>) or its short link (<code>https://we.tl/t-…</code>).</li>
+</ul>
+<p>MDM asks WeTransfer&#39;s API for the file&#39;s address and downloads it over several
+connections; a download stopped and started again later goes on from where it was, MDM getting a
+fresh address by itself when the old one expired. A transfer of several files comes as the one
+ZIP WeTransfer makes of them, or, with a single file picked on the page, as that file.</p>
+<p>A transfer that expired or that its sender deleted says <strong>this WeTransfer link has expired or was
+deleted</strong>: ask the sender for a new one. An end-to-end encrypted transfer can only be opened by
+the browser, so the add-on leaves it there.</p>
+<h2 id="download-file-info">Download File Info</h2>
+<p>MDM asks the server for the file&#39;s name and size, and shows them in <strong>Download File Info</strong>. Drag its edges to make it larger: <strong>URL</strong>, <strong>Save to</strong>, <strong>File name</strong> and <strong>Description</strong> widen with it, the buttons stay at its bottom, and the next one opens at the size you left it (each display scale keeps its own size; a window never opens larger than the screen). Hold the pointer over <strong>Save to</strong> or <strong>File name</strong> to see the whole path.</p>
+<ul>
+<li><strong>URL</strong> — the address.</li>
+<li><strong>Category</strong> — chosen from the file&#39;s type (Compressed, Documents, Music, Programs, Video or General). Each category has its own folder. <strong>+</strong> beside it makes a new category.</li>
+<li><strong>Save to</strong> and <strong>File name</strong> — the folder and the file&#39;s name, each in a box of its own. Type another folder or name, or a whole path in <strong>File name</strong> (it goes to the two boxes when you leave it), pick one of the last 20 folders you saved to from the arrow at the end of <strong>Save to</strong>, or choose the folder and the file name in the system&#39;s Save dialog with <strong>...</strong> (a name typed there without an extension keeps the download&#39;s). If you choose a file that is already there and answer <strong>Yes</strong> when the dialog asks whether to replace it, the download replaces it once it is complete; until then the old file stays as it was, so it is kept if the download fails or you cancel it. A name of a file that is already there that you type in <strong>File name</strong> itself is asked about as you press <strong>Start Download</strong> or <strong>Download Later</strong>: <strong>Add the duplicate with a numbered file name</strong> takes the next free name, such as <code>name (1).zip</code>; <strong>Add the duplicate and overwrite the existing file</strong> replaces it once the download is complete, as above; <strong>Cancel</strong> goes back to the dialog. A name MDM gave that is taken by the time the download starts is numbered without asking.</li>
+<li><strong>Remember this path for &quot;…&quot; category</strong> — tick it to make the folder you typed the category&#39;s folder from now on. With <strong>Save every download in &quot;General&quot; category&#39;s folder</strong> ticked in <strong>Options → Save to</strong>, every download starts in General&#39;s folder, and this box names General: the folder you typed becomes the one for every download.</li>
+<li><strong>Free</strong> — under the file&#39;s size, the free space in the folder in <strong>Save to</strong>, as the download counts it when it starts. It follows the folder as you change it, and turns red when the file won&#39;t fit there with the room MDM keeps free beyond it (128 MB); <strong>Start Download</strong> then says so and leaves the dialog open, so you can choose another folder, or use <strong>Download Later</strong> and start it once there is room.</li>
+<li><strong>Description</strong> — a note of your own. It shows in the list&#39;s <strong>Description</strong> column and Find can search it.</li>
+<li><strong>Server</strong> — where the server is: its country&#39;s flag and name, and how long a round trip to it takes. See <a href="connections-and-speed.html#where-the-server-is">Where the server is</a>. It stays blank when the browser handed the download over with its name and size, since MDM didn&#39;t need to ask the server.</li>
+</ul>
+<p><img src="images/help/download-file-info.webp" width="570" height="291" loading="lazy" alt="Download File Info for a ZIP file: its address, the Compressed category, the folder it goes to, its size, and the Download Later, Start Download and Cancel buttons">
+<em>1 the category, 2 where the file goes, 3 start now, 4 or put it in a queue.</em></p>
+<p>Then choose:</p>
+<ul>
+<li><strong>Start Download</strong> (or <strong>Enter</strong>) — download now. The progress window opens.</li>
+<li><strong>Download Later</strong> — add it to a queue without starting. See below.</li>
+<li><strong>Cancel</strong> (or <strong>Esc</strong>) — add nothing.</li>
+</ul>
+<p>By default MDM starts downloading while this window is open, so no time is lost while you decide. <strong>Cancel</strong> drops what it fetched. You can turn this off in <strong>Options → Downloads → Start downloading immediately while displaying &quot;Download File Info&quot; dialog</strong>.</p>
+<p>If the folder doesn&#39;t exist yet, MDM asks <strong>Do you want to create it?</strong> before it starts.</p>
+<h3 id="only-some-files-from-inside-a-zip">Only some files from inside a ZIP</h3>
+<p>For a <code>.zip</code> on a web server, <strong>Preview</strong> (under the file&#39;s size) lists what is inside, so you can download only the files you need instead of the whole archive: two files out of a 20 GB archive take two small downloads.</p>
+<p>As the window opens, MDM asks the server for the archive&#39;s last bytes, where a ZIP keeps its list of files. Only a server that sends parts of a file can give files one by one, so <strong>Preview</strong> works only there; elsewhere it stays grey, and its tooltip says why (<strong>the server can&#39;t send parts of the ZIP...</strong>). The whole archive still downloads as usual.</p>
+<p><strong>Preview</strong> opens <strong>Zip preview</strong>: every file in the archive with its <strong>File Name</strong> (its path inside the ZIP), <strong>Packed</strong> (its size inside the ZIP), <strong>Size</strong> and <strong>Modified</strong>. Tick the ones you want (<strong>Select all</strong> ticks every one) and click <strong>OK</strong>. The number of files picked shows under <strong>Preview</strong>; hover over it to see where they go. Then <strong>Start Download</strong> or <strong>Download Later</strong> adds them as one download, in place of the archive:</p>
+<p><img src="images/help/zip-preview.webp" width="546" height="470" loading="lazy" alt="Zip preview listing the files inside a ZIP on its server, with their file name, packed size, size and date, the first three ticked, and OK and Cancel buttons">
+<em>1 tick every file at once, 2 download the files ticked.</em></p>
+<ul>
+<li>They go into a folder named after the archive, in the folder <strong>Save to</strong> shows (<code>Downloads\Compressed\photos\</code> for <code>photos.zip</code>), each keeping its path from inside the ZIP (<code>photos\2025\beach.jpg</code>). A file of the same name already there is kept, and the new one numbered.</li>
+<li>MDM fetches only each file&#39;s own bytes, unpacks it, and checks it against the checksum (CRC-32) and size the archive gives for it. A file that doesn&#39;t match is not kept, and the download says so.</li>
+<li>A stopped download goes on with the files not fetched yet; one stopped part-way is fetched again.</li>
+<li><strong>Delete</strong> with <strong>Also delete the files from disk</strong> leaves the folder and its files, as for an image gallery.</li>
+</ul>
+<p>Some files can&#39;t be taken out on their own and aren&#39;t listed (the window counts them under the list): encrypted files, files packed with a method other than the two most ZIPs use (stored and Deflate), links, and names that would put a file outside its folder (<code>../</code>, a drive letter, an absolute path). A ZIP split over several files, or one whose list of files doesn&#39;t add up (files over each other, a list larger than MDM reads from a server), can&#39;t be previewed. For any of these, download the whole archive.</p>
+<p>Each link opens a <strong>Download File Info</strong> of its own, so several can be open side by side, to compare their sizes before you choose. Each new one opens a little below and beside the one before and comes to the front; from the second on, its title carries its number: <strong>Download File Info (2)</strong>, <strong>(3)</strong> and so on. <strong>Esc</strong> closes only the window you&#39;re in. Up to six are open at once: more links handed over together (a browser passing on several downloads) wait, and open one by one as you close windows; <strong>Cancel</strong> asks whether to cancel the ones still waiting. The same link handed over again brings its open window to the front. If you quit MDM with some still open, their downloads go to the <strong>Main download queue</strong>, as with <strong>Download Later</strong>.</p>
+<h2 id="download-later">Download Later</h2>
+<p><strong>Download Later</strong> puts the download in a queue instead of starting it. By default MDM asks which one: pick the queue under <strong>Add to queue</strong>, and tick <strong>Start the queue now</strong> if you want it to run straight away. <strong>Cancel</strong> leaves the download in the list, in no queue.</p>
+<p>To skip that question and always use the <strong>Main download queue</strong>, turn off <strong>Options → Downloads → Show queue selection panel on pressing &quot;Download Later&quot; button</strong>.</p>
+<p>More about queues in <a href="queues-and-scheduler.html">Queues and the Scheduler</a>.</p>
+<h2 id="from-the-clipboard">From the clipboard</h2>
+<p>With <strong>Options → General → Offer to download links copied to the clipboard</strong> ticked (it is, unless you turned it off), when you copy a link to a file type in <strong>Options → File types</strong> (ZIP, EXE, MP4, PDF and many more), <strong>Download File Info</strong> opens with it filled in, ready for <strong>Start Download</strong>. Links to other pages are left alone. With <strong>Options → Downloads → Show start download dialog</strong> off, the download starts at once instead. Only links copied while MDM runs are taken, never one that was already there, and never a link already in the download list, finished or not: copying it again (to share it, say) brings nothing up. To download it again, paste it into <strong>Add URL</strong>: <strong>Options → Downloads → If a duplicate download link is added</strong> decides what happens, as for any duplicate.</p>
+<p>Copied several links at once, a list or a whole forum post? Choose <strong>Tasks → Add batch download from clipboard</strong> (<strong>Ctrl+B</strong>, also in the tray icon&#39;s menu). MDM reads the clipboard then, and only then, and finds every download link in the text: <code>http</code>, <code>https</code>, <code>ftp</code> and magnet links, one per line or among other words, in Markdown (<code>name</code>) or between <code>&lt;</code> and <code>&gt;</code>. Each one is listed once in <strong>Link grabber</strong>, ticked and sorted into packages: pick a folder for each package, then <strong>Start</strong> or <strong>Add to queue</strong>. Downloads added together end with one <strong>Downloads complete</strong> summary. Magnet links are added as torrents with all their files once their files are known. <code>thunder://</code>, <code>flashget://</code> and <code>qqdl://</code> links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as <code>https://example.com/show/ep01.mp4</code>, opens Link grabber&#39;s <strong>Batch download</strong> tab instead (below). Choose the queue they go to under the list. If the clipboard holds no text, or no link, MDM says so.</p>
+<h2 id="drag-and-drop">Drag and drop</h2>
+<ol>
+<li>Choose <strong>Tasks → Show drop target</strong>. A small box with the MDM icon appears and stays on top of other windows.</li>
+<li>Drag a link from your browser onto it. MDM adds it as if you had used <strong>Add URL</strong>.</li>
+</ol>
+<p>You can also drop magnet links, <code>.torrent</code> files and internet shortcuts on it: Windows&#39; <code>.url</code> files and a Linux desktop&#39;s links (<code>.desktop</code> files of the Link type). A shortcut that points to a file on your computer or a script is not followed; MDM says why. Drag the box to move it, and double-click it to bring the main window back. Right-click it for <strong>Show MazeDownloadManager</strong>, <strong>Add new download</strong> and <strong>Hide drop target</strong>.</p>
+<h2 id="batch-download-many-numbered-files">Batch download: many numbered files</h2>
+<p>For files whose names differ only by a number or a letter, such as <code>photo001.jpg</code> to <code>photo150.jpg</code>:</p>
+<ol>
+<li>Choose <strong>Tasks → Add batch download</strong>: Link grabber opens on its <strong>Batch download</strong> tab. Copied one address with a number in its file name, such as <code>https://example.com/show/ep01.mp4</code>? <strong>Tasks → Add batch download from clipboard</strong> (<strong>Ctrl+B</strong>) puts the asterisk where the number was, sets <strong>From</strong> and <strong>Wildcard size</strong> from it (<code>ep*.mp4</code>, from 1, size 2) and waits in <strong>To</strong> for the last number.</li>
+<li>In <strong>Address</strong>, write the address with one asterisk where the number or letter changes: <code>https://example.com/photo*.jpg</code>.</li>
+<li>Under <strong>Replace asterisk to</strong>, choose <strong>Numbers</strong> or <strong>Letters</strong>, then <strong>From</strong> and <strong>To</strong>.</li>
+<li>For numbers, set <strong>Wildcard size</strong> to the number of digits. With 3, the files are <code>photo001.jpg</code>, <code>photo002.jpg</code> and so on.</li>
+<li>If the server needs a login, tick <strong>Use authorization</strong>.</li>
+<li>Check <strong>First file</strong>, <strong>Second file</strong> and <strong>Last file</strong>.</li>
+<li>Left empty, <strong>Save to</strong> puts each file in its category&#39;s folder (<strong>Options → Save to</strong>), or in General&#39;s folder when every download goes to one folder there. To put every file of the batch in one folder, type it there or choose it with <strong>...</strong>.</li>
+<li>Choose the queue under the tabs, then click <strong>Add to queue</strong> (or <strong>Start</strong> to start that queue now). <strong>Add to list</strong> puts the addresses in the <strong>Links</strong> tab instead, to have them looked up and tick the ones you want (<a href="link-grabber.html#batch-download-in-the-same-window">Batch download, in the same window</a>).</li>
+</ol>
+<p>The queue row shows while <strong>Options → Downloads → Show queue selection panel on closing batch download dialogs</strong> is on (the default); turned off, the downloads go to the <strong>Main download queue</strong>. On a phone, Batch download keeps its own page and asks which queue after <strong>OK</strong>, as before.</p>
+<p><img src="images/help/batch.webp" width="640" height="544" loading="lazy" alt="Batch download: an address with an asterisk, what replaces it, the first, second and last file, and the folder they go to">
+<em>One asterisk in the address, then numbers or letters from–to.</em></p>
+<h2 id="a-list-of-links">A list of links</h2>
+<p>To add every link in a text file:</p>
+<ol>
+<li>Choose <strong>Tasks → Import → From text file</strong>.</li>
+<li>Pick the file. Import reads UTF-8 lists and recognizes UTF-16 lists by their byte-order mark. <strong>Link grabber</strong> lists every web address MDM found in it, in packages. While MDM reads a long file, the strip under the list of downloads says <strong>Reading</strong> and the file&#39;s name; you can go on using MDM meanwhile. Import reads files of up to 64 MB, far more than any list of links holds: a larger file (a video, an archive, a backup picked by mistake) is refused with a message.</li>
+<li>Untick the addresses you don&#39;t want (<strong>Check all</strong> and <strong>Uncheck all</strong> help), then click <strong>Add to queue</strong>.</li>
+</ol>
+<p><img src="images/help/link-grabber.webp" width="640" height="544" loading="lazy" alt="Link grabber listing the links of a page in packages, with their names, sizes and whether they are online">
+<em>Link grabber: untick what you don&#39;t want, then Add to queue.</em></p>
+<p>The downloads join the <strong>Main download queue</strong>, ready to start (<strong>Start</strong> starts it too). <strong>Tasks → Import → From IDM export file</strong> reads an <code>.ef2</code> file, with each download&#39;s referrer and cookies, and the file name a list gives it in a <code>filename:</code> line. <strong>Tasks → Import → From clipboard</strong> reads links or <code>.ef2</code> blocks straight from the clipboard into <strong>Link grabber</strong>, without saving a file first.</p>
+<p><strong>Tasks → Link grabber...</strong> opens the same window empty: paste text with links in it (<strong>Ctrl+V</strong>). See <a href="link-grabber.html">Link grabber and archives</a> for the packages, the archive password and extracting archives when they are downloaded.</p>
+<p>To save your own list, use <strong>Tasks → Export → To text file</strong> (one address per line), <strong>To IDM export file</strong>, or <strong>To clipboard</strong> (copies every download address, one per line).</p>
+<h2 id="when-the-address-is-already-in-the-list">When the address is already in the list</h2>
+<p>By default MDM asks what to do when you add an address it already has. When a browser captures two different file names from the same download address, MDM adds each file separately. Capturing the same name again follows your duplicate setting, even if you renamed its local copy. You can choose a fixed answer in <strong>Options → Downloads → If a duplicate download link is added</strong>:</p>
+<ul>
+<li><strong>Show a dialog and ask what to do.</strong></li>
+<li><strong>Add the duplicate with a numbered file name</strong></li>
+<li><strong>Add the duplicate and overwrite the existing file</strong></li>
+<li><strong>If existing file is complete, show download complete dialog; otherwise resume it.</strong></li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="browser-integration.html">Send browser downloads to MDM →</a></li>
+<li><a href="connections-and-speed.html">Watch a download in the progress window →</a></li>
+<li><a href="queues-and-scheduler.html">Queue downloads for later →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

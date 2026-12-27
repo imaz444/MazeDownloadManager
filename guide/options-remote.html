@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Remote: MazeDownloadManager</title>
+<meta name="description" content="The Remote page of Options lets your phone or another computer at home control MDM over the local network, pairs those devices, sends downloads to other MDMs, and answers programs made for aria2.">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-remote.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Remote">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-remote.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Remote</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#control-mdm-from-my-phone">Control MDM from my phone</a></li><li><a href="#which-address-and-port-it-listens-on">Which address and port it listens on</a></li><li><a href="#pair-a-phone-or-remove-a-paired-one">Pair a phone, or remove a paired one</a></li><li><a href="#send-downloads-to-another-computer-or-a-phone">Send downloads to another computer or a phone</a></li><li><a href="#use-mdm-as-an-aria2-rpc-server-ariang">Use MDM as an aria2 RPC server (AriaNg)</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Remote</strong> page of <strong>Options</strong> lets your phone or another computer at home control MDM over the local network, pairs those devices, sends downloads to other MDMs, and answers programs made for aria2. Open <strong>Downloads → Options</strong> and click the <strong>Remote</strong> tab (the last on the first row). Nothing listens on the network until you turn it on.</p>
+<p><img src="images/help/options-remote-page.webp" width="430" height="531" loading="lazy" alt="Options on its Remote page: the remote control&#39;s switch, where it listens, its status, the paired devices, Send to devices and aria2 RPC">
+<em>Remote: phones and computers on your network, and programs made for aria2.</em></p>
+<p><a id="remote-control"></a></p>
+<h2 id="control-mdm-from-my-phone">Control MDM from my phone</h2>
+<p><strong>Phone</strong> in the main window&#39;s toolbar does all of this step by step. The same by hand:</p>
+<p><strong>Let phones and computers on the local network control MDM</strong> is off by default. Ticked, and after <strong>OK</strong>, a phone&#39;s or another computer&#39;s browser on your network opens MDM&#39;s page to add links, magnets and torrents, and to watch, pause and remove downloads.</p>
+<ol>
+<li>Tick <strong>Let phones and computers on the local network control MDM</strong> and click <strong>OK</strong>.</li>
+<li>Open <strong>Options → Remote</strong> again: <strong>Status</strong> says <strong>On. On the phone, open this address:</strong> and the address.</li>
+<li>Click <strong>Pair a device...</strong> and scan its code with the phone&#39;s camera, or open the address and type the code.</li>
+</ol>
+<p>The first time, the phone&#39;s browser warns about MDM&#39;s own certificate: its fingerprint is the one under <strong>Status</strong> (<strong>Certificate (SHA-256)</strong>). Only paired devices see or change anything. The whole walk-through is in <a href="remote-control.html">Control MDM from your phone</a>.</p>
+<p><img src="images/help/remote-on.webp" width="430" height="109" loading="lazy" alt="Options, Remote: Let phones and computers on the local network control MDM, Listen on and Port">
+<em>Tick it, click OK, then pair your phone.</em></p>
+<p><a id="listen-on"></a></p>
+<h2 id="which-address-and-port-it-listens-on">Which address and port it listens on</h2>
+<ul>
+<li><strong>Listen on</strong>: <strong>Every local network address</strong> (the default) listens on each private address of the computer (<code>192.168.x.x</code>, <code>10.x.x.x</code>, <code>172.16–31.x.x</code>, and IPv6&#39;s <code>fd…</code>), and follows them when you join another network. <strong>This computer only (127.0.0.1)</strong> listens on this computer alone. Or pick one address of one adapter, such as Tailscale&#39;s.</li>
+<li><strong>Port</strong>: <code>8463</code> unless you change it (1024 to 65535). <strong>Port … is used by another program: choose another.</strong> under <strong>Status</strong> says when it is taken.</li>
+</ul>
+<p><strong>Status</strong> also says <strong>Off: nothing on the network can reach MDM.</strong>, <strong>No local network now: it starts when the computer joins one.</strong>, or why it couldn&#39;t start. Changes apply when you click <strong>OK</strong>. Don&#39;t make MDM reachable from the internet (a router&#39;s port forwarding); to reach it while away, use a VPN to your home network. See <a href="remote-control.html#where-it-listens">Where it listens</a>.</p>
+<p><a id="paired-devices"></a></p>
+<h2 id="pair-a-phone-or-remove-a-paired-one">Pair a phone, or remove a paired one</h2>
+<p><strong>Paired devices</strong> lists each <strong>Device</strong>, when it was <strong>Paired</strong> and when it was <strong>Last seen</strong>.</p>
+<ul>
+<li><strong>Pair a device...</strong> shows a QR code, the address and a code; a code works once, for ten minutes, and <strong>New code</strong> makes another. The window says <strong>Done</strong> when the device paired.</li>
+<li><strong>Remove</strong> unpairs the selected device at once: it is refused from its next request on, without waiting for <strong>OK</strong>.</li>
+</ul>
+<p>Lost your phone? Remove it here. To stop every device at once, untick the box at the top.</p>
+<p><a id="send-to-devices"></a></p>
+<h2 id="send-downloads-to-another-computer-or-a-phone">Send downloads to another computer or a phone</h2>
+<p><strong>Send to devices...</strong> pairs this MDM with other MDMs on your network, a phone&#39;s or another computer&#39;s, so you can hand them a download (right-click a download → <strong>Send to</strong>):</p>
+<ol>
+<li>On the other device, turn on its remote control and click <strong>Pair a device...</strong>: it shows a code.</li>
+<li>Here, click <strong>Send to devices...</strong>. The MDMs on this network are listed under <strong>Found on this network</strong>: click one, or type its <strong>Address</strong>.</li>
+<li>Type the <strong>Code</strong> it shows and click <strong>Pair</strong>.</li>
+</ol>
+<p><strong>Devices this MDM sends to</strong> lists them; <strong>Remove</strong> forgets the selected one. See <a href="remote-control.html#send-downloads-to-a-phone-or-another-computer">Send downloads to a phone or another computer</a>.</p>
+<p><img src="images/help/remote-send-to.webp" width="418" height="476" loading="lazy" alt="Send to devices: the devices this MDM sends to, those found on the network, and the address and code to pair with one">
+<em>Send to devices: pair with another MDM to hand it downloads.</em></p>
+<p><a id="aria2-rpc"></a></p>
+<h2 id="use-mdm-as-an-aria2-rpc-server-ariang">Use MDM as an aria2 RPC server (AriaNg)</h2>
+<p><strong>aria2 RPC...</strong> lets programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts, NAS tools) send their downloads to MDM. Beside the button, what it does now: <strong>Off: no program can send downloads this way.</strong> or <strong>On at</strong> its address.</p>
+<ul>
+<li><strong>Answer aria2 RPC calls</strong>: off by default.</li>
+<li><strong>Port</strong>: 6800 by default, aria2&#39;s own. If aria2 itself runs on this computer, choose another.</li>
+<li><strong>Also from the local network (Remote&#39;s Listen on)</strong>: off, only programs on this computer can call it; on, also devices on your network, on the addresses <strong>Listen on</strong> gives.</li>
+<li><strong>Let web pages use it (AriaNg in a browser tab)</strong>: off, a web page of another site can&#39;t call it. Tick it to use AriaNg in a browser tab.</li>
+<li><strong>Secret</strong>: the RPC secret token every call carries. MDM makes a long random one; <strong>Copy secret</strong> copies it, <strong>New secret</strong> makes another, or type your own (at least 16 characters, no spaces).</li>
+<li><strong>Address</strong>: what to give programs, such as <code>http://127.0.0.1:6800/jsonrpc</code>.</li>
+</ul>
+<p>See <a href="aria2-rpc.html">Use MDM as an aria2 RPC server</a>.</p>
+<p><img src="images/options-aria2.webp" width="420" height="437" loading="lazy" alt="aria2 RPC: Answer aria2 RPC calls, its port, the local network and web pages, its secret and its address">
+<em>aria2 RPC: the address and secret programs made for aria2 use.</em></p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options.html#export-and-import-settings">Export and import settings</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

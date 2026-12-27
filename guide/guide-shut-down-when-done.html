@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I make MDM shut down the computer when downloads finish?: MazeDownloadManager</title>
+<meta name="description" content="Put the downloads in a queue, open the Scheduler, and on the queue's Schedule tab tick Turn off computer when done, then choose Shut down, Sleep or Hibernate and click Apply. When the queue is done,">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-shut-down-when-done.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I make MDM shut down the computer when downloads finish?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-shut-down-when-done.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I make MDM shut down the computer when downloads finish?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#turn-the-computer-off-after-a-queue">Turn the computer off after a queue</a></li><li><a href="#turn-the-computer-off-after-one-download">Turn the computer off after one download</a></li><li><a href="#close-mdm-when-everything-is-done">Close MDM when everything is done</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Put the downloads in a queue, open the <strong>Scheduler</strong>, and on the queue&#39;s <strong>Schedule</strong> tab tick <strong>Turn off computer when done</strong>, then choose <strong>Shut down</strong>, <strong>Sleep</strong> or <strong>Hibernate</strong> and click <strong>Apply</strong>. When the queue is done, MDM counts down 30 seconds (with <strong>Cancel</strong>) and turns the computer off. To only close MDM, tick <strong>Exit MazeDownloadManager when done</strong> instead, or <strong>Exit MDM when all downloads finish</strong> in <strong>Options → Downloads</strong>.</p>
+<h2 id="turn-the-computer-off-after-a-queue">Turn the computer off after a queue</h2>
+<ol>
+<li>Put the downloads in a queue: in <strong>Download File Info</strong> click <strong>Download Later</strong>, or right-click downloads in the list and choose <strong>Add to queue</strong>. The <strong>Main download queue</strong> is the usual one.</li>
+<li>Open the <strong>Scheduler</strong>: <strong>Scheduler</strong> on the toolbar, or <strong>Downloads → Scheduler</strong>.</li>
+<li>Select the queue on the left, and stay on its <strong>Schedule</strong> tab.</li>
+<li>Tick <strong>Turn off computer when done</strong>, and choose <strong>Shut down</strong>, <strong>Sleep</strong> or <strong>Hibernate</strong>.</li>
+<li>Tick <strong>Force processes to terminate</strong> if programs that ask to save their work would otherwise hold Windows up.</li>
+<li>Click <strong>Apply</strong>, then <strong>Start now</strong> to start the queue (or let its start time start it).</li>
+</ol>
+<p><img src="images/help/howto-shutdown-queue.webp" width="651" height="535" loading="lazy" alt="The Scheduler with Turn off computer when done ringed">
+<em>On the queue&#39;s Schedule tab: Turn off computer when done, and how.</em></p>
+<p>MDM waits until no download is running or finishing any more, the ones outside the queue too, so nothing is cut off halfway. Then it shows a 30-second countdown: <strong>Cancel</strong> stops it, <strong>Turn off now</strong> goes ahead at once.</p>
+<h2 id="turn-the-computer-off-after-one-download">Turn the computer off after one download</h2>
+<p>When <strong>Show download complete dialog</strong> is off in <strong>Options → Downloads</strong>, a download&#39;s progress window has an <strong>Options on completion</strong> tab with <strong>Turn off computer when done</strong> and <strong>Exit MazeDownloadManager when done</strong> for that download alone.</p>
+<h2 id="close-mdm-when-everything-is-done">Close MDM when everything is done</h2>
+<ul>
+<li>For one queue: <strong>Exit MazeDownloadManager when done</strong>, on the queue&#39;s <strong>Schedule</strong> tab.</li>
+<li>For every download: tick <strong>Exit MDM when all downloads finish</strong> in <strong>Options → Downloads</strong>. Once nothing is downloading, waiting in a running queue or waiting for a queue&#39;s start time, MDM counts down 10 seconds (<strong>Exit now</strong> or <strong>Cancel</strong>) and exits. Torrents that are only sharing don&#39;t keep it open.</li>
+</ul>
+<p><img src="images/help/howto-exit-when-done.webp" width="430" height="531" loading="lazy" alt="Options, Downloads, with Exit MDM when all downloads finish ringed">
+<em>Exit MDM when all downloads finish: for every download, not only a queue&#39;s.</em></p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-download-overnight.html">Download overnight: a queue with a start time →</a></li>
+<li><a href="queues-and-scheduler.html#schedule-when-the-queue-is-done">Queues and the Scheduler →</a></li>
+<li><a href="guide-one-download-at-a-time.html">How do I download one file at a time? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

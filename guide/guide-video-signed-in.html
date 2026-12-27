@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I download a video that needs me signed in?: MazeDownloadManager</title>
+<meta name="description" content="Use the Download video button over the video in your browser: it passes that page's sign-in on, with nothing to set up. For an address you paste into MDM, open Options → Sites Logins, set Cookies for">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-video-signed-in.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I download a video that needs me signed in?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-video-signed-in.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I download a video that needs me signed in?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#the-easy-way-the-button-over-the-video">The easy way: the button over the video</a></li><li><a href="#for-a-pasted-address-or-a-playlist">For a pasted address or a playlist</a></li><li><a href="#with-a-cookie-file">With a cookie file</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Use the <strong>Download video</strong> button over the video in your browser: it passes that page&#39;s sign-in on, with nothing to set up. For an address you paste into MDM, open <strong>Options → Sites Logins</strong>, set <strong>Cookies for video sites</strong> to <strong>From browser:</strong> and choose the browser you are signed in with (Firefox works best on Windows), or to <strong>From a file:</strong> with a cookie file you exported.</p>
+<h2 id="the-easy-way-the-button-over-the-video">The easy way: the button over the video</h2>
+<ol>
+<li>Sign in to the site in your browser, and open the video&#39;s page.</li>
+<li>Point at the video and click <strong>Download video</strong> on MDM&#39;s button above it.</li>
+</ol>
+<p>The button sends the page&#39;s cookies, from the window and profile you are in, for the look-up and the download. A private window&#39;s video uses that private window&#39;s sign-in only.</p>
+<h2 id="for-a-pasted-address-or-a-playlist">For a pasted address or a playlist</h2>
+<ol>
+<li>Sign in to the site in your browser.</li>
+<li>In MDM, open <strong>Downloads → Options</strong> and go to the <strong>Sites Logins</strong> page.</li>
+<li>Under <strong>Cookies for video sites</strong>, choose <strong>From browser:</strong> and pick your browser.</li>
+<li>Leave <strong>Profile (optional):</strong> empty to use the profile you used last, or type a profile&#39;s name (<code>Profile 1</code>), or choose its folder with <strong>...</strong>.</li>
+<li>Click <strong>OK</strong>, and look the video up again.</li>
+</ol>
+<p><img src="images/help/howto-video-cookies.webp" width="430" height="531" loading="lazy" alt="Options, Sites Logins, with Cookies for video sites ringed">
+<em>From browser: yt-dlp reads that browser&#39;s cookies on this computer.</em></p>
+<p>Which browser:</p>
+<ul>
+<li><strong>Firefox</strong> works on every system. If you signed in only moments ago with Firefox open, close it once so it writes the sign-in to its files.</li>
+<li><strong>Chrome, Edge and Brave on Windows</strong> lock their cookies to themselves, and yt-dlp can&#39;t read them. MDM says so: choose Firefox, or use the button over the video, which works with any browser.</li>
+<li>On Linux, the system&#39;s keyring must be unlocked for Chrome-family browsers.</li>
+</ul>
+<p>A spare account is safer: make a second profile in your browser, sign in to the site there with a spare account, and put that profile in <strong>Profile (optional):</strong>. A site may limit an account it sees used by a program.</p>
+<h2 id="with-a-cookie-file">With a cookie file</h2>
+<p>When no browser on this computer is signed in, or yt-dlp can&#39;t read it:</p>
+<ol>
+<li>Export your cookies with a browser add-on that saves a <code>cookies.txt</code> file (the Netscape format) or a JSON list.</li>
+<li>In <strong>Options → Sites Logins → Cookies for video sites</strong>, choose <strong>From a file:</strong> and pick the file with <strong>...</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>Each video&#39;s site gets only that site&#39;s cookies from the file. MDM only reads the file; it never changes or uploads it. Cookies never leave your computer: MDM sends them only to the video&#39;s own site, as your browser would.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="video.html#sites-that-want-you-signed-in">Sites that want you signed in, in detail →</a></li>
+<li><a href="guide-youtube-video-fails.html">Why can&#39;t MDM download a YouTube video? →</a></li>
+<li><a href="guide-video-quality-format.html">How do I choose the quality, MKV or only the sound? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

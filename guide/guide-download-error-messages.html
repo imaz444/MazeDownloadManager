@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does a download's error mean? (403 Forbidden, 404, link expired...): MazeDownloadManager</title>
+<meta name="description" content="When a download stops with Error, MDM says why in a few words. Hover over the download's Status in the list to read them; its progress window and File Properties (Alt+Enter) show them too. Below are">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-download-error-messages.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="What does a download's error mean? (403 Forbidden, 404, link expired...)">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-download-error-messages.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>What does a download's error mean? (403 Forbidden, 404, link expired...)</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#the-server-refused-the-file">The server refused the file</a></li><li><a href="#the-server-is-busy-or-down-for-now">The server is busy or down for now</a></li><li><a href="#mdm-cant-reach-the-server">MDM can&#39;t reach the server</a></li><li><a href="#a-problem-on-your-computer">A problem on your computer</a></li><li><a href="#the-file-itself">The file itself</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>When a download stops with <strong>Error</strong>, MDM says why in a few words. Hover over the download&#39;s <strong>Status</strong> in the list to read them; its progress window and <strong>File Properties</strong> (<strong>Alt+Enter</strong>) show them too. Below are the messages you are most likely to see, what each one means and what to do. What MDM fetched before the error stays on disk: once the cause is gone, select the download and click <strong>Resume</strong>, and it goes on from where it stopped.</p>
+<p>For example, a download from a site that hands out links for a few hours stops the next day with <strong>the server answered 403 Forbidden</strong>: its link expired. Right-click it, choose <strong>Refresh download address</strong>, start the download again on the site, and it goes on from where it stopped.</p>
+<h2 id="the-server-refused-the-file">The server refused the file</h2>
+<p>These come back at once: MDM doesn&#39;t try the same address again, since a new try would get the same answer.</p>
+<ul>
+<li><strong>the server answered 403 Forbidden</strong>: the server won&#39;t give this file to this address any more. Most often the link has expired (many sites give links that work for a few hours, or only while you are signed in). Get a fresh link with <strong>Refresh download address</strong>, as <a href="guide-resume-broken-download.html#when-the-link-has-expired">Resume a broken download</a> shows.</li>
+<li><strong>the download link has expired (refresh the download address)</strong>: the same, said plainly. MDM says it when the address it downloads from was one it was sent on to (most download buttons send you on to another address) or a site&#39;s link known to expire, and asking the first address again gave no fresh link. Use <strong>Refresh download address</strong>.</li>
+<li><strong>the server answered 404 Not Found</strong> or <strong>the server answered 410 Gone</strong>: there is no file at this address (any more). The file was moved or deleted, or the link was copied wrong. Open the page you got it from and start the download again there, or use <strong>Refresh download address</strong> to give this download the new link.</li>
+<li><strong>the server answered 401 Unauthorized</strong>: the server wants a user name and password. Type them in <a href="options-sites-logins.html#logins">Options → Sites Logins</a> for that site, or tick <strong>Use authorization</strong> when you add the address (<a href="adding-downloads.html">Adding downloads</a>), then <strong>Resume</strong>.</li>
+<li><strong>the site sent a web page instead of the file (a waiting page, a captcha or a sign-in)</strong>: the link leads to the site&#39;s own page, not the file. Open the link in your browser and finish there; when the real download starts, the browser extension hands it to MDM. See <a href="troubleshooting.html#a-download-says-error">Troubleshooting</a>.</li>
+</ul>
+<h2 id="the-server-is-busy-or-down-for-now">The server is busy or down for now</h2>
+<p>MDM keeps trying these by itself, and the download stays <strong>Downloading</strong> meanwhile:</p>
+<ul>
+<li><strong>the server is busy (503 Service Unavailable); try again later</strong> (or <strong>429 Too Many Requests</strong>): the server turns MDM away for now, often because it lets each visitor download only a few files at once. MDM waits and tries again, and stops only once the server has stayed busy for 5 minutes with none of MDM&#39;s connections to it open. Close other downloads from the same site (in the browser too), then <strong>Resume</strong>.</li>
+<li><strong>the server answered 500 Internal Server Error</strong>, <strong>502 Bad Gateway</strong> or <strong>504 Gateway Timeout</strong>: the site has a problem of its own. MDM tries again for 10 minutes before it stops; try again later.</li>
+</ul>
+<p>To have MDM start a failed download again by itself, a few times, set <strong>Retries when a download fails</strong> in <a href="options-connection.html#retries">Options → Connection</a>.</p>
+<h2 id="mdm-cant-reach-the-server">MDM can&#39;t reach the server</h2>
+<p>The message names the server, never the rest of the address:</p>
+<ul>
+<li><strong>cdn.example.com refused the connection</strong>: nothing at that address takes connections now, or something on your computer or network turned MDM away.</li>
+<li><strong>cdn.example.com could not be found</strong>: the server&#39;s name has no address: check the link for a typo, or look at <strong>Options → Connection → DNS</strong>.</li>
+<li><strong>cdn.example.com did not answer in time</strong>, <strong>the connection to cdn.example.com was reset</strong> or <strong>was lost while receiving data</strong>: the network or the server dropped the connection.</li>
+</ul>
+<p>When web pages open in the browser but MDM can&#39;t connect, a security program, firewall, proxy or VPN is usually in the way: see <a href="troubleshooting.html#cant-connect">MDM can&#39;t connect, but the browser can</a>.</p>
+<h2 id="a-problem-on-your-computer">A problem on your computer</h2>
+<ul>
+<li><strong>the folder D:\Downloads is not available (drive removed or network share offline?)</strong>: the download&#39;s folder is on a drive or network share that isn&#39;t there. Plug the drive back in (or connect the share), then <strong>Resume</strong>; or move the download to another folder: right-click it → <strong>Move/Rename (Ctrl-M)</strong>.</li>
+<li><strong>not enough disk space: 4.20 GB needed, 1.10 GB free</strong>, or <strong>the disk is full</strong>: free some space on that drive, or move the download to another drive, then <strong>Resume</strong>.</li>
+<li><strong>5.20 GB is too big for this FAT32 drive (files up to 4 GB)</strong>: drives formatted as FAT32 (many USB sticks and memory cards) can&#39;t hold a file over 4 GB. Save it on another drive, or one formatted as NTFS or exFAT.</li>
+<li><strong>the path is too long for Windows</strong> or <strong>the file name is too long</strong>: the folder and the name together pass what the system allows, counting the files saved beside it while it downloads. Choose a shorter name or a folder closer to the top of the drive.</li>
+</ul>
+<h2 id="the-file-itself">The file itself</h2>
+<ul>
+<li><strong>the file changed on the server</strong>: the site replaced the file since the download started, so the parts MDM has don&#39;t fit. Right-click → <strong>Redownload</strong> to start again from the beginning.</li>
+<li><strong>the server can&#39;t send parts of the file, so it can&#39;t be resumed</strong>: this server sends a file only whole. See <a href="guide-resume-broken-download.html#when-resuming-isnt-possible">When resuming isn&#39;t possible</a>.</li>
+<li><strong>the file&#39;s SHA-256 checksum doesn&#39;t match (the data is kept; redownload it)</strong>: the file that arrived isn&#39;t the one the checksum you gave describes. Right-click → <strong>Redownload</strong>.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-resume-broken-download.html">Tutorial: resume a broken download →</a></li>
+<li><a href="guide-retry-failed-downloads.html">How do I make MDM retry failed downloads by itself? →</a></li>
+<li><a href="troubleshooting.html">Troubleshooting →</a></li>
+<li><a href="./">Back to the docs index →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Archives: MazeDownloadManager</title>
+<meta name="description" content="The Archives page of Options sets what happens to ZIP, 7Z, RAR, TAR, GZ and XZ archives when their download completes (tested, extracted, moved to the Recycle Bin), which program extracts them, and">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-archives.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Archives">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-archives.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Archives</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#extract-archives-automatically-after-download">Extract archives automatically after download</a></li><li><a href="#delete-the-archive-after-extracting">Delete the archive after extracting</a></li><li><a href="#check-archives-for-damage-when-they-finish">Check archives for damage when they finish</a></li><li><a href="#extract-into-a-folder-or-not">Extract into a folder or not</a></li><li><a href="#7-zip-for-7z-and-rar-archives">7-Zip for 7z and RAR archives</a></li><li><a href="#extract-without-needing-double-the-space">Extract without needing double the space</a></li><li><a href="#passwords-for-encrypted-archives">Passwords for encrypted archives</a></li><li><a href="#link-grabber-look-links-up-when-they-arrive">Link grabber: look links up when they arrive</a></li><li><a href="#link-grabber-hide-web-pages">Link grabber: hide web pages</a></li><li><a href="#clicknload-from-link-sites">Click&#39;n&#39;Load from link sites</a></li><li><a href="#how-deep-link-grabber-reads-a-folder">How deep Link grabber reads a folder</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Archives</strong> page of <strong>Options</strong> sets what happens to ZIP, 7Z, RAR, TAR, GZ and XZ archives when their download completes (tested, extracted, moved to the Recycle Bin), which program extracts them, and how <a href="link-grabber.html">Link grabber</a> looks links up. Open <strong>Downloads → Options</strong> and click the <strong>Archives</strong> tab (the last on the second row).</p>
+<p><img src="images/help/options-archives.webp" width="430" height="531" loading="lazy" alt="Options on its Archives page: extracting archives when they are downloaded, and Link grabber&#39;s look-ups">
+<em>Archives: extract when downloaded, and where the files go.</em></p>
+<p><a id="extract"></a></p>
+<h2 id="extract-archives-automatically-after-download">Extract archives automatically after download</h2>
+<p><strong>Extract archives when their download completes</strong> extracts every archive downloaded, as soon as it (or a split archive&#39;s last volume, such as <code>.part3.rar</code> or <code>.7z.003</code>) is in. Off by default. A file already there is kept: the new one is numbered. A Link grabber package has its own <strong>Extract when done</strong>, which this box doesn&#39;t change.</p>
+<p><img src="images/help/archives-extract.webp" width="430" height="69" loading="lazy" alt="Options, Archives: Extract archives when their download completes, and Then move the archives to the Recycle Bin">
+<em>Tick Extract archives when their download completes.</em></p>
+<p><a id="delete-after-extract"></a></p>
+<h2 id="delete-the-archive-after-extracting">Delete the archive after extracting</h2>
+<p><strong>Then move the archives to the Recycle Bin</strong> (<strong>Then move the archives to the Trash</strong> on macOS and Linux) moves the archive away after a successful extraction only. Off by default. It is also the default of a new Link grabber package&#39;s <strong>Delete archives after extracting</strong>.</p>
+<p><a id="test-archives"></a></p>
+<h2 id="check-archives-for-damage-when-they-finish">Check archives for damage when they finish</h2>
+<p><strong>Test archives when their download completes, up to 4 GB</strong> is on by default. A ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). Change the size in its box. A larger archive isn&#39;t tested by itself, as a test reads the whole file: right-click → <strong>Test archive</strong> tests it. A damaged ZIP&#39;s damaged files are downloaded again; any other damaged archive is offered for <strong>Redownload</strong>. See <a href="link-grabber.html#testing-archives">Testing archives</a>.</p>
+<p><a id="extract-into"></a></p>
+<h2 id="extract-into-a-folder-or-not">Extract into a folder or not</h2>
+<p><strong>What an archive holds goes</strong> decides where extracted files go:</p>
+<ul>
+<li><strong>Into a folder named after it, when it holds several things</strong> (the default): a single file comes out beside the archive, several go into a folder named after it.</li>
+<li><strong>Always into a folder named after it</strong>.</li>
+<li><strong>Straight into the archive&#39;s folder</strong>.</li>
+</ul>
+<p><img src="images/help/archives-into.webp" width="430" height="53" loading="lazy" alt="Options, Archives: What an archive holds goes, and its choice">
+<em>Into a folder named after the archive, or straight beside it.</em></p>
+<p><a id="seven-zip"></a></p>
+<h2 id="7-zip-for-7z-and-rar-archives">7-Zip for 7z and RAR archives</h2>
+<p>The page says whether <strong>7-Zip</strong> was found. ZIP, TAR, GZ and XZ need nothing more; 7z and RAR archives need 7-Zip, unless they are extracted in place with HatchZip. MDM also finds the 7-Zip inside PeaZip and NanaZip&#39;s command line.</p>
+<ul>
+<li><strong>Use another program...</strong> chooses the 7-Zip command line program yourself (<code>7z.exe</code> of a portable copy, or of another archiver). A program that isn&#39;t 7-Zip&#39;s command line is refused, and the page says so.</li>
+<li><strong>Find 7-Zip automatically</strong> goes back to the one MDM finds.</li>
+</ul>
+<p>See <a href="link-grabber.html">Extracting archives</a>.</p>
+<p><a id="hatchzip"></a></p>
+<h2 id="extract-without-needing-double-the-space">Extract without needing double the space</h2>
+<p><strong>Extract in place with HatchZip: only the files need room</strong> removes the archive while its files come out, so only they need room on the drive. Off by default; greyed, with <strong>(hatchzip.dev, not installed)</strong>, when HatchZip isn&#39;t installed. Use it for an archive about as large as the drive&#39;s free space. See <a href="link-grabber.html#in-place-with-hatchzip">In place with HatchZip</a>.</p>
+<p><a id="archive-passwords"></a></p>
+<h2 id="passwords-for-encrypted-archives">Passwords for encrypted archives</h2>
+<p><strong>Archive passwords...</strong> keeps the passwords tried on an encrypted archive before MDM asks you, one per line; the one that fits moves to the top. A package&#39;s own password is never added by itself. They are kept in the system&#39;s keychain and never go into an exported settings file. See <a href="link-grabber.html#archive-passwords">Archive passwords</a>.</p>
+<p><img src="images/help/archives-passwords.webp" width="430" height="53" loading="lazy" alt="Options, Archives: the Archive passwords button">
+<em>Archive passwords...: the passwords tried before MDM asks.</em></p>
+<p><a id="grabber-check"></a></p>
+<h2 id="link-grabber-look-links-up-when-they-arrive">Link grabber: look links up when they arrive</h2>
+<p><strong>Look links up when they arrive (name, size, online)</strong> makes Link grabber ask each server about its file as soon as the link comes in: its name, its size and whether it is online. On by default. Untick it to add links without asking their servers first.</p>
+<p><a id="grabber-hide-pages"></a></p>
+<h2 id="link-grabber-hide-web-pages">Link grabber: hide web pages</h2>
+<p><strong>Hide web pages</strong> is the default of Link grabber&#39;s own box of the same name: on, the links that lead to web pages rather than files are left out of its list.</p>
+<p><a id="clicknload"></a></p>
+<h2 id="clicknload-from-link-sites">Click&#39;n&#39;Load from link sites</h2>
+<p><strong>Accept Click&#39;n&#39;Load from web pages (port 9666)</strong> lets a link site&#39;s Click&#39;n&#39;Load button send its links to MDM&#39;s Link grabber. Off by default. Turn it on for sites that offer Click&#39;n&#39;Load; MDM then listens on this computer only, on port 9666. See <a href="link-grabber.html#clicknload">Click&#39;n&#39;Load</a>.</p>
+<p><img src="images/help/archives-grabber.webp" width="430" height="89" loading="lazy" alt="Options, Archives: Link grabber&#39;s settings, Look links up when they arrive, Hide web pages and Accept Click&#39;n&#39;Load from web pages">
+<em>Link grabber&#39;s look-ups, and Click&#39;n&#39;Load from link sites.</em></p>
+<p><a id="grabber-folders"></a></p>
+<h2 id="how-deep-link-grabber-reads-a-folder">How deep Link grabber reads a folder</h2>
+<p><strong>Folders: 3 levels deep, types:</strong> says how many levels of subfolders Link grabber reads when you give it an FTP folder or a web server&#39;s folder listing (0 to 10; 0 is the folder&#39;s own files), and which file types it keeps from them, written as on the <a href="options-file-types.html">File types</a> page (<code>ISO ZIP R0*</code>); empty keeps every type. See <a href="link-grabber.html#folders">Folders</a>.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-remote.html">Options: Remote →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

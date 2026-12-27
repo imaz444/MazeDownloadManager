@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why doesn't MDM close when I click X?: MazeDownloadManager</title>
+<meta name="description" content="Closing the main window hides MDM in the notification area (the tray, near the clock), so downloads, queues and schedules carry on. To quit, choose Tasks → Exit, or right-click MDM's icon in the">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-close-or-keep-running.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Why doesn't MDM close when I click X?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-close-or-keep-running.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Why doesn't MDM close when I click X?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#quit-mdm">Quit MDM</a></li><li><a href="#make-the-x-button-quit">Make the X button quit</a></li><li><a href="#bring-the-window-back">Bring the window back</a></li><li><a href="#minimize-to-the-taskbar-instead-of-the-tray">Minimize to the taskbar instead of the tray</a></li><li><a href="#hide-only-one-downloads-window">Hide only one download&#39;s window</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Closing the main window hides MDM in the notification area (the tray, near the clock), so downloads, queues and schedules carry on. To quit, choose <strong>Tasks → Exit</strong>, or right-click MDM&#39;s icon in the notification area and choose <strong>Exit</strong>. To make the X button quit MDM, untick <strong>Keep running when closing the window</strong> in <strong>Options → General</strong>.</p>
+<h2 id="quit-mdm">Quit MDM</h2>
+<ul>
+<li><strong>Tasks → Exit</strong> in the main window.</li>
+<li>Or right-click MDM&#39;s icon in the notification area and choose <strong>Exit</strong>. The icon may be behind the <strong>^</strong> of hidden icons.</li>
+<li>On macOS, press <strong>Cmd+Q</strong>.</li>
+</ul>
+<h2 id="make-the-x-button-quit">Make the X button quit</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar). The <strong>General</strong> page opens.</li>
+<li>Untick <strong>Keep running when closing the window</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-close-keep-running.webp" width="430" height="531" loading="lazy" alt="Options, General, with Keep running when closing the window and Minimize to the notification area ringed">
+<em>1 untick to make X quit MDM, 2 untick to minimize to the taskbar instead of the tray.</em></p>
+<p>Closing the window now quits MDM, and its downloads stop. Start them again later and they go on from where they stopped, when the server allows it.</p>
+<h2 id="bring-the-window-back">Bring the window back</h2>
+<ul>
+<li>Double-click MDM&#39;s icon in the notification area (Windows).</li>
+<li>Or click it once: a small panel shows what is downloading, with <strong>Open MazeDownloadManager</strong> at its bottom.</li>
+<li>Or start MDM again from the Start menu.</li>
+</ul>
+<h2 id="minimize-to-the-taskbar-instead-of-the-tray">Minimize to the taskbar instead of the tray</h2>
+<p><strong>Minimize to the notification area</strong>, on by default, makes the Minimize button hide MDM in the notification area too. Untick it in <strong>Options → General</strong> to keep the minimized window on the taskbar.</p>
+<p>When there is no icon for MDM in the notification area at all, the window minimizes to the taskbar instead, so it stays reachable. On Linux desktops without a tray, closing the window quits MDM.</p>
+<h2 id="hide-only-one-downloads-window">Hide only one download&#39;s window</h2>
+<p>A download&#39;s progress window has its own <strong>Hide to the notification area</strong> button, left of Minimize in its title bar. Double-click the download in the list to bring it back.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="getting-started.html#the-tray-icon">The tray icon and mini mode →</a></li>
+<li><a href="guide-start-with-windows.html">How do I stop MDM from starting with Windows? →</a></li>
+<li><a href="guide-shut-down-when-done.html">How do I make MDM shut down the computer when downloads finish? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

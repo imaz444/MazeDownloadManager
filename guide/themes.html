@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Themes: MazeDownloadManager</title>
+<meta name="description" content="A theme changes how MDM looks and keeps everything where it was: the same windows, menus and buttons in the same places, drawn in other colours, shapes and icons. Each theme has a light and a dark">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/themes.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Themes">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/themes.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Themes</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#pick-one">Pick one</a></li><li><a href="#where-theme-files-go">Where theme files go</a></li><li><a href="#base16-and-pywal-colour-schemes">Base16 and pywal colour schemes</a></li><li><a href="#the-file">The file</a></li><li><a href="#make-one">Make one</a></li><li><a href="#share-it">Share it</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>A theme changes how MDM looks and keeps everything where it was: the same windows, menus and
+buttons in the same places, drawn in other colours, shapes and icons. Each theme has a light and
+a dark side.</p>
+<h2 id="pick-one">Pick one</h2>
+<p>Open <strong>View → Theme</strong> and click a theme: the whole window changes at once, nothing to restart.
+<strong>View → Dark Mode support</strong> and <strong>View → Always dark</strong> then choose its light or dark side, as
+for the classic look (<a href="getting-started.html#dark-mode">Dark mode</a>).</p>
+<p>The built-in themes are <strong>Classic</strong> (MDM&#39;s own look, the default), <strong>Native</strong> (your system&#39;s
+accent colour and contrast), <strong>High contrast</strong>, and the style themes <strong>Metro</strong>, <strong>Adwaita</strong>,
+<strong>Breeze</strong>, <strong>Luna</strong>, <strong>Aero</strong>, <strong>Aqua</strong> and <strong>Emerald</strong>, each with its own control shapes and
+icons, and on Windows its own title bar. <a href="getting-started.html#themes">Getting started</a> describes
+each one; the original program&#39;s Themes page shows them
+all, light and dark.</p>
+<h2 id="where-theme-files-go">Where theme files go</h2>
+<p>Theme files you make or download go in MDM&#39;s themes folder. <strong>View → Theme → Open themes folder</strong>
+opens it (and makes it the first time). It is in MDM&#39;s data folder:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows</td>
+<td><code>%APPDATA%\misterdownloadmanager\themes</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.local/share/misterdownloadmanager/themes</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/misterdownloadmanager/themes</code></td>
+</tr>
+<tr>
+<td><a href="portable.html">Portable copy</a></td>
+<td><code>data\themes</code> beside the program</td>
+</tr>
+</tbody></table></div>
+<p>Within two seconds a new file shows in <strong>View → Theme</strong>, under the built-in themes, by the <code>name</code>
+it gives itself. After you edit a file, pick it again in <strong>View → Theme</strong> to see the change.</p>
+<p>A theme can be one file (<code>harbour.toml</code>) or a folder of its own (<code>harbour/theme.toml</code>) when it
+brings icons.</p>
+<p><strong>View → Theme → Add a theme file…</strong> does it for you: pick a file anywhere, and MDM copies it into
+the themes folder and uses it at once. A file that isn&#39;t a theme stays out, and MDM says why.</p>
+<h2 id="base16-and-pywal-colour-schemes">Base16 and pywal colour schemes</h2>
+<p>Colour schemes made for other programs are themes too, with nothing to convert:</p>
+<ul>
+<li><strong>A Base16 scheme</strong>, the <code>.yaml</code> file the
+<a href="https://github.com/tinted-theming/schemes">Base16 and Base24 schemes</a> come in: both the
+classic layout (<code>scheme:</code> and <code>base00</code> to <code>base0F</code> at the top) and the newer one (<code>name:</code> and a
+<code>palette:</code> block). A Base24 scheme reads as its first 16 colours.</li>
+<li><strong>pywal&#39;s <code>colors.json</code></strong>, or any program&#39;s file in pywal&#39;s shape (wallust&#39;s pywal template).</li>
+</ul>
+<p>Add it with <strong>View → Theme → Add a theme file…</strong>, or put it in the themes folder yourself. It
+shows in <strong>View → Theme</strong> under the scheme&#39;s name (<code>name:</code> or <code>scheme:</code>; pywal&#39;s is named after
+the wallpaper).</p>
+<p><strong>pywal itself:</strong> once <code>wal</code> has run, <strong>View → Theme</strong> lists <strong>pywal</strong>, read straight from where
+pywal writes its colours: <code>~/.cache/wal/colors.json</code> (on Windows
+<code>%USERPROFILE%\.cache\wal\colors.json</code>, where winwal and pywal write it; <code>$PYWAL_CACHE_DIR</code> or
+<code>$XDG_CACHE_HOME/wal</code> when you set them). Pick it and MDM follows your wallpaper: each time <code>wal</code>
+writes new colours, MDM takes them within two seconds. It looks only at the file&#39;s date and size,
+every two seconds, and only while pywal is the theme. A copy added with <strong>Add a theme file…</strong>
+keeps the colours it had.</p>
+<p>A scheme changes colours only, on the classic look: every window, button and menu stays where it
+was. A dark scheme makes MDM dark and a light one light, whatever <strong>View → Always dark</strong> says. The
+scheme&#39;s colours go where they mean the same:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>MDM</th>
+<th>Base16</th>
+<th>pywal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The download list, text boxes and menus</td>
+<td><code>base00</code> (the background)</td>
+<td><code>special.background</code></td>
+</tr>
+<tr>
+<td>Windows, dialogs, the toolbar, the menu bar and column headers</td>
+<td><code>base01</code> (the lighter background)</td>
+<td>the background a step toward the foreground</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>base05</code> (the foreground)</td>
+<td><code>special.foreground</code></td>
+</tr>
+<tr>
+<td>Secondary text (sizes, notes)</td>
+<td><code>base04</code></td>
+<td><code>color8</code></td>
+</tr>
+<tr>
+<td>Focus, default buttons, check boxes, links, the selection and the progress bar</td>
+<td><code>base0D</code> (blue)</td>
+<td><code>color4</code></td>
+</tr>
+<tr>
+<td>Errors</td>
+<td><code>base08</code> (red)</td>
+<td><code>color1</code></td>
+</tr>
+<tr>
+<td>Warnings</td>
+<td><code>base0A</code> (yellow)</td>
+<td><code>color3</code></td>
+</tr>
+<tr>
+<td>Success, the meters and a torrent&#39;s pieces</td>
+<td><code>base0B</code> (green)</td>
+<td><code>color2</code></td>
+</tr>
+</tbody></table></div>
+<p>Borders and the hover and pressed shades are mixed from these, as for a theme file&#39;s <code>[seeds]</code>.
+Text stays readable: text and secondary text at 4.5:1 or more against every background they sit
+on (WCAG AA), the accent at 3:1. A scheme short of that has those colours moved a little darker
+(lighter on a dark scheme) until they pass; MDM&#39;s log says which.</p>
+<p>To change more than colours, make a theme file that inherits the scheme by its file name and adds
+what you like:</p>
+<pre><code class="language-toml">name = &quot;Gruvbox, my way&quot;
+inherits = &quot;gruvbox-dark-medium&quot;   # gruvbox-dark-medium.yaml, beside it
+icons = &quot;accent&quot;
+
+[sizes]
+radius = 6
+</code></pre>
+<p><code>inherits = &quot;pywal&quot;</code> works the same way, and follows <code>wal</code> too.</p>
+<h2 id="the-file">The file</h2>
+<p>A theme is one small text file in <a href="https://toml.io/">TOML</a> (or JSON, <code>.json</code>; or a
+<a href="#base16-and-pywal-colour-schemes">colour scheme</a>, <code>.yaml</code>). It names only what it changes;
+everything else comes from the theme it <code>inherits</code>:</p>
+<pre><code class="language-toml">name = &quot;Harbour&quot;
+inherits = &quot;classic&quot;
+icons = &quot;color&quot;
+
+[seeds.light]
+background = &quot;#eef3f6&quot;
+surface = &quot;#ffffff&quot;
+text = &quot;#11202b&quot;
+accent = &quot;#0f6c8c&quot;
+
+[seeds.dark]
+background = &quot;#14212a&quot;
+surface = &quot;#0e171d&quot;
+text = &quot;#e8f0f4&quot;
+accent = &quot;#5cc3e6&quot;
+
+[sizes]
+radius = 6
+
+[controls]
+focus = &quot;ring&quot;
+</code></pre>
+<ul>
+<li><strong><code>name</code></strong> — what <strong>View → Theme</strong> lists; the file&#39;s name when there is none.</li>
+<li><strong><code>inherits</code></strong> — the theme yours starts from: <code>classic</code> (the default when it&#39;s left out), a
+built-in theme&#39;s id (<code>metro</code>, <code>adwaita</code>, <code>breeze</code>, <code>luna</code>, <code>aero</code>, <code>aqua</code>, <code>high-contrast</code>), or
+another theme file in the same folder, by its file name without <code>.toml</code>. A file that inherits
+another can be inherited in turn; a theme can&#39;t inherit itself.</li>
+<li><strong><code>[seeds]</code></strong> — a handful of colours (<code>background</code>, <code>surface</code>, <code>header</code>, <code>text</code>, <code>accent</code>,
+<code>selection</code>, <code>error</code>, <code>warning</code>, <code>success</code>) that MDM spreads over every control.
+<code>[seeds.light]</code> and <code>[seeds.dark]</code> give each side its own.</li>
+<li><strong><code>[colors]</code></strong> — single colour roles (such as <code>window</code>, <code>accent</code> or <code>&quot;segments.done&quot;</code>) on both
+sides; <strong><code>[light]</code></strong> and <strong><code>[dark]</code></strong> on one side only. A colour is <code>#rrggbb</code>, or <code>#rrggbbaa</code>
+with transparency. The roles a file sets win over its seeds.</li>
+<li><strong><code>[sizes]</code></strong> — corner radii, border widths, font sizes and row heights, in pixels.</li>
+<li><strong><code>[controls]</code></strong> — the shape of text boxes, check boxes, buttons, progress bars, scroll bars,
+column headers, the focus mark and the title bar, and the menus&#39; font.</li>
+<li><strong><code>[chrome]</code></strong> — the title bar MDM draws: its buttons&#39; sizes, places and colours, the title&#39;s
+place (<a href="#the-title-bar">below</a>).</li>
+<li><strong><code>icons</code></strong> — <code>color</code>, <code>mono</code> (one colour) or <code>accent</code>.</li>
+<li><strong><code>contrast = &quot;high&quot;</code></strong> — strengthens every edge and text colour on top of the rest.</li>
+</ul>
+<p>Every colour role, size and control style, with what it sets, is listed on the original program&#39;s
+Themes page (read from MDM&#39;s own
+code, so it never drifts). The built-in themes are written the same way:
+<a href="https://github.com/anefzaoui/misterdownloadmanager/tree/main/crates/app/assets/themes">read them on GitHub</a>.</p>
+<p>A key MDM doesn&#39;t know, or a value it can&#39;t read, is skipped and written to MDM&#39;s log (the <code>logs</code>
+folder beside the themes folder), so a file made for a newer MDM still loads. A file that isn&#39;t
+valid TOML or JSON doesn&#39;t load, and the log says why. A file named like a built-in theme
+(<code>metro.toml</code>) is passed over: give yours a name of its own.</p>
+<h3 id="the-title-bar">The title bar</h3>
+<p>A theme whose <code>[controls]</code> names a drawn title bar (<code>caption = &quot;metro&quot;</code>, <code>&quot;luna&quot;</code>, …) can change
+it in <code>[chrome]</code>. It starts from a preset: the one its <code>caption</code> names, or <code>base</code>
+(<code>windows11</code>, <code>metro</code>, <code>adwaita</code>, <code>breeze</code>, <code>luna</code>, <code>aero</code>, <code>aqua</code>). The presets are written the
+same way: <a href="https://github.com/anefzaoui/misterdownloadmanager/tree/main/crates/app/assets/chrome">read them on GitHub</a>.</p>
+<pre><code class="language-toml">[chrome]
+base = &quot;windows11&quot;
+
+[chrome.caption]
+align = &quot;centre&quot;              # start | centre; icon = true | false; bold = true | false
+
+[chrome.buttons]
+width = 46                    # each button&#39;s place, Close&#39;s (close-width), the room after them (end)
+
+[chrome.buttons.close.rest]   # Close at rest on the active window
+face = &quot;mix(caption.close, #ffffff, 0.2)&quot;
+glyph = &quot;#ffffff&quot;
+
+[chrome.buttons.close.inactive.rest]   # …and while the window isn&#39;t the active one
+face = &quot;none&quot;
+</code></pre>
+<ul>
+<li><strong><code>[chrome.caption]</code></strong> — <code>align</code>, <code>icon</code>, <code>bold</code>.</li>
+<li><strong><code>[chrome.buttons]</code></strong> — <code>place</code> (<code>full</code>, <code>hung</code> from the bar&#39;s top, <code>centred</code>), <code>shape</code>, <code>width</code>,
+<code>close-width</code>, <code>end</code>, <code>face-width</code> and <code>face-height</code> (0: the place&#39;s), <code>glyph-width</code>; in points.
+<code>glyph-size</code>: the glyph&#39;s size, a share of its 16 points (read by the <code>aqua</code> gels so far);
+<code>close-glyph-size</code>, <code>minimize-glyph-size</code> and <code>maximize-glyph-size</code> set one button&#39;s own.</li>
+<li><strong>Each state&#39;s colours</strong> — <code>[chrome.buttons.&lt;state&gt;]</code> with <code>face</code> and <code>glyph</code> (and, for the
+<code>aero</code> strip, the <code>luna</code> tiles and the <code>aqua</code> gels, <code>edge</code>, the face&#39;s one-pixel edge; for the
+<code>aero</code> strip, <code>outline</code>, round the glyph), where the state is
+<code>rest</code>, <code>hover</code>, <code>pressed</code> or <code>disabled</code>; <code>inactive.&lt;state&gt;</code> while the window isn&#39;t the active
+one; <code>close.&lt;state&gt;</code> and <code>close.inactive.&lt;state&gt;</code> for Close alone. A colour left out comes from
+the next of these (Close&#39;s own first), then from the button at rest.</li>
+<li><strong>One button&#39;s own colours</strong> — <code>minimize.&lt;state&gt;</code>, <code>maximize.&lt;state&gt;</code> and <code>tray.&lt;state&gt;</code> (MDM&#39;s
+Hide button), each with its <code>inactive.&lt;state&gt;</code>, as Close&#39;s: a colour they set comes first, one
+they leave out from every button&#39;s (above). <code>aqua</code> gives Minimize amber and Maximize green.</li>
+<li><strong>A colour</strong> is <code>#rrggbb</code> or <code>#rrggbbaa</code>, a colour role (<code>caption</code>, <code>caption.close</code>, …), <code>none</code>
+(nothing drawn), or <code>mix(a, b, 0.5)</code>, <code>shade(a, 0.1)</code> (lighter; negative: darker),
+<code>chroma(a, 0.1, 1.2)</code> (lighter and more vivid), <code>fade(a, 0.9)</code> and <code>or(a, b)</code> (<code>a</code>, or <code>b</code>
+where <code>a</code> is transparent: a colour role the theme leaves unset) over them, so the dark side
+follows its own colours.</li>
+<li><strong><code>[chrome.bar]</code></strong> — the bar&#39;s shading, <code>active</code> and <code>inactive</code> (while the window isn&#39;t the
+active one): a list of stops, each <code>[place, colour]</code>, the place from 0 (the bar&#39;s top edge) to 1
+(its bottom edge), in order. Between two stops the colour changes evenly, one colour per row of
+pixels; left out, the bar is its look&#39;s (<code>luna</code> has Windows XP&#39;s rows, <code>aqua</code> Mac OS X&#39;s light
+grey falling to the bar&#39;s colour).</li>
+<li><strong><code>[chrome.frame]</code></strong> — <code>clear-system-border</code>: keeps the buttons inside the one-pixel border
+Windows 11 draws over the window&#39;s edge (for flat buttons that show at rest). <code>width</code>, in
+points, and <code>[chrome.frame.rings]</code>, <code>active</code> and <code>inactive</code>: the frame MDM draws round the window
+where the system leaves it a frame of its own to draw (Windows 7 with its Basic or Classic
+theme), its rings from the outside in (one pixel each, the last one filling the rest). The main
+window gets the whole width on its sides and bottom, and the outer ring alone above its title
+bar; a dialog gets the outer ring alone, all round. A theme without rings gets one pixel of its
+bar&#39;s colour a shade darker (never Windows&#39; own window frame colour, black in Classic). Windows
+10 and 11 draw their own frame, so there only the outer ring is used, by <code>corners.fallback = &quot;paint&quot;</code>.</li>
+<li><strong><code>[chrome.corners]</code></strong> — <code>top</code> and <code>bottom</code>, in points: the window&#39;s corners. Windows 11 rounds
+the window as <code>top</code> says: 0 square, up to 4 slightly, 5 and more fully (its own two sizes). On
+Windows 7 with its Basic or Classic theme, MDM cuts the corners out of the window along the
+curve its title bar is painted with. Where the system can&#39;t round them (Windows 10, Windows 7
+with Aero), <code>fallback</code> says what they become: <code>square</code> (nothing painted outside the window) or
+<code>paint</code> (rounded by MDM, the outside of each top corner in the frame&#39;s outer ring).</li>
+</ul>
+<p>What each system can do with a theme&#39;s frame (the same description everywhere, each system doing
+what it can with it):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Frame</th>
+<th>Corners</th>
+<th>Shadow</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows 11</td>
+<td>the system&#39;s one-pixel border</td>
+<td>rounded by Windows, as <code>top</code> says</td>
+<td>Windows&#39;</td>
+</tr>
+<tr>
+<td>Windows 10, Windows 7 with Aero</td>
+<td>the system&#39;s</td>
+<td><code>fallback</code></td>
+<td>Windows&#39;</td>
+</tr>
+<tr>
+<td>Windows 7 Basic and Classic</td>
+<td>the theme&#39;s rings, drawn by MDM</td>
+<td>cut by MDM</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Linux (the main window)</td>
+<td>the theme&#39;s rings, drawn by MDM</td>
+<td>the top ones rounded by MDM where a compositor runs, else <code>fallback</code></td>
+<td>MDM&#39;s, on X11 with a compositor</td>
+</tr>
+<tr>
+<td>macOS (the main window)</td>
+<td>the theme&#39;s, drawn by MDM</td>
+<td>rounded by macOS (about 10 points): a theme&#39;s can be rounder, not squarer</td>
+<td>macOS&#39;s</td>
+</tr>
+</tbody></table></div>
+<p><strong>On Linux</strong> the main window gets the theme&#39;s title bar and frame too, drawn by MDM inside an
+undecorated window (client-side decorations, on X11 and on Wayland), with any desktop: what MDM
+does depends on what the session offers, never on the desktop&#39;s or the distribution&#39;s name.</p>
+<ul>
+<li>The desktop still moves and sizes the window: drag the bar to move it (its snapping and tiling
+work as for its own windows), drag an edge or a corner to size it, double-click the bar to
+maximize or restore it. A right-click on the bar opens the desktop&#39;s own window menu where it
+has one for such windows (on X11: GNOME, KDE and XFCE, for example), else MDM&#39;s (Restore,
+Minimize, Maximize, Close).</li>
+<li>The frame is MDM&#39;s: <code>width</code> and <code>[chrome.frame.rings]</code> round the window&#39;s sides and bottom, the
+outer ring above the bar (a theme without rings gets its bar&#39;s colour a shade darker).</li>
+<li>Where a compositor runs (always on Wayland; on X11 the one most desktops start), the window is
+transparent around its corners: the top <code>corners</code> are rounded as the theme says, and on X11 the
+window casts a soft shadow that takes no clicks but along the window&#39;s edges, where a drag just
+outside the frame sizes the window, as GTK&#39;s windows do (MDM&#39;s own Wayland windows have none:
+winit doesn&#39;t let MDM leave a margin out of the window&#39;s input there). Without one (some X11 window
+managers, or with compositing turned off) the corners follow <code>corners.fallback</code>, and nothing is
+painted outside the window. Compositing can start or stop while MDM runs. The bottom corners
+stay square: the list and the status bar reach them.</li>
+<li>Maximized or full screen, the window has the bar alone.</li>
+<li>The System look keeps the desktop&#39;s own title bar and frame. So does a session without a window
+manager, and a run with <code>MDM_TEST_NATIVE_FRAME=1</code>.</li>
+<li>Dialogs keep the desktop&#39;s title bar for now.</li>
+<li>Switching between the System look and a drawn one, or compositing starting or stopping, leaves
+the window where it was and as big as it looked: on X11 MDM measures its outline before the
+change and puts it back once the window manager has settled it, since window managers differ in
+what they keep when a frame or a shadow&#39;s margin comes or goes.</li>
+</ul>
+<p><strong>On macOS</strong>, the main window gets the theme&#39;s title bar and
+frame the same way, in place of macOS&#39;s own: macOS&#39;s title and its three coloured buttons are
+hidden, and MDM draws the theme&#39;s bar, buttons and frame across the whole window. The window still
+moves by its bar and resizes from its edges as any Mac window does, and keeps macOS&#39;s shadow; a
+double-click on the bar does what System Settings → Desktop &amp; Dock says for title bars (zoom,
+minimize or nothing), and a right-click opens MDM&#39;s window menu. macOS rounds every window&#39;s
+corners itself (about 10 points), so a theme&#39;s corners can be rounder there but not squarer: a
+square corner, such as Metro&#39;s red Close tile, shows macOS&#39;s rounding. The dialogs keep macOS&#39;s
+title bar for now, and Classic, Native and High contrast keep it everywhere.</p>
+<p>For now the colours are read for the <code>windows11</code>, <code>metro</code>, <code>adwaita</code>, <code>breeze</code>, <code>aero</code>, <code>luna</code> and
+<code>aqua</code> buttons; the other looks&#39; colours are still MDM&#39;s own, and the log says so if a theme sets them.
+On a round button (<code>shape = &quot;circle&quot;</code>, <code>adwaita</code> and <code>breeze</code>) the face is the circle: <code>face = &quot;none&quot;</code> at rest shows only the glyph until the pointer is over it, as KDE&#39;s. In <code>aero</code>, a face
+is shaded toward the theme&#39;s <code>gloss</code> in two halves, as Windows 7&#39;s buttons are; in <code>luna</code>, from
+its top, as Windows XP&#39;s are; in <code>aqua</code>, as Mac OS X&#39;s gel buttons are: a bright top, a darker
+middle, light coming back at the bottom.</p>
+<p><strong>The same pixels on every computer.</strong> MDM composes the <code>windows11</code>, <code>metro</code>, <code>adwaita</code>,
+<code>breeze</code>, <code>aero</code>, <code>luna</code> and <code>aqua</code> title bars itself before the graphics card sees them: every edge on a
+whole pixel, every gradient one colour per row of pixels, every rounded corner and the title&#39;s glow
+a fixed share of each pixel, every glyph and the window&#39;s icon put in pixel for pixel, the round
+buttons&#39; edges shaded by MDM, and every colour, a translucent one such as <code>#ffffff10</code> too, laid
+over the bar by MDM. Direct3D, OpenGL and Mesa&#39;s software renderer each blend and anti-alias in their own
+way, so they could draw such a bar a shade apart; now they draw the same picture (the theme
+matrix checks it: <code>tools/shots/README.md</code>). The other looks follow.</p>
+<h3 id="icons">Icons</h3>
+<p>A theme in a folder of its own (<code>harbour/theme.toml</code>) can bring its icons in <code>icons/16</code> and
+<code>icons/24</code> (and, for PNG pictures, <code>icons/32</code> and <code>icons/48</code>, used on a screen scaled to 150 % and
+more), each named for what it shows (<code>tb-add-url.svg</code>, <code>cat-music.png</code>…). SVG and PNG files keep
+their colours; <code>-symbolic.svg</code> and <code>-symbolic.png</code> ones, as GNOME and KDE name them, take the
+theme&#39;s text colour. An icon the set lacks is drawn as the classic look draws it. The full list of
+names is in <a href="https://github.com/anefzaoui/misterdownloadmanager/blob/main/crates/app/src/themeicons.rs">themeicons.rs</a> (<code>NEEDS</code>).</p>
+<h2 id="make-one">Make one</h2>
+<ol>
+<li><strong>View → Theme → Open themes folder</strong>, and make a new <code>.toml</code> file there (any text editor).</li>
+<li>Start from the example above: change the seeds&#39; colours, then add roles and sizes as you go.</li>
+<li>Pick it in <strong>View → Theme</strong>, and look at both sides: <strong>View → Always dark</strong> on and off. Check
+that text is readable and the focus mark visible in both.</li>
+</ol>
+<p>The original program&#39;s Themes page has a prompt
+you can give an AI assistant, with the format, every key and the rules, to write a theme for you
+from a description.</p>
+<h2 id="share-it">Share it</h2>
+<p>Made something others would like? Open a
+<a href="https://github.com/anefzaoui/misterdownloadmanager/pulls">pull request</a> that adds it to
+<code>crates/app/assets/themes</code>, with:</p>
+<ul>
+<li>the <code>.toml</code> file, and its folder of icons if it has one;</li>
+<li>screenshots of the main window in its light and its dark side;</li>
+<li>a <code>SOURCES.txt</code> beside any icons, saying who drew them and under which licence. Icons must be
+your own or under a licence that lets MDM share them (GPL-3.0), never copied from another
+program.</li>
+</ul>
+<p>Not sure yet? Show it in the
+<a href="https://github.com/anefzaoui/misterdownloadmanager/discussions">discussions</a> first.
+CONTRIBUTING.md explains how pull requests work here.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="getting-started.html">Getting started →</a></li>
+<li><a href="options.html">Options →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

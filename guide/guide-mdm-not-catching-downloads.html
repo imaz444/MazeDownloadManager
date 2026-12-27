@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why doesn't MDM catch my downloads?: MazeDownloadManager</title>
+<meta name="description" content="Usually the browser add-on isn't installed or turned on, the file's type isn't on MDM's list, or the site is on the list MDM leaves to the browser. Click MDM's button on the browser's toolbar: a red">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-mdm-not-catching-downloads.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Why doesn't MDM catch my downloads?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-mdm-not-catching-downloads.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Why doesn't MDM catch my downloads?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#check-these-in-order">Check these, in order</a></li><li><a href="#a-pdf-a-song-or-a-video-opens-in-the-browser">A PDF, a song or a video opens in the browser</a></li><li><a href="#a-download-video-button-is-missing">A Download video button is missing</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Usually the browser add-on isn&#39;t installed or turned on, the file&#39;s type isn&#39;t on MDM&#39;s list, or the site is on the list MDM leaves to the browser. Click MDM&#39;s button on the browser&#39;s toolbar: a red <strong>!</strong> there means the browser can&#39;t reach MDM, and the popup says why. Any link can still go to MDM: right-click it and choose <strong>Download with MazeDownloadManager</strong>.</p>
+<h2 id="check-these-in-order">Check these, in order</h2>
+<ol>
+<li><strong>Is the add-on installed and turned on?</strong> Look for <strong>MazeDownloadManager</strong> on the browser&#39;s extensions page. If it isn&#39;t there, see <a href="guide-catch-browser-downloads.html">Catch downloads from your browser</a>.</li>
+<li><strong>Does its button show a red !?</strong> Then the browser can&#39;t reach MDM. Click the button: the popup says why, and <strong>How to fix it</strong> opens the answer for that reason (<a href="browser-help.html">The browser and MDM aren&#39;t connected</a>).</li>
+<li><strong>Is taking downloads paused?</strong> <strong>II</strong> on the add-on&#39;s button means it is paused, everywhere or on that site. In the popup, turn <strong>Pause on</strong> off, or <strong>Settings → Take downloads from this browser</strong> on.</li>
+<li><strong>Is browser integration on in MDM?</strong> In <strong>Options → General</strong>, <strong>Use advanced browser integration</strong> must be ticked, and your browser ticked under <strong>Capture downloads from the following browsers</strong>.</li>
+<li><strong>Is the file&#39;s type on the list?</strong> MDM takes only the types listed in <strong>Options → File types → Automatically start downloading the following file types</strong>. Add the type (for example <code>EPUB</code>), or put a single <code>*</code> there to take every file that has an extension.</li>
+<li><strong>Is the site left to the browser?</strong> Look in <strong>Options → File types → Don&#39;t start downloading automatically from the following sites</strong>, and on the add-on popup&#39;s <strong>This page</strong> tab (<strong>Never take downloads from</strong>).</li>
+<li><strong>On Windows, was MDM installed with the setup?</strong> A portable copy can&#39;t take downloads from the browser. Run the setup, with <strong>Set up browser integration (Chrome, Edge, Brave, Firefox)</strong> ticked.</li>
+</ol>
+<p><img src="images/help/howto-notcatching-general.webp" width="430" height="531" loading="lazy" alt="Options, General, with Use advanced browser integration and the list of browsers ringed">
+<em>Use advanced browser integration must be ticked, and your browser too.</em></p>
+<p>When none of this helps, the browser keeps the download, so nothing is lost.</p>
+<h2 id="a-pdf-a-song-or-a-video-opens-in-the-browser">A PDF, a song or a video opens in the browser</h2>
+<p>The browser shows these itself. MDM takes them when their type is on the list and <strong>Also take files the browser would open</strong> is ticked in <strong>Options → General → Keys...</strong>. That needs Chrome, Edge, Brave, Opera or Vivaldi version 128 or later, or Firefox. A page with a PDF viewer of its own keeps its file: open the file&#39;s address in a tab of its own.</p>
+<h2 id="a-download-video-button-is-missing">A Download video button is missing</h2>
+<p>The button over videos follows the same switches as the downloads, and it can be hidden for a site: see <a href="guide-hide-video-button.html">How do I hide the Download video button?</a>, which also says how to show it again.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="browser-help.html">The browser and MDM aren&#39;t connected: every reason →</a></li>
+<li><a href="guide-stop-catching-downloads.html">How do I stop MDM from catching downloads from a site? →</a></li>
+<li><a href="browser-integration.html">Browser integration in detail →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torrent settings: MazeDownloadManager</title>
+<meta name="description" content="Torrent settings holds every setting for torrents and magnet links: sharing after a download, what the system opens magnet links and .torrent files with, how MDM reaches other peers, trackers,">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/torrent-settings.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Torrent settings">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/torrent-settings.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Torrent settings</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#stop-seeding-when-a-torrent-finishes">Stop seeding when a torrent finishes</a></li><li><a href="#stop-seeding-at-a-ratio-after-a-time-or-once-others-seed">Stop seeding at a ratio, after a time, or once others seed</a></li><li><a href="#dont-seed-on-mobile-data">Don&#39;t seed on mobile data</a></li><li><a href="#limit-torrent-upload-speed">Limit torrent upload speed</a></li><li><a href="#open-magnet-links-with-mdm">Open magnet links with MDM</a></li><li><a href="#stop-mdm-from-taking-magnet-links">Stop MDM from taking magnet links</a></li><li><a href="#download-torrent-links-as-files">Download .torrent links as files</a></li><li><a href="#let-other-peers-connect-to-mdm">Let other peers connect to MDM</a></li><li><a href="#find-more-peers-utp-dht-and-local-peers">Find more peers: uTP, DHT and local peers</a></li><li><a href="#torrent-protocol-encryption">Torrent protocol encryption</a></li><li><a href="#torrents-through-a-socks5-proxy">Torrents through a SOCKS5 proxy</a></li><li><a href="#stop-the-torrent-engine-when-no-torrent-runs">Stop the torrent engine when no torrent runs</a></li><li><a href="#block-bad-peers-with-a-blocklist">Block bad peers with a blocklist</a></li><li><a href="#add-more-trackers-to-old-torrents">Add more trackers to old torrents</a></li><li><a href="#add-torrents-saved-in-a-folder-automatically">Add torrents saved in a folder automatically</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p><strong>Torrent settings</strong> holds every setting for torrents and magnet links: sharing after a download, what the system opens magnet links and <code>.torrent</code> files with, how MDM reaches other peers, trackers, blocklists and a watched folder. Choose <strong>Tasks → Torrent settings...</strong>, or the arrow next to <strong>Add Torrent</strong> on the toolbar. <strong>OK</strong> saves; <strong>Cancel</strong> throws the changes away. Changes to the network switches apply the next time the torrent engine starts, so when no torrent is running.</p>
+<p><img src="images/help/torrent-settings-window.webp" width="470" height="845" loading="lazy" alt="Torrent settings: sharing, magnet links, peers, trackers and a watched folder">
+<em>Tasks → Torrent settings...</em></p>
+<p><a id="keep-sharing"></a></p>
+<h2 id="stop-seeding-when-a-torrent-finishes">Stop seeding when a torrent finishes</h2>
+<p><strong>Keep sharing torrents after they finish</strong> is on by default, with guard rails, and never without your knowing it: the first time a torrent finishes, MDM asks once, <strong>Yes, keep sharing</strong> or <strong>No, don&#39;t share</strong>, and says what sharing does and where it stops. Your answer sets this box; change it here any time. Unticked, a finished torrent stops, like any download.</p>
+<p>Sharing sends pieces of what you downloaded to other people downloading the same torrent, the way you got them. A finished torrent being shared says <strong>Sharing · stops at 1.00</strong> in the list&#39;s <strong>Status</strong>; <strong>Stop</strong> stops its sharing.</p>
+<p><img src="images/help/torrent-settings-sharing.webp" width="470" height="161" loading="lazy" alt="Torrent settings: Keep sharing torrents after they finish, and where sharing stops">
+<em>Untick Keep sharing torrents after they finish to stop seeding.</em></p>
+<p><a id="share-limits"></a></p>
+<h2 id="stop-seeding-at-a-ratio-after-a-time-or-once-others-seed">Stop seeding at a ratio, after a time, or once others seed</h2>
+<p>Under <strong>Keep sharing torrents after they finish</strong>, three limits stop a finished torrent&#39;s sharing:</p>
+<ul>
+<li><strong>Stop sharing at a share ratio of</strong>: once it has sent that many times what it has (1.00: as much as you downloaded). On at 1.00 by default. On a private tracker that asks for more, raise it or turn it off.</li>
+<li><strong>Stop sharing after sharing for … minutes</strong>: once it has been shared that long, over all its runs. Off by default.</li>
+<li><strong>Stop sharing once other seeds reach</strong>: once that many other seeds (peers that have the whole torrent) share it too, so your copy isn&#39;t needed. Off by default, 2 when turned on. The torrent&#39;s <strong>General</strong> tab shows the count.</li>
+</ul>
+<p>A torrent with its own limits (right-click → <strong>Torrent</strong> → <strong>Share limits...</strong>) follows those instead. A torrent stopped by a limit says so in its event log and isn&#39;t shared again when MDM starts; raise or turn off the limit to share it again. The details are in <a href="torrents.html#torrent-settings">Torrent settings</a>.</p>
+<p><a id="metered"></a></p>
+<h2 id="dont-seed-on-mobile-data">Don&#39;t seed on mobile data</h2>
+<p><strong>Pause sharing on metered connections (mobile data, hotspots)</strong> is on by default. While your connection is metered, finished torrents pause their sharing (<strong>Paused (metered)</strong> in the list), and go on once it isn&#39;t. Windows counts a phone&#39;s hotspot, mobile broadband, and a Wi-Fi or Ethernet you set as metered in its settings; Linux goes by NetworkManager; on Android, anything but Wi-Fi or Ethernet. macOS doesn&#39;t tell MDM, so nothing counts as metered there.</p>
+<p><a id="upload-limit"></a></p>
+<h2 id="limit-torrent-upload-speed">Limit torrent upload speed</h2>
+<ul>
+<li><strong>Limit uploading for all torrents to … KBytes/sec</strong>: off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent&#39;s own upload limit, in its progress window, applies on top of it.</li>
+<li><strong>Use at most half of my upload speed (measured automatically)</strong>: on by default. All your torrents together upload at most half of what your connection can send, so browsing, calls and games keep the rest. MDM measures it for 30 seconds the first time a torrent shares on a network; the line under the box shows the last measure and the cap it gives. When your own limit above is lower, yours applies.</li>
+</ul>
+<p><img src="images/help/torrent-settings-upload.webp" width="470" height="67" loading="lazy" alt="Torrent settings: Limit uploading for all torrents to, and Use at most half of my upload speed">
+<em>Torrents&#39; upload, capped by you or by half your connection.</em></p>
+<p><a id="open-magnets"></a></p>
+<h2 id="open-magnet-links-with-mdm">Open magnet links with MDM</h2>
+<p><strong>Open magnet links and .torrent files with MazeDownloadManager</strong> makes your system open magnet links (from the browser) and <code>.torrent</code> files (from Explorer, Finder or your file manager) with MDM, for your account only. It also decides whether the browser extension hands <code>.torrent</code> downloads and plain clicks on <code>magnet:</code> links to MDM: off, they stay with the browser for your own torrent program, even with <code>TORRENT</code> in <a href="options-file-types.html#file-types">File types</a>. Right-click → <strong>Download with MazeDownloadManager</strong> sends them either way.</p>
+<p>On Windows a program already chosen in <strong>Settings → Apps → Default apps</strong> stays first, because Windows lets only you change that choice: when Windows still opens them with another program, MDM says which and opens its own <strong>Default apps</strong> page, where you set <strong>MAGNET</strong> and <strong>.torrent</strong> to MazeDownloadManager. Firefox can keep a choice of its own for magnet links in <strong>Settings → General → Applications</strong>. Every case is in <a href="torrents.html#torrent-settings">Torrent settings</a>.</p>
+<p><a id="leave-magnets"></a></p>
+<h2 id="stop-mdm-from-taking-magnet-links">Stop MDM from taking magnet links</h2>
+<p><strong>Leave magnet links to another program</strong> is off by default. Tick it when you use another torrent program (qBittorrent, Transmission...) for magnet links:</p>
+<ol>
+<li>Choose <strong>Tasks → Torrent settings...</strong>.</li>
+<li>Tick <strong>Leave magnet links to another program</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/torrent-settings-magnets.webp" width="470" height="109" loading="lazy" alt="Torrent settings: Open magnet links and .torrent files with MazeDownloadManager, Save .torrent links as a normal download, and Leave magnet links to another program">
+<em>Tick Leave magnet links to another program, then OK.</em></p>
+<p>From then on the browser extension leaves plain clicks on <code>magnet:</code> links to the browser, which opens them in your other program, and MDM stops being what your system opens magnet links with (on Windows its magnet registration for your account and its <strong>MAGNET</strong> line in <strong>Default apps</strong> go; on Linux it is taken out of magnet links&#39; apps in your <code>mimeapps.list</code>). <code>.torrent</code> files stay as <strong>Open magnet links and .torrent files with MazeDownloadManager</strong> has them. A magnet link you paste into <strong>Add URL</strong>, or send with right-click → <strong>Download with MazeDownloadManager</strong>, still opens in MDM. Untick it and MDM takes magnet links again.</p>
+<p>On macOS the system can&#39;t take a default app away, only give it to another: MDM no longer makes itself the default for magnet links, and the program you chose keeps them. An all-users install&#39;s registration needs an administrator to change; your other program, chosen in <strong>Default apps</strong>, still comes first.</p>
+<p>To keep <code>.torrent</code> files away from MDM as well, untick <strong>Open magnet links and .torrent files with MazeDownloadManager</strong> too. To stop the browser from handing MDM any download at all, see <a href="options-general.html#advanced-integration">Options: General</a>.</p>
+<p><a id="save-torrent-files"></a></p>
+<h2 id="download-torrent-links-as-files">Download .torrent links as files</h2>
+<p><strong>Save .torrent links as a normal download</strong> is off by default. Ticked, <code>http</code> and <code>https</code> links to <code>.torrent</code> files, from the browser or pasted in <strong>Add URL</strong>, download the <code>.torrent</code> file itself like any other file, following <strong>Download File Info</strong> and the duplicate check, instead of opening <strong>Add torrent</strong>. Magnet links and <code>.torrent</code> files on your computer are not affected.</p>
+<p><a id="incoming"></a></p>
+<h2 id="let-other-peers-connect-to-mdm">Let other peers connect to MDM</h2>
+<ul>
+<li><strong>Accept incoming connections</strong>: on by default. Other peers can connect to MDM, over TCP and over uTP (UDP) on the same port. Off, MDM only connects out: torrents still download, sometimes more slowly.</li>
+<li><strong>Port</strong>: empty by default: MDM picks a port the first time and keeps it, so firewall and router rules keep working; a port typed here is always the one used.</li>
+<li><strong>Map the port on the router (UPnP)</strong>: on by default. MDM asks your router to forward its port.</li>
+<li><strong>Windows Firewall</strong> (Windows): the line under these says whether Windows Firewall lets other peers connect to MDM. <strong>Allow...</strong> adds a rule for MDM&#39;s own program file only, after Windows asks for an administrator&#39;s permission once; <strong>Remove rule</strong> takes it away. Without the rule, torrents still download, but peers that try to reach MDM are blocked.</li>
+</ul>
+<p>See <a href="torrent-security.html#what-reaches-your-computer">What reaches your computer</a>.</p>
+<p><img src="images/help/torrent-settings-network.webp" width="470" height="157" loading="lazy" alt="Torrent settings: Accept incoming connections, its port, uTP and the firewall&#39;s line">
+<em>How other peers reach MDM.</em></p>
+<p><a id="finding-peers"></a></p>
+<h2 id="find-more-peers-utp-dht-and-local-peers">Find more peers: uTP, DHT and local peers</h2>
+<ul>
+<li><strong>Connect over uTP too (UDP)</strong>: on by default. Many peers take only uTP; without it, MDM can&#39;t reach them. Off while <strong>Use the proxy</strong> is on, as a SOCKS5 proxy doesn&#39;t carry UDP.</li>
+<li><strong>Find peers through the DHT</strong>: on by default. Finds peers without trackers, through other peers.</li>
+<li><strong>Find peers on the local network</strong>: on by default. It tells the computers on your network which torrents you have, and finds the ones they share.</li>
+</ul>
+<p><a id="encryption"></a></p>
+<h2 id="torrent-protocol-encryption">Torrent protocol encryption</h2>
+<p><strong>Encryption</strong> is <strong>Prefer encrypted connections</strong> by default: MDM encrypts the connections it makes and talks plainly to a peer that can&#39;t. <strong>Require encrypted connections</strong> leaves out peers that can&#39;t encrypt; <strong>Off (plain connections only)</strong> refuses encrypted ones. It hides what the traffic is from a provider that slows BitTorrent down; it doesn&#39;t hide who you talk to. See <a href="torrents.html#encryption">Encryption</a>.</p>
+<p><a id="proxy"></a></p>
+<h2 id="torrents-through-a-socks5-proxy">Torrents through a SOCKS5 proxy</h2>
+<p><strong>Use the proxy (Options → Proxy / Socks, SOCKS5)</strong> is off by default and greyed until a SOCKS5 proxy is set in <a href="options-proxy.html#manual-proxy">Options: Proxy / Socks</a>. With it, connections to peers and web trackers go through the proxy, and incoming connections, the DHT, local peers, uTP and UDP trackers are off. If the proxy is gone from Options while it is on, torrents don&#39;t start rather than go around it. To hold torrents to a VPN instead, choose its <a href="options-proxy.html#network-adapter">network adapter</a>.</p>
+<p><a id="stop-engine"></a></p>
+<h2 id="stop-the-torrent-engine-when-no-torrent-runs">Stop the torrent engine when no torrent runs</h2>
+<p><strong>Stop the torrent engine when no torrent is running</strong> is on by default: the engine stops a minute after no torrent is running or sharing, and nothing listens for peers. MDM starts it the first time a torrent needs it; if you never use torrents, it never listens.</p>
+<p><a id="blocklist"></a></p>
+<h2 id="block-bad-peers-with-a-blocklist">Block bad peers with a blocklist</h2>
+<p><strong>Block the addresses in this list (P2P or eMule format)</strong> takes the address of a public IP blocklist, in the P2P (PeerGuardian) or eMule <code>.dat</code> format, plain or gzipped. MDM downloads it through your proxy settings, checks it, and fetches it again every 7 days. Peers in it are refused. Changes apply when no torrent is running. <strong>Banned peers...</strong> lists the peers you banned in a torrent&#39;s <strong>Peers</strong> tab, one a line; take a line away to lift its ban. See <a href="torrent-security.html#blocking-addresses">Blocking addresses</a>.</p>
+<p><img src="images/help/torrent-settings-trackers.webp" width="470" height="117" loading="lazy" alt="Torrent settings: the blocklist and the public tracker list">
+<em>A blocklist, and more trackers for public torrents.</em></p>
+<p><a id="public-trackers"></a></p>
+<h2 id="add-more-trackers-to-old-torrents">Add more trackers to old torrents</h2>
+<p><strong>Add the trackers of this public list to public torrents</strong> is off by default. While it is on, every public torrent also asks the trackers of a public tracker list, so it finds peers sooner, above all an old torrent whose own trackers have gone quiet. The list is <a href="https://github.com/ngosang/trackerslist">ngosang/trackerslist</a>&#39;s best trackers unless you type another address in the box. MDM fetches it once a day. A private torrent never gets them, and turning it off doesn&#39;t take away the trackers already added.</p>
+<p><strong>Own trackers...</strong> opens a window for your own trackers, one address a line (<code>http</code>, <code>https</code> or <code>udp</code>), asked by every public torrent you add from then on. Addresses on your computer or local network are refused, and torrents already in your list keep their trackers (right-click → <strong>Add trackers...</strong> for those).</p>
+<p><a id="watch-folder"></a></p>
+<h2 id="add-torrents-saved-in-a-folder-automatically">Add torrents saved in a folder automatically</h2>
+<p><strong>Add the .torrent files saved in this folder</strong> is empty by default. Choose a folder with <strong>...</strong> and MDM looks in it every 5 seconds: each <code>.torrent</code> file saved there opens <strong>Add torrent</strong>, as if you had opened it. With <strong>Add them without asking (every file, to the Torrents folder)</strong> ticked, it is added and started straight away, every file, to your <strong>Torrents</strong> category&#39;s folder. MDM never moves, renames or deletes the files there. Handy for a browser or a script that saves <code>.torrent</code> files.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="torrents.html">Torrents →</a></li>
+<li><a href="torrent-security.html">Torrents and your security →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

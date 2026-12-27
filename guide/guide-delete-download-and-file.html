@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I delete a download and its file?: MazeDownloadManager</title>
+<meta name="description" content="Select the download and press Shift+Delete (or right-click it and choose Remove with files): MDM asks first, with Also delete the file from disk ticked. Click Yes. A finished file goes to the Recycle">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-delete-download-and-file.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I delete a download and its file?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-delete-download-and-file.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I delete a download and its file?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#only-take-it-off-the-list">Only take it off the list</a></li><li><a href="#clear-every-finished-download-from-the-list">Clear every finished download from the list</a></li><li><a href="#remove-downloads-whose-file-is-gone">Remove downloads whose file is gone</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Select the download and press <strong>Shift+Delete</strong> (or right-click it and choose <strong>Remove with files</strong>): MDM asks first, with <strong>Also delete the file from disk</strong> ticked. Click <strong>Yes</strong>. A finished file goes to the Recycle Bin (the Trash on macOS and Linux), so you can still restore it. A plain <strong>Delete</strong> takes the download off the list and keeps the file unless you tick that box.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Select one or more downloads in the list. A download that is running isn&#39;t deleted: stop it first.</li>
+<li>Press <strong>Shift+Delete</strong>, or right-click and choose <strong>Remove with files</strong>.</li>
+<li>In the question, check that <strong>Also delete the file from disk</strong> is ticked, and click <strong>Yes</strong>.</li>
+</ol>
+<p><img src="images/help/howto-delete-file.webp" width="374" height="171" loading="lazy" alt="Confirm deletion of downloads with Also delete the file from disk ringed">
+<em>Ticked, the file goes too; unticked, only the list entry goes.</em></p>
+<p>The question says how many finished files go with the downloads, and whether the Recycle Bin can take them. A drive without a Recycle Bin (a network share, a USB stick on Windows) deletes them for good, and the question says so before anything is deleted.</p>
+<p>To delete files for good every time, without the Recycle Bin, tick <strong>Delete files for good, without the Recycle Bin</strong> in <strong>Options → General</strong>.</p>
+<h2 id="only-take-it-off-the-list">Only take it off the list</h2>
+<p>Press <strong>Delete</strong> (or click <strong>Delete</strong> on the toolbar), leave <strong>Also delete the file from disk</strong> unticked, and click <strong>Yes</strong>. The file stays where it is.</p>
+<p><strong>Don&#39;t show this dialog again</strong> in the question stops MDM from asking: <strong>Delete</strong> then only takes downloads off the list. <strong>Shift+Delete</strong> always asks, as deleting files always does. To be asked again, tick <strong>Confirm before deleting downloads</strong> in <strong>Options → General</strong>.</p>
+<h2 id="clear-every-finished-download-from-the-list">Clear every finished download from the list</h2>
+<p><strong>Delete Completed</strong> on the toolbar (or <strong>Downloads → Delete All Completed</strong>) takes every finished download off the list, with the same question. Their files stay unless you tick the box.</p>
+<h2 id="remove-downloads-whose-file-is-gone">Remove downloads whose file is gone</h2>
+<p>A finished download whose file was moved or deleted outside MDM is greyed in the list, and its tip says <strong>File is missing</strong>. <strong>Delete Missing</strong>, next to <strong>Delete Completed</strong> on the toolbar, takes these off the list after asking. It never deletes a file.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="download-list.html#deleting-downloads">Deleting downloads, in detail →</a></li>
+<li><a href="guide-duplicate-downloads.html">What does MDM do when I download a file I already have? →</a></li>
+<li><a href="guide-find-in-long-list.html">Find a download in a long list →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

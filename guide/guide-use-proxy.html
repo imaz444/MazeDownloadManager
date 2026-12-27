@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I use a proxy or my VPN with MDM?: MazeDownloadManager</title>
+<meta name="description" content="Open Options → Proxy / Socks, choose Manual proxy/socks configuration, and fill in Proxy server address, Port and Type: (HTTP, HTTPS, SOCKS5 or SOCKS4). Test checks it. A VPN app usually needs">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-use-proxy.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I use a proxy or my VPN with MDM?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-use-proxy.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I use a proxy or my VPN with MDM?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#use-your-own-proxy">Use your own proxy</a></li><li><a href="#download-only-through-your-vpn">Download only through your VPN</a></li><li><a href="#torrents-through-the-proxy">Torrents through the proxy</a></li><li><a href="#one-site-through-a-proxy">One site through a proxy</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Options → Proxy / Socks</strong>, choose <strong>Manual proxy/socks configuration</strong>, and fill in <strong>Proxy server address</strong>, <strong>Port</strong> and <strong>Type:</strong> (<strong>HTTP</strong>, <strong>HTTPS</strong>, <strong>SOCKS5</strong> or <strong>SOCKS4</strong>). <strong>Test</strong> checks it. A VPN app usually needs nothing in MDM; to make sure MDM never goes around it, choose the VPN&#39;s adapter in <strong>Network adapter</strong>, which then works as a kill switch.</p>
+<h2 id="use-your-own-proxy">Use your own proxy</h2>
+<ol>
+<li>Open <strong>Downloads → Options</strong> (or <strong>Options</strong> on the toolbar) and go to the <strong>Proxy / Socks</strong> page.</li>
+<li>Choose <strong>Manual proxy/socks configuration</strong>.</li>
+<li>Type the <strong>Proxy server address</strong> (a name, or an IP address such as <code>127.0.0.1</code>) and its <strong>Port</strong>.</li>
+<li>Choose its <strong>Type:</strong>: <strong>HTTP</strong> for the usual web proxy, <strong>HTTPS</strong> for one reached over an encrypted connection, <strong>SOCKS5</strong> or <strong>SOCKS4</strong>.</li>
+<li>If it needs a login, type its user name and password.</li>
+<li>Click <strong>Test</strong>. The line beside it says how long it took and the address the internet sees, or why it failed.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-proxy.webp" width="430" height="531" loading="lazy" alt="Options, Proxy / Socks, with Manual proxy/socks configuration, Test and Network adapter ringed">
+<em>Manual proxy/socks configuration for your own proxy; Network adapter for a VPN.</em></p>
+<p>A SOCKS proxy carries every connection: downloads, FTP, video pages and MDM&#39;s own update check. With <strong>Look up site names through the proxy</strong> ticked (the default), your own DNS never sees which sites you visit.</p>
+<p>Common setups:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you use</th>
+<th>Type</th>
+<th>Address and port</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tor Browser</td>
+<td><strong>SOCKS5</strong></td>
+<td><code>127.0.0.1</code>, <code>9150</code> (the Tor service: <code>9050</code>)</td>
+</tr>
+<tr>
+<td>An SSH tunnel, <code>ssh -D 1080 you@server</code></td>
+<td><strong>SOCKS5</strong></td>
+<td><code>127.0.0.1</code>, <code>1080</code></td>
+</tr>
+<tr>
+<td>Clash, v2rayN and similar programs</td>
+<td><strong>HTTP</strong> or <strong>SOCKS5</strong></td>
+<td>their mixed port, often <code>127.0.0.1</code>, <code>7890</code></td>
+</tr>
+<tr>
+<td>A proxy at work or school</td>
+<td>usually <strong>HTTP</strong></td>
+<td>ask which, or use <strong>Use automatic configuration script</strong></td>
+</tr>
+</tbody></table></div>
+<p>To follow Windows&#39; own proxy settings instead, choose <strong>Use system settings</strong>.</p>
+<h2 id="download-only-through-your-vpn">Download only through your VPN</h2>
+<p>A VPN app carries all the computer&#39;s traffic, so MDM goes through it already. To make sure MDM never goes around it:</p>
+<ol>
+<li>On the <strong>Proxy / Socks</strong> page, open <strong>Network adapter</strong> and choose your VPN&#39;s adapter (<strong>Any (the system chooses)</strong> is the default).</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>Every connection MDM opens then goes out through that adapter, or not at all. When the VPN disconnects, downloads stop with a message saying the adapter is not connected, and start again when it is back: nothing leaves through your normal connection.</p>
+<h2 id="torrents-through-the-proxy">Torrents through the proxy</h2>
+<p>Torrents use a proxy only when it is a <strong>SOCKS5</strong> one and <strong>Use the proxy</strong> is on in <strong>Tasks → Torrent settings...</strong>.</p>
+<h2 id="one-site-through-a-proxy">One site through a proxy</h2>
+<p><strong>Options → Connection → Site rules...</strong> gives a site a proxy of its own, or none, while the others keep the one set here.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="options.html#proxy--socks">Proxy / Socks: every setting →</a></li>
+<li><a href="connections-and-speed.html#site-rules">Site rules →</a></li>
+<li><a href="troubleshooting.html#cant-connect">MDM can&#39;t connect, but the browser can →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

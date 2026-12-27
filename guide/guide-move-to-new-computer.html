@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I move MDM's settings and download list to a new computer?: MazeDownloadManager</title>
+<meta name="description" content="On the old computer, choose Tasks → Export → Download list backup...: one file holds every download, your queues, categories and settings. On the new computer, install MDM and choose Tasks → Import →">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-move-to-new-computer.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I move MDM's settings and download list to a new computer?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-move-to-new-computer.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I move MDM's settings and download list to a new computer?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#move-everything-the-list-and-the-settings">Move everything: the list and the settings</a></li><li><a href="#only-the-settings">Only the settings</a></li><li><a href="#an-unfinished-download-with-what-it-has-so-far">An unfinished download, with what it has so far</a></li><li><a href="#coming-from-another-download-manager">Coming from another download manager</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>On the old computer, choose <strong>Tasks → Export → Download list backup...</strong>: one file holds every download, your queues, categories and settings. On the new computer, install MDM and choose <strong>Tasks → Import → Download list backup...</strong>, and tick <strong>Also import the settings</strong> to bring those too. For the settings alone, <strong>Options → Export / Import...</strong> saves them to a file or copies them as text.</p>
+<h2 id="move-everything-the-list-and-the-settings">Move everything: the list and the settings</h2>
+<ol>
+<li>On the old computer, choose <strong>Tasks → Export → Download list backup...</strong> and save the file (<code>mdm-download-list.json</code>).</li>
+<li>Copy the file to the new computer.</li>
+<li>Install MDM there, start it, and choose <strong>Tasks → Import → Download list backup...</strong>.</li>
+<li>Pick the file. The <strong>Import download list</strong> window says how many downloads it holds and how many it adds.</li>
+<li>To bring your settings too, tick <strong>Also import the settings (you see each change before it is made)</strong>.</li>
+<li>Click <strong>Import</strong>.</li>
+</ol>
+<p>Nothing imported starts by itself: unfinished downloads come in stopped, and queues come with their schedule off. Finished downloads point at their files when the same folder is on the new computer; copy the files there to keep them listed. The file holds the list, not the downloaded files, and never passwords or sign-ins.</p>
+<h2 id="only-the-settings">Only the settings</h2>
+<ol>
+<li>In <strong>Options</strong>, click <strong>Export / Import...</strong> at the bottom of the window.</li>
+<li>Choose <strong>Export to a file...</strong> (or <strong>Copy as text</strong>, to paste in a mail or a chat).</li>
+<li>On the new computer, open the same window and choose <strong>Import from a file...</strong> (or <strong>Paste text</strong>).</li>
+<li>MDM lists every setting the import would change, its value now and the new one. Untick what you want to keep, and click <strong>Apply</strong>.</li>
+</ol>
+<p><img src="images/help/howto-settings-export.webp" width="430" height="531" loading="lazy" alt="Options with the Export / Import... button ringed">
+<em>Export / Import...: your settings in a file, or as text.</em></p>
+<p>Passwords, sign-ins and the download list are never in it.</p>
+<h2 id="an-unfinished-download-with-what-it-has-so-far">An unfinished download, with what it has so far</h2>
+<p>Right-click a stopped download and choose <strong>Export unfinished download...</strong>: one <code>.mdmpart</code> file holds its data so far, its address and its file name. On the other computer, <strong>Tasks → Import → Unfinished download...</strong> goes on from where it stopped.</p>
+<h2 id="coming-from-another-download-manager">Coming from another download manager</h2>
+<p><strong>Tasks → Import → From IDM export file...</strong> reads an <code>.ef2</code> export of your old list, and <strong>From text file...</strong> picks every web address out of a text file.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="download-list.html#backing-up-the-list">Backing up the list →</a></li>
+<li><a href="options.html#export-and-import-settings">Export and import settings, in detail →</a></li>
+<li><a href="guide-usb-stick.html">Carry MDM on a USB stick →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

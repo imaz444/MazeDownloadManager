@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Accounts: MazeDownloadManager</title>
+<meta name="description" content="The Accounts page of Options holds your debrid service accounts: Real-Debrid, AllDebrid, Premiumize, TorBox and Mega-Debrid. A debrid service downloads a file host's link with your own paid account">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-accounts.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Accounts">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-accounts.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Accounts</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#add-a-real-debrid-alldebrid-or-other-debrid-account">Add a Real-Debrid, AllDebrid or other debrid account</a></li><li><a href="#the-accounts-list">The accounts list</a></li><li><a href="#turn-debrid-downloads-off-for-a-while">Turn debrid downloads off for a while</a></li><li><a href="#send-torrents-and-magnets-to-the-debrid-service">Send torrents and magnets to the debrid service</a></li><li><a href="#use-your-own-account-only">Use your own account only</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Accounts</strong> page of <strong>Options</strong> holds your debrid service accounts: Real-Debrid, AllDebrid, Premiumize, TorBox and Mega-Debrid. A debrid service downloads a file host&#39;s link with your own paid account and gives MDM a direct link, without the host&#39;s waits and speed caps. Open <strong>Downloads → Options</strong> and click the <strong>Accounts</strong> tab (on the second row of tabs). The page itself says it: this support is experimental, built from the services&#39; public API documentation and not yet confirmed with real accounts.</p>
+<p><img src="images/help/options-accounts.webp" width="430" height="531" loading="lazy" alt="Options on its Accounts page: debrid service accounts">
+<em>Accounts: your debrid accounts.</em></p>
+<p><a id="add-account"></a></p>
+<h2 id="add-a-real-debrid-alldebrid-or-other-debrid-account">Add a Real-Debrid, AllDebrid or other debrid account</h2>
+<p><strong>Add...</strong> opens the sign-in:</p>
+<ol>
+<li>Choose the <strong>Service</strong>.</li>
+<li>Sign in one of these ways:<ul>
+<li><strong>Sign in in the browser</strong> (Real-Debrid, AllDebrid and TorBox): MDM shows a code (<strong>Copy code</strong> copies it) and <strong>Open the page</strong> opens the service&#39;s page. Type the code there and allow MDM; the window notices on its own.</li>
+<li><strong>User name</strong> and <strong>Password</strong>, then <strong>Sign in</strong> (Mega-Debrid). After a few wrong passwords the service blocks the connection for some minutes.</li>
+<li>Or paste your API token or key, then <strong>Use the token</strong>. <strong>Find my token</strong> opens the service&#39;s page that shows it. Premiumize signs in this way only.</li>
+</ul>
+</li>
+<li>MDM checks the account and shows its name and whether it is premium. <strong>OK</strong> keeps it.</li>
+</ol>
+<p>Every way is explained in <a href="debrid.html#add-your-account">Add your account</a>.</p>
+<p><img src="images/help/accounts-add.webp" width="418" height="330" loading="lazy" alt="Adding a debrid account: the service, Sign in in the browser, and the box for an API token">
+<em>Add...: choose the service, then sign in in the browser or paste a token.</em></p>
+<p><a id="accounts-list"></a></p>
+<h2 id="the-accounts-list">The accounts list</h2>
+<p>The list shows each account&#39;s <strong>Service</strong>, its <strong>Account</strong> name and its <strong>State</strong> (premium, days left; <strong>signed out: sign in again</strong> when its sign-in can&#39;t be read, <strong>in the locked keyring</strong> on Linux when the keyring is locked). The list&#39;s order is the order accounts are asked: a link goes through the first account whose service supports its host. <strong>Up</strong> and <strong>Down</strong> change the order; <strong>Remove</strong> takes the selected account off.</p>
+<p><a id="use-accounts"></a></p>
+<h2 id="turn-debrid-downloads-off-for-a-while">Turn debrid downloads off for a while</h2>
+<p><strong>Download supported file-host links through these accounts</strong> is on by default. Untick it to download every link straight from its host, with your accounts kept for later.</p>
+<p><a id="torrents-to-debrid"></a></p>
+<h2 id="send-torrents-and-magnets-to-the-debrid-service">Send torrents and magnets to the debrid service</h2>
+<p><strong>Send torrents and magnet links to the first account instead of to peers</strong> is off by default. Ticked, a magnet link or a <code>.torrent</code> file goes to the first account in the list whose service takes torrents: the service downloads it on its own servers, then MDM downloads its files from the service over HTTP. Your computer never connects to the torrent&#39;s peers. See <a href="debrid.html#torrents-through-the-service">Torrents through the service</a>.</p>
+<p><img src="images/help/accounts-options.webp" width="430" height="67" loading="lazy" alt="Options, Accounts: Download supported file-host links through these accounts, and Send torrents and magnet links to the first account instead of to peers">
+<em>Use the accounts for file hosts, and for torrents too if you like.</em></p>
+<p><a id="your-account"></a></p>
+<h2 id="use-your-own-account-only">Use your own account only</h2>
+<p>Use only your own account: sharing an account or its links breaks the services&#39; terms and can get it suspended. Downloads the browser already started stay as they are. The sign-ins are kept in the system&#39;s keychain (<a href="debrid.html#where-the-sign-in-is-kept">Where the sign-in is kept</a>) and never go into an exported settings file.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-sounds.html">Options: Sounds →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

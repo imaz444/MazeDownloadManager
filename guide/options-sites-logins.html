@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Sites Logins: MazeDownloadManager</title>
+<meta name="description" content="The Sites Logins page of Options keeps the user names and passwords for sites that ask for them, the cookies videos use when a site wants you signed in, your own yt-dlp settings, and the site">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-sites-logins.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Sites Logins">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-sites-logins.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Sites Logins</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#save-a-password-for-a-site">Save a password for a site</a></li><li><a href="#where-mdm-keeps-the-passwords">Where MDM keeps the passwords</a></li><li><a href="#download-videos-that-need-you-signed-in">Download videos that need you signed in</a></li><li><a href="#use-my-own-yt-dlp-settings">Use my own yt-dlp settings</a></li><li><a href="#sites-whose-certificate-i-trust">Sites whose certificate I trust</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Sites Logins</strong> page of <strong>Options</strong> keeps the user names and passwords for sites that ask for them, the cookies videos use when a site wants you signed in, your own yt-dlp settings, and the site certificates you chose to trust. Open <strong>Downloads → Options</strong> and click the <strong>Sites Logins</strong> tab (on the second row of tabs).</p>
+<p><img src="images/help/options-logins.webp" width="430" height="531" loading="lazy" alt="Options on its Sites Logins page: a list of sites with their user names">
+<em>Sites Logins: a user name and password per site.</em></p>
+<p><a id="logins"></a></p>
+<h2 id="save-a-password-for-a-site">Save a password for a site</h2>
+<p>The list, <strong>User names and passwords for servers/sites</strong>, shows each <strong>Site/path</strong>, its <strong>User</strong> and its <strong>Password</strong> (as stars). MDM uses a site&#39;s login for every download from it.</p>
+<ol>
+<li>Click <strong>New</strong>.</li>
+<li>Type the <strong>Site/path</strong>: the site (<code>files.example.com</code>), with a path if the login is only for part of it (<code>files.example.com/team/</code>).</li>
+<li>Type the <strong>User</strong> and <strong>Password</strong>, and click <strong>OK</strong>.</li>
+</ol>
+<p><strong>Edit</strong> and <strong>Remove</strong> change or delete the selected row. A login typed in <strong>Add URL</strong> (<strong>Use authorization</strong>) takes priority for that one download.</p>
+<p>For <code>huggingface.co</code>, the password is your Hugging Face access token, for gated models and datasets: MDM sends it as a token, to Hugging Face only (the user name can be anything; see <a href="link-grabber.html#models-datasets-and-releases">Models, datasets and releases</a>).</p>
+<p><img src="images/help/logins-new.webp" width="430" height="53" loading="lazy" alt="Options, Sites Logins: the logins list and its New, Edit and Remove buttons">
+<em>New adds a site&#39;s user name and password.</em></p>
+<p><a id="where-passwords-are-kept"></a></p>
+<h2 id="where-mdm-keeps-the-passwords">Where MDM keeps the passwords</h2>
+<p>The passwords (these, the proxy&#39;s, the site rules&#39; and the debrid accounts&#39;) are kept in the system&#39;s keychain: Windows Credential Manager, the keyring on Linux (Secret Service: GNOME Keyring, KeePassXC and others) or the macOS keychain; MDM&#39;s settings keep only a reference. A locked keyring is never unlocked for MDM: without one, they stay in MDM&#39;s settings, sealed for your Windows account on Windows, or readable only by you elsewhere. A line on this page says where they are now. A <a href="portable.html">portable copy</a> keeps them in its own settings. They are never in an <a href="options.html#export-and-import-settings">exported settings file</a>.</p>
+<p><a id="cookies-for-video-sites"></a></p>
+<h2 id="download-videos-that-need-you-signed-in">Download videos that need you signed in</h2>
+<p><strong>Cookies for video sites</strong> is for videos that play only when you&#39;re signed in (YouTube&#39;s &quot;Sign in to confirm you&#39;re not a bot&quot;, a members-only video):</p>
+<ul>
+<li><strong>Off</strong> (the default): yt-dlp gets cookies only from the browser&#39;s extension, when you use the button over a video.</li>
+<li><strong>From browser</strong>: yt-dlp reads the chosen browser&#39;s cookies on this computer (Firefox, Chrome, Edge, Brave, Opera, Vivaldi, Chromium, Whale; Safari on macOS) for every video it looks up or downloads, pasted addresses included. When the extension passed the page&#39;s own cookies, those are used instead. <strong>Profile (optional)</strong>: a profile&#39;s name or its folder (<strong>...</strong> chooses one); empty, the one used last. For a browser built on Chromium that isn&#39;t listed (Helium, Thorium...), choose Chromium and its profile&#39;s folder. Chrome, Edge and Brave lock their cookies on Windows: Firefox works.</li>
+<li><strong>From a file</strong>: yt-dlp gets the cookies of a file you exported from your browser (<code>cookies.txt</code> in the Netscape format, or a JSON export; <strong>...</strong> chooses it), for the same videos as <strong>From browser</strong>. Each video&#39;s site gets only that site&#39;s cookies from it. MDM only reads the file, again for each look-up, and never changes or uploads it; cookies never leave your computer.</li>
+</ul>
+<p>A video from a browser&#39;s private window never reads them, a kept one after a restart included: it has only the cookies its private window gave. See <a href="video.html#sites-that-want-you-signed-in">Sites that want you signed in</a> and <a href="video.html#a-cookie-file">A cookie file</a>.</p>
+<p><img src="images/help/logins-cookies.webp" width="430" height="123" loading="lazy" alt="Options, Sites Logins: Cookies for video sites, Off, From browser with a browser and its profile, or From a file">
+<em>Cookies for video sites: from your browser, or from a file you exported.</em></p>
+<p><a id="ytdlp-config"></a></p>
+<h2 id="use-my-own-yt-dlp-settings">Use my own yt-dlp settings</h2>
+<p><strong>Use my yt-dlp config file</strong> is off by default. Ticked, yt-dlp also reads its own config files (<code>%APPDATA%\yt-dlp\config.txt</code> on Windows, <code>~/.config/yt-dlp/config</code> on Linux and macOS, and the others it looks for, such as <code>yt-dlp.conf</code> in your home folder) for the videos, playlists and look-ups MDM starts, so your subtitle, thumbnail, metadata or SponsorBlock choices apply there too.</p>
+<p>Most of what MDM chooses still wins: the folder and file name, the quality, the proxy and network adapter set in Options. MDM also keeps yt-dlp&#39;s own downloader for HTTP, FTP and HLS (one the file names, aria2c, reports no progress), leaves out a download archive, forced overwrites and marking videos as watched (which would mark every video only looked up), keeps part files (with <code>--no-part</code> the engine&#39;s streams would be downloaded again into a doubled file), and keeps the usual fix-ups. Options there that skip or filter videos (<code>--match-filters</code>, <code>--max-filesize</code>, a strict <code>-f</code>) apply too, and can make a video say it can&#39;t be downloaded. A proxy with a user name set in Options gives way to a <code>--proxy</code> in the file.</p>
+<p><a id="certificates"></a></p>
+<h2 id="sites-whose-certificate-i-trust">Sites whose certificate I trust</h2>
+<p><strong>Certificates...</strong> opens <strong>Allowed certificates</strong>: the sites whose security certificate you chose to trust, each pinned to that certificate&#39;s SHA-256 fingerprint. The list shows the <strong>Site</strong>, the <strong>Reason</strong> it isn&#39;t trusted otherwise (<strong>Expired</strong>, <strong>Not yet valid</strong>, <strong>Not trusted</strong>, <strong>Wrong name</strong>) and the <strong>Certificate (SHA-256)</strong>. <strong>Remove</strong> takes the selected one off; that site&#39;s next download warns again.</p>
+<p>A site gets here when its certificate fails MDM&#39;s checks and you answer <strong>Always for this site</strong> in the <strong>Security Alert</strong> window (<strong>Continue once</strong> trusts it for that one download, <strong>Cancel</strong> stops). Only that exact certificate is trusted: when the site changes it, MDM warns again. Trust a certificate only for a server you know, such as your own NAS; <a href="troubleshooting.html">Troubleshooting</a> says why a site&#39;s certificate can fail.</p>
+<p><img src="images/help/logins-certs.webp" width="458" height="290" loading="lazy" alt="Allowed certificates: the sites whose certificate you chose to trust, with the reason and the certificate&#39;s fingerprint">
+<em>Allowed certificates: Remove makes the site warn again.</em></p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-accounts.html">Options: Accounts →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

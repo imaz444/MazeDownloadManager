@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: File types: MazeDownloadManager</title>
+<meta name="description" content="The File types page of Options decides which downloads the browser hands to MDM, and which it keeps: by the file's type, by the site, by the address and by the size. The same list of types decides">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-file-types.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: File types">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-file-types.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: File types</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#which-file-types-mdm-takes-from-the-browser">Which file types MDM takes from the browser</a></li><li><a href="#keep-a-sites-downloads-in-the-browser">Keep a site&#39;s downloads in the browser</a></li><li><a href="#keep-some-addresses-in-the-browser">Keep some addresses in the browser</a></li><li><a href="#leave-small-files-to-the-browser">Leave small files to the browser</a></li><li><a href="#when-a-download-still-stays-in-the-browser">When a download still stays in the browser</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>File types</strong> page of <strong>Options</strong> decides which downloads the browser hands to MDM, and which it keeps: by the file&#39;s type, by the site, by the address and by the size. The same list of types decides which copied links MDM offers to download (<a href="options-general.html#clipboard">General</a>). Open <strong>Downloads → Options</strong> and click the <strong>File types</strong> tab.</p>
+<p><img src="images/help/options-file-types.webp" width="430" height="531" loading="lazy" alt="Options on its File types page: the file types the browser hands to MDM and the sites it leaves alone">
+<em>File types: what the browser hands over, and the sites left alone.</em></p>
+<p><a id="file-types"></a></p>
+<h2 id="which-file-types-mdm-takes-from-the-browser">Which file types MDM takes from the browser</h2>
+<p><strong>Automatically start downloading the following file types</strong> is the list of file extensions the browser hands over, separated by spaces. <code>*</code> matches any characters, as in <code>R0*</code> (<code>R00</code>, <code>R01</code>...). <strong>Default</strong> puts the original list back.</p>
+<p>The list starts with the usual archives, programs and installers (Windows, macOS and Linux ones: DMG, PKG, DEB, RPM, APPIMAGE, MSIX), music and videos, PDF and Office files, AI models and datasets (GGUF, SAFETENSORS, CKPT, PT, ONNX, PARQUET), 3D and CAD files (GLB, FBX, OBJ, STL, BLEND, STEP), design and camera RAW files, ebooks, disk images and split archives. Pages, scripts, plain text and web images are left out on purpose, so saving a picture or a page stays with the browser. A list you never changed gains the types a new version adds; one you edited stays as it is.</p>
+<p>To make MDM take a type it leaves to the browser:</p>
+<ol>
+<li>Click at the end of the list.</li>
+<li>Type a space and the extension without its dot, such as <code>JSON</code>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>To make MDM take every file that has an extension, put a single <code>*</code> in the box. To leave a type to the browser, delete it from the list.</p>
+<p><img src="images/help/types-list.webp" width="430" height="120" loading="lazy" alt="Options, File types: the list of file types MDM takes from the browser, and its Default button">
+<em>Add a type at the end of the list, separated by a space; Default puts the original back.</em></p>
+<p><a id="excluded-sites"></a></p>
+<h2 id="keep-a-sites-downloads-in-the-browser">Keep a site&#39;s downloads in the browser</h2>
+<p><strong>Don&#39;t start downloading automatically from the following sites</strong> lists sites whose downloads stay in the browser, separated by spaces. A name covers the site&#39;s subdomains too (<code>example.com</code> covers <code>www.example.com</code> and <code>dl.example.com</code>, as does <code>*.example.com</code>), <code>*</code> matches anything (<code>*.example.*</code>), and the files its pages link to on another server (a download server or a CDN) count as the site&#39;s, told by the page the download came from. A download with no page known is matched by its own address. <strong>Default</strong> puts the original list back.</p>
+<p>Add a site here when its downloads need the browser itself, such as a bank&#39;s statements or a site that checks the browser before every file.</p>
+<p><a id="excluded-addresses"></a></p>
+<h2 id="keep-some-addresses-in-the-browser">Keep some addresses in the browser</h2>
+<p><strong>Don&#39;t start downloading automatically from the following addresses → Edit list ...</strong> opens <strong>Addresses left to the browser</strong>: whole addresses, or parts of a site, one per line; <code>*</code> stands for any text, as in <code>example.com/private/*</code>. Use it when only part of a site should stay with the browser.</p>
+<p><a id="minimum-size"></a></p>
+<h2 id="leave-small-files-to-the-browser">Leave small files to the browser</h2>
+<p><strong>Don&#39;t take files smaller than (KB, 0 = any size)</strong> leaves files under that size to the browser: a receipt, an icon, a small PDF you only want to look at. 0, the default, takes every size. A download whose size the server doesn&#39;t say is taken.</p>
+<p><img src="images/help/types-small.webp" width="430" height="91" loading="lazy" alt="Options, File types: Edit list for the addresses left to the browser, and the smallest size MDM takes">
+<em>Edit list ... for whole addresses; the box below for the smallest file MDM takes.</em></p>
+<h2 id="when-a-download-still-stays-in-the-browser">When a download still stays in the browser</h2>
+<p>The browser hands a download over only when all of these hold: <strong>Use advanced browser integration</strong> is on (<a href="options-general.html#advanced-integration">General</a>), the browser is ticked there, the file&#39;s type is on this page&#39;s list, its site and address aren&#39;t excluded, and it isn&#39;t smaller than the size above. <a href="browser-help.html">The browser and MDM aren&#39;t connected</a> goes through the rest, and <strong>Alt</strong> while clicking keeps any one download in the browser (<a href="options-general.html#keys">Keys</a>).</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-save-to.html">Options: Save to →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

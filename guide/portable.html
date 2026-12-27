@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portable mode: MazeDownloadManager</title>
+<meta name="description" content="The portable copy of MDM runs from any folder, including a USB stick, without installing">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/portable.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Portable mode">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/portable.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Portable mode</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#set-it-up">Set it up</a></li><li><a href="#what-is-different">What is different</a></li><li><a href="#moving-between-computers">Moving between computers</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>The portable copy of MDM runs from any folder, including a USB stick, without installing anything.</p>
+<h2 id="how-it-works">How it works</h2>
+<p><code>MazeDownloadManager-&lt;version&gt;-portable.zip</code> holds the same programs as the setup, plus a folder named <code>data</code> next to <code>mazedownloadmanager.exe</code>. When that folder is there and MDM can write to it, MDM is in portable mode:</p>
+<ul>
+<li>The download list, settings, helpers for video and galleries (yt-dlp, ffmpeg, gallery-dl; the zip&#39;s own ffmpeg, in its <code>ffmpeg</code> folder, is put there at the first start), torrent data, your <a href="themes.html">theme files</a> (<code>data\themes</code>) and the logs are kept in <code>data</code>, not in your Windows profile.</li>
+<li>Passwords (Sites Logins, the proxy&#39;s, debrid accounts) stay in <code>data</code> too, instead of in Windows Credential Manager. They are sealed for your Windows account: on another computer, or another account, type them again (and sign in to a debrid account again).</li>
+<li>Nothing is written to the registry.</li>
+</ul>
+<p>Delete the <code>data</code> folder (or make it read-only) and the same copy behaves like the plain zip: it keeps its data in <code>%APPDATA%\misterdownloadmanager</code>.</p>
+<h2 id="set-it-up">Set it up</h2>
+<ol>
+<li>Download <code>MazeDownloadManager-&lt;version&gt;-portable.zip</code> from <a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases</a>.</li>
+<li>Unzip it where you want MDM to live, for example <code>E:\MDM</code> on a USB stick.</li>
+<li>Run <code>mazedownloadmanager.exe</code> from there.</li>
+</ol>
+<p>On the first start MDM asks for the language; see <a href="languages.html">Languages</a>.</p>
+<h2 id="what-is-different">What is different</h2>
+<ul>
+<li><strong>Downloads still go to the computer&#39;s Downloads folder</strong> unless you change it. To keep them with MDM, set each category&#39;s folder in <strong>Options → Save to</strong>. <a href="guide-usb-stick.html">Carry MDM on a USB stick</a> shows how.</li>
+<li><strong>Launch MazeDownloadManager on startup</strong> in <strong>Options → General</strong> is greyed: starting with Windows needs the registry.</li>
+<li><strong>Browser integration needs the installer.</strong> The browser finds MDM&#39;s helper through the registry, so a portable copy can&#39;t take downloads from the browser. Use <strong>Add URL</strong>, the clipboard or the drop target instead (see <a href="adding-downloads.html">Adding downloads</a>).</li>
+<li><strong>Tasks → Torrent settings → Open magnet links and .torrent files with MazeDownloadManager</strong> does write to the registry, for your Windows account only. Leave it off to keep the portable copy registry-free.</li>
+</ul>
+<h2 id="moving-between-computers">Moving between computers</h2>
+<p>The list keeps each download&#39;s full folder path. If Windows gives the USB stick a different drive letter on another computer, check <strong>Options → Save to</strong>, and expect downloads saved under the old letter to be missing until the letter matches again. When MDM is about to save into a folder that doesn&#39;t exist, it asks whether to create it.</p>
+<p>Quit MDM with <strong>Tasks → Exit</strong> before you unplug the stick, so it saves the list.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-usb-stick.html">Tutorial: carry MDM on a USB stick →</a></li>
+<li><a href="getting-started.html">Getting started →</a></li>
+<li><a href="options-save-to.html">Options → Save to →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

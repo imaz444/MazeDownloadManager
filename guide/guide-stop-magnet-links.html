@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I stop MDM from catching magnet links?: MazeDownloadManager</title>
+<meta name="description" content="Open Tasks → Torrent settings... and tick Leave magnet links to another program, then click OK. Magnet links you click in the browser, or that other programs open, then go to your other torrent">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-stop-magnet-links.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I stop MDM from catching magnet links?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-stop-magnet-links.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I stop MDM from catching magnet links?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#how-do-i-stop-mdm-from-opening-torrent-files-too">How do I stop MDM from opening .torrent files too?</a></li><li><a href="#how-do-i-make-mdm-open-magnet-links-and-torrent-files">How do I make MDM open magnet links and .torrent files?</a></li><li><a href="#how-do-i-download-a-torrent-file-as-a-plain-file">How do I download a .torrent file as a plain file?</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Tasks → Torrent settings...</strong> and tick <strong>Leave magnet links to another program</strong>, then click <strong>OK</strong>. Magnet links you click in the browser, or that other programs open, then go to your other torrent program. MDM still opens <code>.torrent</code> files as before, and a magnet link you paste into <strong>Add URL</strong> yourself still opens in MDM.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>In MDM&#39;s main window, open the <strong>Tasks</strong> menu and choose <strong>Torrent settings...</strong> (the arrow next to <strong>Add Torrent</strong> on the toolbar opens it too).</li>
+<li>Tick <strong>Leave magnet links to another program</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-magnet-leave.webp" width="470" height="265" loading="lazy" alt="Torrent settings with Leave magnet links to another program ringed">
+<em>Tick Leave magnet links to another program, then OK.</em></p>
+<p>From then on:</p>
+<ul>
+<li>The browser add-on leaves a plain click on a <code>magnet:</code> link to the browser, which opens it in the program your system chose for magnet links.</li>
+<li>On Windows, MDM stops being what Windows opens magnet links with: its magnet line in <strong>Settings → Apps → Default apps</strong> goes away, for your Windows account. On Linux, MDM is taken out of the magnet links&#39; apps in your <code>mimeapps.list</code>.</li>
+<li>On macOS, the system can&#39;t take a default app away, only give it to another: MDM stops making itself the default for magnet links, and the program you choose for them keeps them.</li>
+</ul>
+<p>To let MDM take magnet links again, untick the same box.</p>
+<p>If MDM was installed for every account on the computer (the setup run for all users), that registration needs an administrator to change. Your other program, chosen in Windows&#39; <strong>Default apps</strong>, still comes first.</p>
+<h2 id="how-do-i-stop-mdm-from-opening-torrent-files-too">How do I stop MDM from opening .torrent files too?</h2>
+<p>In the same window, untick <strong>Open magnet links and .torrent files with MazeDownloadManager</strong>. Then:</p>
+<ul>
+<li>Windows (or your Linux desktop) no longer opens <code>.torrent</code> files or magnet links with MDM.</li>
+<li>The browser add-on leaves <code>.torrent</code> downloads and magnet links to the browser, even when <code>TORRENT</code> is in <strong>Options → File types</strong>.</li>
+<li>Right-click a link → <strong>Download with MazeDownloadManager</strong> still sends it to MDM when you want.</li>
+</ul>
+<p><img src="images/help/howto-magnet-open.webp" width="470" height="265" loading="lazy" alt="Torrent settings with Open magnet links and .torrent files with MazeDownloadManager ringed">
+<em>Untick it to leave both magnet links and .torrent files to another program.</em></p>
+<h2 id="how-do-i-make-mdm-open-magnet-links-and-torrent-files">How do I make MDM open magnet links and .torrent files?</h2>
+<p>Tick <strong>Open magnet links and .torrent files with MazeDownloadManager</strong> in <strong>Tasks → Torrent settings...</strong>, and leave <strong>Leave magnet links to another program</strong> unticked.</p>
+<p>On Windows another program may already be the chosen one for them. Windows lets only you change that choice, so when Windows still opens them with another program, MDM says which, and opens Windows&#39; <strong>Default apps</strong> page: there, set <strong>MAGNET</strong> and <strong>.torrent</strong> to MazeDownloadManager. Firefox can keep its own choice for magnet links: in Firefox&#39;s <strong>Settings → General → Applications</strong>, set <strong>magnet</strong> to MazeDownloadManager or to <strong>Always ask</strong>.</p>
+<h2 id="how-do-i-download-a-torrent-file-as-a-plain-file">How do I download a .torrent file as a plain file?</h2>
+<p>Tick <strong>Save .torrent links as a normal download</strong> in <strong>Tasks → Torrent settings...</strong>. A link to a <code>.torrent</code> file, from the browser or pasted into <strong>Add URL</strong>, then downloads the file itself like any other download, instead of opening <strong>Add torrent</strong>. Magnet links are not affected by this box.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="torrents.html#torrent-settings">Torrent settings, every switch →</a></li>
+<li><a href="guide-stop-seeding.html">How do I stop MDM from seeding after a torrent finishes? →</a></li>
+<li><a href="guide-stop-catching-downloads.html">How do I stop MDM from catching downloads from a site? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial: download a video from a page: MazeDownloadManager</title>
+<meta name="description" content="Save a video from YouTube, Vimeo, TikTok and many other sites, in the quality you">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-video-from-page.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Tutorial: download a video from a page">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-video-from-page.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Tutorial: download a video from a page</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Save a video from YouTube, Vimeo, TikTok and many other sites, in the quality you choose.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Open the video in your browser and copy the page&#39;s address from the address bar.</li>
+<li>In MDM, click <strong>Add URL</strong> (or press <strong>Ctrl+N</strong>) and click <strong>OK</strong>. MDM sees that the address is a video&#39;s page and opens <strong>Download video from a page</strong>. (You can also open it with <strong>Tasks → Download video from a page...</strong>, paste the address and click <strong>Look up</strong>.)</li>
+<li>The first time, MDM needs its video helper. Click <strong>Install yt-dlp</strong> (about 23 MB). MDM downloads it from its official release and checks it before use.</li>
+<li>Wait while MDM looks the page up. The list of qualities appears, best first, with <strong>Audio only</strong> at the end: the sound as the site has it, then, with ffmpeg (next step), as an MP3 at its best variable bitrate or at 320, 256, 192 or 128 kbps.</li>
+<li>For the best qualities and MP3, MDM needs <strong>ffmpeg</strong>, which joins the picture and the sound, and makes the MP3. On Windows it comes with MDM, so there is nothing to install. On Linux and macOS, MDM offers to install its own (about 7 MB, 8 MB on Linux) when your system has none: click <strong>Install ffmpeg</strong> if you want them. An ffmpeg your system already has is used as it is. Without it, you get the qualities that come with their sound.</li>
+<li>Pick a quality.</li>
+<li>Check <strong>Save to</strong> and <strong>File name</strong>. The name comes from the video&#39;s title; change it if you like.</li>
+<li>Want subtitles? Pick a language in <strong>Subtitles</strong>. They&#39;re saved beside the video, or inside it if you tick <strong>Put them into the video</strong> (see <a href="video.html#subtitles">Subtitles</a>).</li>
+<li>Click <strong>Download Now</strong>, or <strong>Later</strong> to add it to the list without starting.</li>
+</ol>
+<p>The video appears in the list and downloads like any other file.</p>
+<ol>
+<li><img src="images/help/vfp-qualities.webp" width="500" height="523" loading="lazy" alt="The video window listing a video&#39;s qualities with their sizes">
+<em>MDM lists the qualities: pick one.</em></li>
+<li><img src="images/help/vfp-progress.webp" width="546" height="470" loading="lazy" alt="A video&#39;s progress window">
+<em>It downloads like any other file.</em></li>
+</ol>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>A link to one video inside a playlist or a mix downloads just that video, not the whole list.</li>
+<li>Videos protected with DRM (most paid streaming services) can&#39;t be downloaded.</li>
+<li>Downloading may be against some sites&#39; terms; that is up to you to check.</li>
+</ul>
+<p>If the video won&#39;t download, see <a href="video.html#if-a-video-wont-download">Video downloads</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="video.html">Video downloads in detail →</a></li>
+<li><a href="guide-find-in-long-list.html">Find a download in a long list →</a></li>
+<li><a href="./">Back to the docs index →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

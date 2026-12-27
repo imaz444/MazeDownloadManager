@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Proxy / Socks: MazeDownloadManager</title>
+<meta name="description" content="The Proxy / Socks page of Options says which way MDM's connections leave your computer: straight, through the system's proxy, a script's, your own HTTP or SOCKS proxy, or held to one network adapter">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-proxy.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Proxy / Socks">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-proxy.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Proxy / Socks</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#connect-without-a-proxy">Connect without a proxy</a></li><li><a href="#use-the-systems-proxy">Use the system&#39;s proxy</a></li><li><a href="#use-a-proxy-script-pac">Use a proxy script (PAC)</a></li><li><a href="#set-up-an-http-or-socks5-proxy">Set up an HTTP or SOCKS5 proxy</a></li><li><a href="#copy-windows-proxy-into-mdm">Copy Windows&#39; proxy into MDM</a></li><li><a href="#test-the-proxy">Test the proxy</a></li><li><a href="#which-proxy-settings-for-a-vpn-tor-or-an-ssh-tunnel">Which proxy settings for a VPN, Tor or an SSH tunnel?</a></li><li><a href="#use-the-browsers-vpn-extension-for-its-downloads">Use the browser&#39;s VPN extension for its downloads</a></li><li><a href="#download-only-through-the-vpn-kill-switch">Download only through the VPN (kill switch)</a></li><li><a href="#ftp-passive-mode">FTP passive mode</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Proxy / Socks</strong> page of <strong>Options</strong> says which way MDM&#39;s connections leave your computer: straight, through the system&#39;s proxy, a script&#39;s, your own HTTP or SOCKS proxy, or held to one network adapter such as a VPN&#39;s. Open <strong>Downloads → Options</strong> and click the <strong>Proxy / Socks</strong> tab (on the second row of tabs).</p>
+<p><img src="images/help/options-proxy.webp" width="430" height="531" loading="lazy" alt="Options on its Proxy / Socks page: no proxy, the system&#39;s, a script or your own, the browser&#39;s proxy, the network adapter and FTP&#39;s passive mode">
+<em>Proxy / Socks: no proxy, the system&#39;s, or your own.</em></p>
+<p><a id="no-proxy"></a></p>
+<h2 id="connect-without-a-proxy">Connect without a proxy</h2>
+<p><strong>No proxy/socks</strong> connects directly. This is the default. Chosen here (clicked, or with <strong>Use proxy/socks from a browser&#39;s request…</strong> unticked while it&#39;s on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows&#39; proxy and the <code>HTTPS_PROXY</code> / <code>HTTP_PROXY</code> / <code>ALL_PROXY</code> variables. Left at the default, they follow the system&#39;s settings, as downloads do (below). When the browser used no proxy for a download, and <strong>No proxy/socks</strong> is chosen, MDM uses Windows&#39; proxy settings, as browsers do.</p>
+<p><a id="system-proxy"></a></p>
+<h2 id="use-the-systems-proxy">Use the system&#39;s proxy</h2>
+<p><strong>Use system settings</strong> uses the system&#39;s proxy: on Windows, Windows&#39; own settings (<strong>Settings → Network &amp; internet → Proxy</strong>, as browsers read them); on macOS its settings; on Linux the <code>https_proxy</code>, <code>http_proxy</code> and <code>all_proxy</code> variables of your session. On Windows, the <code>HTTPS_PROXY</code> / <code>HTTP_PROXY</code> / <code>ALL_PROXY</code> variables are left out, as browsers leave them out: one left behind by a proxy that no longer runs would turn every download away. To use such a proxy, choose <strong>Manual proxy/socks configuration</strong>.</p>
+<p><a id="pac"></a></p>
+<h2 id="use-a-proxy-script-pac">Use a proxy script (PAC)</h2>
+<p><strong>Use automatic configuration script</strong> takes the proxy auto-config (PAC) script your network gives: type its address (<code>http://…/proxy.pac</code>, or a file). MDM fetches it and asks it which proxy each download goes through (<code>PROXY</code>, <code>HTTPS</code>, <code>SOCKS</code>, <code>SOCKS5</code>, <code>SOCKS4</code> or <code>DIRECT</code>), as browsers do. Through a <code>SOCKS</code> or <code>SOCKS5</code> answer, the proxy looks the site&#39;s name up, as in browsers. Until the script has been fetched, or if it can&#39;t be, MDM uses the system&#39;s settings.</p>
+<p><a id="manual-proxy"></a></p>
+<h2 id="set-up-an-http-or-socks5-proxy">Set up an HTTP or SOCKS5 proxy</h2>
+<p><strong>Manual proxy/socks configuration</strong> is your own proxy:</p>
+<ol>
+<li>Choose <strong>Manual proxy/socks configuration</strong>.</li>
+<li>Type the <strong>Proxy server address</strong> (its name or IP address, such as <code>127.0.0.1</code>) and its <strong>Port</strong> (such as <code>1080</code>).</li>
+<li>Choose its <strong>Type</strong>: <strong>HTTP</strong> (the usual web proxy), <strong>HTTPS</strong> (a web proxy reached over an encrypted connection), <strong>SOCKS5</strong> or <strong>SOCKS4</strong>.</li>
+<li>If it needs a login, type its <strong>UserName</strong> and <strong>Password</strong> (HTTP, HTTPS and SOCKS5; SOCKS4 has no login, so they are greyed).</li>
+<li>Click <strong>Test</strong> (below), then <strong>OK</strong>.</li>
+</ol>
+<ul>
+<li>For an HTTP or HTTPS proxy, tick the protocols it is for (<strong>http</strong>, <strong>https</strong>). FTP downloads never go through an HTTP proxy: its <strong>ftp</strong> box stays greyed and says so.</li>
+<li>A SOCKS proxy carries every connection: web downloads, FTP, video pages and galleries (yt-dlp and gallery-dl), MDM&#39;s own downloads and the update check, and torrents if you ask (below). It has no protocol boxes; instead, <strong>Look up site names through the proxy</strong> (on by default) has the proxy turn the sites&#39; names into addresses, so your own DNS never sees which sites you visit (<code>socks5h</code>, <code>socks4a</code>). Untick it only for a proxy that can&#39;t look names up; MDM then looks them up with the DNS chosen on the <a href="options-connection.html#dns">Connection</a> page and hands the proxy the address.</li>
+<li>FTP through a SOCKS proxy always uses passive mode (the proxy can&#39;t pass the server&#39;s connections back), so <strong>Use FTP in PASV mode</strong> shows ticked and greyed. <code>ftps://</code> addresses (TLS from the first byte) can&#39;t go through a SOCKS proxy yet; <code>ftpes://</code> (TLS after connecting) can.</li>
+<li>Torrents use a SOCKS5 proxy only when <strong>Use the proxy</strong> is on in Torrent settings (see <a href="torrent-security.html">Torrents and your security</a>). A SOCKS4 or HTTP proxy doesn&#39;t carry them.</li>
+<li>An address written the older way, <code>socks5://host</code> (or <code>socks5h://</code>, <code>socks4://</code>, <code>http://</code>), still works: Options shows it as its <strong>Type</strong> with the host alone.</li>
+</ul>
+<p>The passwords are kept in the system&#39;s keychain, as <a href="options-sites-logins.html#where-passwords-are-kept">Sites Logins</a> says.</p>
+<p><img src="images/help/proxy-manual.webp" width="430" height="234" loading="lazy" alt="Options, Proxy / Socks: Manual proxy/socks configuration with its address, port, type, user name and password">
+<em>Your own proxy: its address, port, type and login.</em></p>
+<p><a id="get-system"></a></p>
+<h2 id="copy-windows-proxy-into-mdm">Copy Windows&#39; proxy into MDM</h2>
+<p><strong>Get System</strong> fills in the manual fields from Windows&#39; proxy settings (on Windows): its HTTP proxy when it has one, else its SOCKS one (as <strong>SOCKS5</strong>: Windows doesn&#39;t say which version; choose <strong>SOCKS4</strong> if yours speaks only that).</p>
+<p><a id="test"></a></p>
+<h2 id="test-the-proxy">Test the proxy</h2>
+<p><strong>Test</strong> makes one request through what the page says now (its proxy, with the DNS and network adapter Options have), to Cloudflare&#39;s <code>one.one.one.one</code>, which answers with the address it saw. The line beside the button says how long it took and the address the internet sees (the proxy&#39;s, when it carries your connections), such as <strong>Answered in 120 ms. The internet sees 203.0.113.7.</strong>, or why it failed: the proxy can&#39;t be reached, refused the login, or couldn&#39;t reach the site. Nothing else is sent.</p>
+<p><img src="images/help/proxy-test.webp" width="430" height="53" loading="lazy" alt="Options, Proxy / Socks: the Test button and the line that says what the test found">
+<em>Test: how long it took, and the address the internet sees.</em></p>
+<p><a id="which"></a></p>
+<h2 id="which-proxy-settings-for-a-vpn-tor-or-an-ssh-tunnel">Which proxy settings for a VPN, Tor or an SSH tunnel?</h2>
+<ul>
+<li>A VPN app usually needs nothing here: it carries all the computer&#39;s traffic. To make sure MDM never goes around it, choose its <a href="#network-adapter">Network adapter</a>. Some VPN apps also offer a SOCKS5 proxy of their own (in their settings, with its own login): <strong>SOCKS5</strong>, its address, port and login.</li>
+<li>Tor (Tor Browser or the Tor service): <strong>SOCKS5</strong>, <code>127.0.0.1</code>, port <code>9150</code> (Tor Browser) or <code>9050</code> (the service), <strong>Look up site names through the proxy</strong> ticked. Tor carries no torrents well; leave <strong>Use the proxy</strong> off in Torrent settings.</li>
+<li>An SSH tunnel, <code>ssh -D 1080 you@server</code>: <strong>SOCKS5</strong>, <code>127.0.0.1</code>, port <code>1080</code>.</li>
+<li>Clash, v2rayN and similar proxy programs: their mixed port takes both, usually <code>127.0.0.1:7890</code> (<strong>HTTP</strong> or <strong>SOCKS5</strong>); v2rayN also has a SOCKS port, often <code>10808</code>. Or turn on their system proxy and choose <strong>Use system settings</strong>.</li>
+<li>A proxy your workplace or school gives: usually an <strong>HTTP</strong> one, or a script (<strong>Use automatic configuration script</strong>). Ask which.</li>
+</ul>
+<p><a id="browser-proxy"></a></p>
+<h2 id="use-the-browsers-vpn-extension-for-its-downloads">Use the browser&#39;s VPN extension for its downloads</h2>
+<p><strong>Use proxy/socks from a browser&#39;s request…</strong> is on by default. A download MDM takes from the browser goes through the proxy the browser used for it: the one a VPN or proxy extension set, the browser&#39;s own manual proxy, or its proxy auto-config script. Without it, the download would leave from your own address, and content limited to the VPN&#39;s country, or to its address, would fail.</p>
+<p>The browser extension reads that proxy and hands it to MDM with each download, once you switch on <strong>Send downloads through this browser&#39;s proxy or VPN extension</strong> in the extension&#39;s toolbar popup (Firefox asks you once; Chrome, Edge, Brave, Opera and Vivaldi ask nothing more: see <a href="browser-integration.html#a-vpn-or-proxy-extension">A VPN or proxy extension</a>).</p>
+<ul>
+<li>A proxy that asks for a login the VPN extension gives itself can&#39;t be shared: no other program has that login. The download then stops and says so, rather than going without the proxy. Use the VPN&#39;s own app, or choose its adapter under <strong>Network adapter</strong>.</li>
+<li>In Firefox, MDM sees the proxy the browser&#39;s own request for the file took, including the ones a VPN extension picks for each request. In Chrome and the other Chromium browsers, it sees the browser&#39;s proxy settings: the server for the download&#39;s scheme (honouring their bypass list) or their proxy auto-config script.</li>
+</ul>
+<p><a id="network-adapter"></a></p>
+<h2 id="download-only-through-the-vpn-kill-switch">Download only through the VPN (kill switch)</h2>
+<p><strong>Network adapter</strong> is <strong>Any (the system chooses)</strong> by default. Pick an adapter, usually your VPN&#39;s, and every connection MDM opens goes out through it, or not at all. That covers downloads, FTP, torrents, video pages and image galleries, the DNS you chose, MDM&#39;s own downloads and the update check. It works as a kill switch: when the adapter disconnects, or the VPN is switched off, nothing goes out through your normal connection. Running downloads stop with &quot;… is not connected&quot; and start again when the adapter is back. The line under the list shows the adapter&#39;s address, or that it isn&#39;t connected.</p>
+<ol>
+<li>Connect your VPN.</li>
+<li>Open <strong>Options → Proxy / Socks</strong> and choose the VPN&#39;s adapter in <strong>Network adapter</strong> (its name is usually the VPN&#39;s, such as WireGuard or a TAP adapter).</li>
+<li>Check that the line under it says <strong>Every connection goes through it, from</strong> and an address, then click <strong>OK</strong>.</li>
+</ol>
+<ul>
+<li>How it holds: Windows binds the adapter&#39;s own address. Windows then sends those packets only through that adapter (its strong host model). Linux binds the device itself (Linux 5.7 or newer), and macOS binds the interface. An address of a kind the adapter doesn&#39;t have (IPv6 on an IPv4-only VPN) is refused, not sent around it.</li>
+<li>The system&#39;s DNS asks the names in its own way, and Windows may ask over every adapter. To keep the names inside the adapter too, choose a DNS on the <a href="options-connection.html#dns">Connection</a> page: MDM then asks it through the adapter.</li>
+<li>Video pages and image galleries: yt-dlp, gallery-dl and the ffmpeg yt-dlp starts can&#39;t be held to an adapter themselves, so while one is chosen MDM gives them a proxy of its own on this computer (<code>127.0.0.1</code>, with a password only they get). MDM opens their connections through the adapter, as it opens its own, and looks the names up with the DNS you chose. When the adapter disconnects, their connections close and the downloads stop with the others. Video formats that can&#39;t go through a proxy (RTMP, RTSP, MMS, FTP) are refused rather than sent around it.</li>
+<li>Not held to the adapter yet, so they don&#39;t start while one is chosen: <code>ftps://</code> (implicit TLS; <code>ftp://</code> with TLS is fine).</li>
+<li>Connections to this computer itself (<code>localhost</code>) aren&#39;t bound. A proxy on this computer carries the downloads, and where it sends them is up to it.</li>
+<li>On macOS a VPN that reconnects may get a new interface (<code>utun5</code> instead of <code>utun4</code>): pick it again.</li>
+</ul>
+<p><img src="images/help/proxy-adapter.webp" width="430" height="53" loading="lazy" alt="Options, Proxy / Socks: Network adapter, set to Any (the system chooses)">
+<em>Choose your VPN&#39;s adapter, and nothing goes around it.</em></p>
+<p><a id="ftp-passive"></a></p>
+<h2 id="ftp-passive-mode">FTP passive mode</h2>
+<p><strong>Use FTP in PASV mode</strong> is on by default: for FTP downloads MDM opens the data connections itself (passive mode), which works through routers and firewalls. Turn it off only for a server that needs active mode (the server connects back to you). FTP goes through a SOCKS proxy (always passive then), never through an HTTP one. See <a href="adding-downloads.html#ftp-and-ftps">FTP and FTPS</a>.</p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-sites-logins.html">Options: Sites Logins →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

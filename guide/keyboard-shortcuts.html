@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyboard shortcuts: MazeDownloadManager</title>
+<meta name="description" content="The same list is in MDM under Help → Keyboard shortcuts, and the menus show each command's keys beside it. On a Mac, ⌘ (Command) takes the place of Ctrl: ⌘N adds a">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/keyboard-shortcuts.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Keyboard shortcuts">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/keyboard-shortcuts.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Keyboard shortcuts</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#adding-and-finding">Adding and finding</a></li><li><a href="#the-selected-download">The selected download</a></li><li><a href="#selecting">Selecting</a></li><li><a href="#the-toolbar">The toolbar</a></li><li><a href="#menus-and-windows">Menus and windows</a></li><li><a href="#in-dialogs">In dialogs</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>The same list is in MDM under <strong>Help → Keyboard shortcuts</strong>, and the menus show each command&#39;s
+keys beside it. On a Mac, <strong>⌘</strong> (Command) takes the place of <strong>Ctrl</strong>: <strong>⌘N</strong> adds a download.</p>
+<p>Everything can be done from the keyboard, and MDM works with screen readers (such as
+Narrator and NVDA on Windows): its windows, dialogs and menus tell them what each control is
+and its state, and the download list reads each download&#39;s name, status and size. The
+<strong>Categories</strong> pane reads as a tree (each category with its count, open or shut, selected or
+not), the toolbar as a toolbar of buttons, the strip under the list as a status bar (NVDA reads
+it with <strong>NVDA+End</strong>), and the menu bar and every right-click menu as menus whose items can be
+run from there. <strong>Tab</strong> goes round the toolbar, the <strong>Categories</strong> tree and the download list;
+in each, the screen reader says the button, category or download the keys are on, and follows
+them as the arrows move.
+On Linux, screen readers (Orca) don&#39;t read MDM&#39;s windows yet; the keyboard works there as
+everywhere.</p>
+<p><strong>Less motion.</strong> On Windows, MDM follows <strong>Animation effects</strong> (<strong>Settings → Accessibility →
+Visual effects</strong>; in Control Panel, <strong>Animate controls and elements inside windows</strong>): turn it
+off and MDM&#39;s own motion stops too, so a section folding open and a scroll come at once instead
+of sliding. Turn it back on and they slide again within 2 seconds, without restarting MDM.</p>
+<p><img src="images/help/keyboard-shortcuts-window.webp" width="520" height="637" loading="lazy" alt="Keyboard shortcuts: every key the main window answers, group by group">
+<em>Help → Keyboard shortcuts: the same list, in MDM.</em></p>
+<h2 id="adding-and-finding">Adding and finding</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ctrl+N</strong></td>
+<td>Add a download (<strong>Add URL</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ctrl+B</strong></td>
+<td>Download the links in the clipboard (<strong>Tasks → Add batch download from clipboard</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ctrl+F</strong></td>
+<td>Find a download</td>
+</tr>
+<tr>
+<td><strong>F3</strong></td>
+<td>Find the next match</td>
+</tr>
+<tr>
+<td>Type a name</td>
+<td>Jump to the download whose name starts with it</td>
+</tr>
+</tbody></table></div>
+<h2 id="the-selected-download">The selected download</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Enter</strong></td>
+<td>Open the selected download (a double-click follows right-click → <strong>On Double click</strong>)</td>
+</tr>
+<tr>
+<td><strong>Alt+Enter</strong></td>
+<td><strong>Properties</strong> of the selected download</td>
+</tr>
+<tr>
+<td><strong>Ctrl+M</strong> or <strong>F2</strong></td>
+<td>Move or rename the selected download</td>
+</tr>
+<tr>
+<td><strong>Shift+F10</strong> or the <strong>Menu</strong> key</td>
+<td>Open the selected download&#39;s menu</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Delete the selected downloads from the list (asks first, unless you turned the question off; their files stay unless you tick the box)</td>
+</tr>
+<tr>
+<td><strong>Shift+Delete</strong></td>
+<td>Delete the selected downloads and their files (always asks first)</td>
+</tr>
+</tbody></table></div>
+<h2 id="selecting">Selecting</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ctrl+A</strong></td>
+<td>Select all downloads</td>
+</tr>
+<tr>
+<td><strong>Ctrl+click</strong></td>
+<td>Select or unselect one more download</td>
+</tr>
+<tr>
+<td><strong>Shift+click</strong></td>
+<td>Select every download up to this one</td>
+</tr>
+<tr>
+<td>Drag on blank space</td>
+<td>Select the downloads in the box</td>
+</tr>
+<tr>
+<td><strong>Up</strong> / <strong>Down</strong></td>
+<td>Select the previous / next download</td>
+</tr>
+<tr>
+<td><strong>Shift+Up</strong> / <strong>Shift+Down</strong></td>
+<td>Make the selection longer or shorter</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Up</strong> / <strong>Ctrl+Down</strong></td>
+<td>Move without changing the selection</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Space</strong></td>
+<td>Select or unselect the download with the dotted outline</td>
+</tr>
+<tr>
+<td><strong>Page Up</strong> / <strong>Page Down</strong></td>
+<td>Move a page up / down</td>
+</tr>
+<tr>
+<td><strong>Home</strong> / <strong>End</strong></td>
+<td>Select the first / last download</td>
+</tr>
+<tr>
+<td><strong>Tab</strong> / <strong>Shift+Tab</strong></td>
+<td>Move between the toolbar, the Categories tree and the download list</td>
+</tr>
+</tbody></table></div>
+<p>In the <strong>Categories</strong> tree, <strong>Up</strong> / <strong>Down</strong> choose a node, <strong>Left</strong> / <strong>Right</strong> close and open
+a branch, and <strong>Home</strong> / <strong>End</strong> go to the first / last node.</p>
+<h2 id="the-toolbar">The toolbar</h2>
+<p><strong>Tab</strong> reaches the toolbar from the download list (<strong>Shift+Tab</strong> from the <strong>Categories</strong> tree).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Left</strong> / <strong>Right</strong></td>
+<td>The previous / next button (greyed ones too: a screen reader says they are unavailable)</td>
+</tr>
+<tr>
+<td><strong>Home</strong> / <strong>End</strong></td>
+<td>The first / last button</td>
+</tr>
+<tr>
+<td><strong>Enter</strong> or <strong>Space</strong></td>
+<td>Press the button</td>
+</tr>
+<tr>
+<td><strong>Down</strong>, <strong>Alt+Down</strong> or <strong>F4</strong></td>
+<td>Open the button&#39;s menu (<strong>Add Torrent</strong>, <strong>Start Queue</strong>, <strong>Stop Queue</strong>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="menus-and-windows">Menus and windows</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>F10</strong>, or <strong>Alt</strong> pressed alone</td>
+<td>Open the first menu (<strong>Tasks</strong>); on a Mac <strong>Ctrl+F2</strong></td>
+</tr>
+<tr>
+<td><strong>Alt</strong> + a menu&#39;s underlined letter</td>
+<td>Open that menu (Windows and Linux)</td>
+</tr>
+<tr>
+<td><strong>Up</strong> / <strong>Down</strong></td>
+<td>Move through an open menu</td>
+</tr>
+<tr>
+<td><strong>Home</strong> / <strong>End</strong></td>
+<td>The first / last item of an open menu</td>
+</tr>
+<tr>
+<td><strong>Left</strong> / <strong>Right</strong></td>
+<td>The menu before / after; in a submenu, <strong>Left</strong> closes it</td>
+</tr>
+<tr>
+<td><strong>Enter</strong>, or an item&#39;s underlined letter</td>
+<td>Run the highlighted item</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Close a menu or dialog (an open drop-down list first)</td>
+</tr>
+<tr>
+<td><strong>⌘W</strong></td>
+<td>On a Mac: close the current dialog, or close the main window to the menu bar (follows <strong>Keep running when closing the window</strong> and <strong>Hide the Dock icon when closing the main window</strong>)</td>
+</tr>
+<tr>
+<td><strong>Enter</strong></td>
+<td>In <strong>Download File Info</strong>: <strong>Start Download</strong></td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Move between the toolbar, the <strong>Categories</strong> pane and the download list</td>
+</tr>
+<tr>
+<td><strong>Up</strong> / <strong>Down</strong>, <strong>Left</strong> / <strong>Right</strong></td>
+<td>In the <strong>Categories</strong> pane: the next category; close or open a branch</td>
+</tr>
+<tr>
+<td><strong>Shift+F10</strong> or the <strong>Menu</strong> key</td>
+<td>In the <strong>Categories</strong> pane: the selected category&#39;s menu (<strong>Properties</strong>, <strong>Add category</strong>, <strong>Delete</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ctrl++</strong> / <strong>Ctrl+−</strong></td>
+<td>Make everything larger / smaller, in every window (<strong>View → Interface size</strong>, 100 % to 200 %)</td>
+</tr>
+<tr>
+<td><strong>Ctrl+0</strong></td>
+<td>Everything at its normal size (100 %)</td>
+</tr>
+</tbody></table></div>
+<p>A window larger than the screen at a big interface size scrolls.</p>
+<h2 id="in-dialogs">In dialogs</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tab</strong> / <strong>Shift+Tab</strong></td>
+<td>Move to the next / previous control</td>
+</tr>
+<tr>
+<td><strong>Enter</strong></td>
+<td>The highlighted (default) button; a focused button presses that button</td>
+</tr>
+<tr>
+<td><strong>Space</strong></td>
+<td>Press a focused button, tick a check box, tick the selected row of a list</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Close the dialog (an open drop-down list first)</td>
+</tr>
+<tr>
+<td><strong>Alt</strong> + an underlined letter</td>
+<td>That button or control</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Tab</strong> / <strong>Ctrl+Shift+Tab</strong></td>
+<td>The next / previous tab (also <strong>Ctrl+Page Down</strong> / <strong>Page Up</strong>)</td>
+</tr>
+<tr>
+<td><strong>Left</strong> / <strong>Right</strong></td>
+<td>The next tab of a focused tab strip; the next choice of a radio group</td>
+</tr>
+<tr>
+<td><strong>Up</strong> / <strong>Down</strong></td>
+<td>The next choice of a drop-down list or radio group; a number up or down</td>
+</tr>
+<tr>
+<td><strong>Alt+Down</strong> or <strong>F4</strong></td>
+<td>Open a drop-down list</td>
+</tr>
+<tr>
+<td>Type a name</td>
+<td>Jump to the item that starts with it, in a list or a drop-down</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>Remove the selected item of a list (a login, an exception, a queue: asks first)</td>
+</tr>
+</tbody></table></div>
+<p>In <strong>Add URL</strong>&#39;s address and <strong>Download File Info</strong>&#39;s <strong>Save to</strong>, <strong>Up</strong> / <strong>Down</strong> go through
+the addresses and folders used before.</p>
+<p>Right-click any text box for <strong>Undo</strong>, <strong>Cut</strong>, <strong>Copy</strong>, <strong>Paste</strong>, <strong>Delete</strong> and <strong>Select
+all</strong>. A read-only value (an address, a path, a size, an error, a version) selects like normal
+text: click for a caret, drag or <strong>Shift</strong> + the arrows to select part of it, double-click for
+all of it. <strong>Ctrl+C</strong> or its right-click menu (<strong>Copy</strong>, <strong>Select all</strong>) copies what is
+selected, or the whole value when nothing is; a value cut with &quot;...&quot; copies whole. It can&#39;t be
+changed.</p>
+<p>In the Scheduler&#39;s time and date boxes, <strong>Up</strong> / <strong>Down</strong> and the number keys change the selected
+part, and <strong>Left</strong> / <strong>Right</strong> move between parts. In the calendar, the arrows move a day or a
+week, <strong>Page Up</strong> / <strong>Page Down</strong> a month, and <strong>Enter</strong> picks the day.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="download-list.html">The download list →</a></li>
+<li><a href="guide-find-in-long-list.html">Find a download in a long list →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

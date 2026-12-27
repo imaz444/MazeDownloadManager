@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I choose a video's quality, MKV or only the sound?: MazeDownloadManager</title>
+<meta name="description" content="Look the video up in MDM's video window, pick a line in its list (a resolution such as 1080p or 2160p, or one of the Audio only lines for the sound alone), and choose MP4 or MKV in the box after File">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-video-quality-format.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I choose a video's quality, MKV or only the sound?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-video-quality-format.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I choose a video's quality, MKV or only the sound?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#open-the-video-window">Open the video window</a></li><li><a href="#choose-the-quality-1080p-4k">Choose the quality (1080p, 4K)</a></li><li><a href="#download-only-the-sound-mp3-m4a-opus-flac">Download only the sound (MP3, M4A, Opus, FLAC)</a></li><li><a href="#save-as-mkv-instead-of-mp4">Save as MKV instead of MP4</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Look the video up in MDM&#39;s video window, pick a line in its list (a resolution such as 1080p or 2160p, or one of the <strong>Audio only</strong> lines for the sound alone), and choose <strong>MP4</strong> or <strong>MKV</strong> in the box after <strong>File name</strong>. Then click <strong>Download Now</strong>. ffmpeg, which MDM offers to install, makes the MP3 and joins the best qualities.</p>
+<h2 id="open-the-video-window">Open the video window</h2>
+<ul>
+<li>Paste the video&#39;s page address into <strong>Add URL</strong> (<strong>Ctrl+N</strong>). MDM sees that it is a video page and opens the video window, already looking it up.</li>
+<li>Or open <strong>Tasks → Download video from a page</strong>, paste the address into <strong>Page address</strong> and click <strong>Look up</strong>.</li>
+<li>Or, in the browser, open the menu on the <strong>Download video</strong> button (the arrow next to it) and choose <strong>All qualities and subtitles...</strong>.</li>
+</ul>
+<h2 id="choose-the-quality-1080p-4k">Choose the quality (1080p, 4K)</h2>
+<ol>
+<li>Wait for the list. It shows each quality with its size, best first, then the sound alone.</li>
+<li>Pick a line. A line such as <code>2160p MP4 · AV1 · 60 fps</code> says the resolution, the file, the picture&#39;s codec and the frame rate.</li>
+<li>Check <strong>Save to</strong> and <strong>File name</strong>, then click <strong>Download Now</strong> (or <strong>Later</strong> to queue it).</li>
+</ol>
+<p><img src="images/help/howto-video-qualities.webp" width="500" height="523" loading="lazy" alt="The video window&#39;s list of qualities with the list and the file type box ringed">
+<em>1 pick a quality or a sound line, 2 MP4 or MKV.</em></p>
+<p>Which line to pick:</p>
+<ul>
+<li>The first line is the best the site has. AV1 makes the smallest file.</li>
+<li><strong>Most compatible (H.264 + AAC)</strong>, second in the list, plays on the most devices, video editors and older TVs.</li>
+<li><code>HDR</code> looks washed out on a screen without HDR.</li>
+<li>Without ffmpeg, only the qualities that come with their sound are listed: on Linux and macOS, install it when MDM offers it; on Windows it is already there.</li>
+</ul>
+<h2 id="download-only-the-sound-mp3-m4a-opus-flac">Download only the sound (MP3, M4A, Opus, FLAC)</h2>
+<p>Pick one of the lines at the end of the list:</p>
+<ul>
+<li><strong>Audio only, original</strong>: the site&#39;s own sound file, not converted (M4A or WebM). The best sound in the smallest file.</li>
+<li><strong>Audio only MP3</strong>: at its best variable bitrate, or at 320, 256, 192 or 128 kbps, for players that take only MP3.</li>
+<li><strong>Audio only OPUS</strong> and <strong>Audio only FLAC</strong>.</li>
+</ul>
+<p><strong>Put the video&#39;s thumbnail in the audio file as its cover</strong> is ticked for a sound alone.</p>
+<p>In the browser, the <strong>Download video</strong> button&#39;s menu has the same choice: <strong>Audio only</strong> keeps only the sound lines.</p>
+<h2 id="save-as-mkv-instead-of-mp4">Save as MKV instead of MP4</h2>
+<p>The box after <strong>File name</strong> chooses the file:</p>
+<ul>
+<li><strong>MP4</strong>, the default, plays on the most devices, editors and TVs.</li>
+<li><strong>MKV</strong> copies every stream as it comes, with the subtitles you chose as tracks of their own. Nothing is encoded again.</li>
+</ul>
+<p>MDM keeps your choice for the next video, a playlist&#39;s videos, and the button in the browser. The box needs ffmpeg; without it, it is greyed.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="video.html#choose-the-quality">Choose the quality: every detail →</a></li>
+<li><a href="guide-video-subtitles.html">How do I download a video&#39;s subtitles? →</a></li>
+<li><a href="guide-youtube-video-fails.html">Why can&#39;t MDM download a YouTube video? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

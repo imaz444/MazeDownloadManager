@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Downloads: MazeDownloadManager</title>
+<meta name="description" content="The Downloads page of Options says which windows a download opens, when it starts, what a link that is already in the list does, and how MDM names itself to servers. Open Downloads → Options and">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-downloads.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Downloads">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-downloads.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Downloads</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#hide-the-progress-window-when-a-download-starts">Hide the progress window when a download starts</a></li><li><a href="#start-downloads-without-the-download-file-info-window">Start downloads without the Download File Info window</a></li><li><a href="#turn-off-the-download-complete-window">Turn off the Download complete window</a></li><li><a href="#no-pop-ups-during-games-and-presentations">No pop-ups during games and presentations</a></li><li><a href="#start-downloading-while-download-file-info-is-open">Start downloading while Download File Info is open</a></li><li><a href="#choose-a-queue-for-download-later">Choose a queue for Download Later</a></li><li><a href="#a-server-that-changes-the-files-date-breaks-resuming">A server that changes the file&#39;s date breaks resuming</a></li><li><a href="#quit-mdm-when-everything-is-downloaded">Quit MDM when everything is downloaded</a></li><li><a href="#when-the-same-link-is-added-twice">When the same link is added twice</a></li><li><a href="#virus-checking-greyed">Virus checking (greyed)</a></li><li><a href="#change-the-user-agent-mdm-sends">Change the User-Agent MDM sends</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Downloads</strong> page of <strong>Options</strong> says which windows a download opens, when it starts, what a link that is already in the list does, and how MDM names itself to servers. Open <strong>Downloads → Options</strong> and click the <strong>Downloads</strong> tab. These settings are for downloads you start; a queue starts its downloads by its own settings (<a href="queues-and-scheduler.html">Queues and the Scheduler</a>).</p>
+<p><img src="images/help/options-downloads.webp" width="430" height="531" loading="lazy" alt="Options on its Downloads page: the start download dialog, Download complete and duplicate links">
+<em>Downloads: which windows show, and what a duplicate link does.</em></p>
+<p><a id="progress-window"></a></p>
+<h2 id="hide-the-progress-window-when-a-download-starts">Hide the progress window when a download starts</h2>
+<p><strong>Customize &quot;Download progress&quot; dialog → Edit...</strong> opens the progress window&#39;s settings:</p>
+<ul>
+<li><strong>Show download progress dialog when a download starts</strong>: <strong>Show normally</strong> (the default) opens a download&#39;s progress window when it starts; <strong>Show minimized</strong> starts it minimized on the taskbar, without taking the focus from the program you are in; <strong>Don&#39;t show</strong> opens none. With <strong>Don&#39;t show</strong>, downloads from the browser, a link you add, a video or a queue go on in the main window&#39;s list, where a double-click opens a download&#39;s progress window. <strong>Download complete</strong> still shows when one finishes, as <a href="#download-complete-dialog">below</a> says.</li>
+<li><strong>Stack download windows in a corner of the screen</strong> (on by default): when several downloads start together, their progress windows (and later their Download complete windows) line up in the bottom right corner of the screen the main window is on (bottom left in right-to-left languages), above the taskbar, instead of opening over each other. A window you move stays where you put it. Off, they open over the main window. On macOS they open a step apart over the main window.</li>
+</ul>
+<p>The progress window&#39;s Minimize hides it next to the clock while <strong>Options → General → Minimize to the notification area</strong> is on (the default); untick that to keep it on the taskbar (<a href="guide-skip-download-windows.html#progress-on-taskbar">more</a>).</p>
+<p><img src="images/help/options-progress-dialog.webp" width="400" height="267" loading="lazy" alt="The Download progress window&#39;s settings: Show normally, Show minimized or Don&#39;t show, and Stack download windows in a corner of the screen">
+<em>Customize &quot;Download progress&quot; dialog: show it, start it minimized or not at all.</em></p>
+<p><a id="start-download-dialog"></a></p>
+<h2 id="start-downloads-without-the-download-file-info-window">Start downloads without the Download File Info window</h2>
+<p><strong>Show start download dialog</strong> shows <strong>Download File Info</strong> for each new download, where you choose its folder, its category and <strong>Start Download</strong> or <strong>Download Later</strong>. On by default.</p>
+<p>Untick it and downloads start at once, into their category&#39;s folder. Tick <strong>Do not start downloading, only add files to the queue</strong> below it as well, and they join the <strong>Main download queue</strong> instead of starting, for the <a href="queues-and-scheduler.html">Scheduler</a> to start later.</p>
+<p><img src="images/help/downloads-start-dialog.webp" width="430" height="66" loading="lazy" alt="Options, Downloads: Show start download dialog, and Do not start downloading, only add files to the queue">
+<em>Untick Show start download dialog to start downloads at once.</em></p>
+<p><a id="download-complete-dialog"></a></p>
+<h2 id="turn-off-the-download-complete-window">Turn off the Download complete window</h2>
+<p><strong>Show download complete dialog</strong> shows <strong>Download complete</strong> when a file finishes, with <strong>Open</strong>, <strong>Open with...</strong> and <strong>Open folder</strong>. On by default. Untick it and finished downloads only change their status in the list. Downloads added together (a playlist, a batch, Link grabber&#39;s links) show one <strong>Downloads complete</strong> window when all are done instead of one each (<a href="guide-skip-download-windows.html#download-complete">more</a>).</p>
+<p>To keep it away for a while instead, use <strong>Snooze</strong> in the Download complete window: <strong>For 30 minutes</strong>, <strong>For 1 hour</strong>, <strong>For 8 hours</strong> or <strong>Until MDM restarts</strong>. While it is snoozed, the line under this box says until when, and <strong>Resume now</strong> brings it back.</p>
+<p><a id="full-screen"></a></p>
+<h2 id="no-pop-ups-during-games-and-presentations">No pop-ups during games and presentations</h2>
+<p><strong>Don&#39;t show pop-ups while a full-screen app or presentation is running</strong> is on by default. While a full-screen game, app or video, a presentation or the locked screen is on, <strong>Download complete</strong> and the other windows MDM opens by itself wait, and show when you&#39;re back, one after the other in the order they came: Download complete, a new version found by the weekly check, the download limit&#39;s warning, an archive&#39;s test result, its password question or its call for 7-Zip, the browser extension&#39;s offer, a link copied to the clipboard, and the crash report. The downloads carry on as usual, and the tray icon&#39;s tip says how many windows wait.</p>
+<p>The windows you open yourself, links you click in the browser and the <strong>Turn off computer</strong> countdown (so you can still cancel it) show at once. On Windows MDM goes by the state Windows holds its own notifications by (games, presentation mode, full-screen apps and videos), by a frameless window that fills its whole screen in front (on any of your screens), and by the screen&#39;s lock; on Linux by the session&#39;s lock, and by a full-screen window under X11 or XWayland (on Wayland, a native program&#39;s full screen can&#39;t be seen). On macOS a full-screen app has a Space of its own, which MDM&#39;s windows never open over. Untick it and the windows show at once.</p>
+<p><a id="start-immediately"></a></p>
+<h2 id="start-downloading-while-download-file-info-is-open">Start downloading while Download File Info is open</h2>
+<p><strong>Start downloading immediately while displaying &quot;Download File Info&quot; dialog</strong> starts the download while the window is still open, so it is already under way while you choose a folder. On by default. That is why a download can seem to start before you click <strong>Start Download</strong>: <strong>Cancel</strong> stops it and deletes what it fetched. Untick it if a slow or metered connection should download nothing until you confirm. See <a href="guide-skip-download-windows.html#starts-before-start">Why does a download start before I click Start Download?</a></p>
+<p><a id="queue-panel"></a></p>
+<h2 id="choose-a-queue-for-download-later">Choose a queue for Download Later</h2>
+<p><strong>Show queue selection panel on pressing &quot;Download Later&quot; button</strong> asks which queue a download goes to when you click <strong>Download Later</strong>. On by default; off, it goes to the <strong>Main download queue</strong>.</p>
+<p><strong>Show queue selection panel on closing batch download dialogs</strong> does the same for many downloads at once: Link grabber (and its Batch download tab) shows its <strong>Queue</strong> row while this is on; off, their downloads go to the Main download queue. On a phone, Batch download asks after <strong>OK</strong>.</p>
+<p><img src="images/help/downloads-queue.webp" width="430" height="61" loading="lazy" alt="Options, Downloads: the two queue selection panel settings, for Download Later and for batch downloads">
+<em>Which queue Download Later and the batch windows put downloads in.</em></p>
+<p><a id="ignore-modification-time"></a></p>
+<h2 id="a-server-that-changes-the-files-date-breaks-resuming">A server that changes the file&#39;s date breaks resuming</h2>
+<p><strong>Ignore file modification time changes when resuming a download</strong> is off by default. A resumed download normally starts over when the server reports a new date for the file, since the file may have changed. Some servers report a new date every time for the same file: tick this for them, or every resume starts over. See <a href="guide-resume-broken-download.html">Resume a broken download</a>.</p>
+<p><a id="exit-when-done"></a></p>
+<h2 id="quit-mdm-when-everything-is-downloaded">Quit MDM when everything is downloaded</h2>
+<p><strong>Exit MDM when all downloads finish</strong> is off by default. Once a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue&#39;s start time (and no archive is still being extracted, and no failed download is about to be tried again), MDM exits, as a queue&#39;s <strong>Exit MazeDownloadManager when done</strong> does. A window counts down 10 seconds first, with <strong>Exit now</strong> and <strong>Cancel</strong>; Cancel keeps MDM open. Torrents that are only sharing after they finish don&#39;t keep it open, and exiting stops their sharing. To turn the computer off instead, use the Scheduler (<a href="guide-download-overnight.html">Download overnight</a>).</p>
+<p><a id="duplicates"></a></p>
+<h2 id="when-the-same-link-is-added-twice">When the same link is added twice</h2>
+<p><strong>If a duplicate download link is added</strong> decides what a link already in the list does:</p>
+<ul>
+<li><strong>Show a dialog and ask what to do.</strong> (the default)</li>
+<li><strong>Add the duplicate with a numbered file name</strong>: a second download, saved under a numbered name, such as <code>report (1).pdf</code>.</li>
+<li><strong>Add the duplicate and overwrite the existing file</strong>.</li>
+<li><strong>If existing file is complete, show download complete dialog; otherwise resume it.</strong></li>
+</ul>
+<p><img src="images/help/downloads-duplicates.webp" width="430" height="53" loading="lazy" alt="Options, Downloads: If a duplicate download link is added, and its choice">
+<em>What a link already in the list does.</em></p>
+<p><a id="virus-checking"></a></p>
+<h2 id="virus-checking-greyed">Virus checking (greyed)</h2>
+<p><strong>Virus checking settings → Edit...</strong> is greyed. MDM doesn&#39;t run a virus scanner after a download. Your system&#39;s own protection still checks the files: with <strong>Mark downloaded files as coming from the internet</strong> on (<a href="options-save-to.html#mark-of-the-web">Save to</a>), Windows checks a program with SmartScreen before it first runs, as it does for a browser&#39;s downloads.</p>
+<p><a id="user-agent"></a></p>
+<h2 id="change-the-user-agent-mdm-sends">Change the User-Agent MDM sends</h2>
+<p><strong>User-Agent for manually added downloads</strong> is how MDM names itself to servers for the downloads you add yourself (<strong>Add URL</strong>, the clipboard, a batch, Link grabber). With <strong>Automatic</strong> ticked (the default), MDM introduces itself as your default browser: the User-Agent that browser sends, at the version you have installed (Chrome, Edge, Brave, Opera, Vivaldi, Firefox or Safari). The box shows it, and pointing at it names the browser. When MDM doesn&#39;t recognise your default browser, it sends a current Chrome&#39;s.</p>
+<p>To send your own:</p>
+<ol>
+<li>Untick <strong>Automatic</strong>.</li>
+<li>Type the User-Agent in the box.</li>
+<li>Click <strong>OK</strong>. Tick <strong>Automatic</strong> again to go back.</li>
+</ol>
+<p>Downloads from the browser use that browser&#39;s own User-Agent, the one your sign-in and the site&#39;s checks know; the one typed here doesn&#39;t replace it. If a site turns a browser&#39;s User-Agent away, MDM asks once more with the one typed here (with <strong>Automatic</strong>, with Internet Explorer&#39;s). If a site&#39;s bot check refuses it, and the way a browser connects too, MDM asks once more under its own name, <code>MisterDownloadManager/</code> and its version (or the one typed here), and remembers that site until MDM closes. One site only? Give it a User-Agent of its own with <a href="options-connection.html#site-rules">Site rules</a>.</p>
+<p><img src="images/help/downloads-user-agent.webp" width="430" height="76" loading="lazy" alt="Options, Downloads: User-Agent for manually added downloads, with Automatic ticked and your default browser&#39;s User-Agent">
+<em>Untick Automatic to type a User-Agent of your own.</em></p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-connection.html">Options: Connection →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

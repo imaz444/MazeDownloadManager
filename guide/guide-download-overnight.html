@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial: download overnight: MazeDownloadManager</title>
+<meta name="description" content="Queue big files during the day and let MDM download them at night, when nobody needs the connection. It can turn the computer off when it is">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-download-overnight.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Tutorial: download overnight">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-download-overnight.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Tutorial: download overnight</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#1-put-the-downloads-in-a-queue">1. Put the downloads in a queue</a></li><li><a href="#2-set-the-start-time">2. Set the start time</a></li><li><a href="#3-choose-how-many-run-at-once">3. Choose how many run at once</a></li><li><a href="#4-decide-what-happens-at-the-end-optional">4. Decide what happens at the end (optional)</a></li><li><a href="#5-apply-and-leave-mdm-running">5. Apply and leave MDM running</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Queue big files during the day and let MDM download them at night, when nobody needs the connection. It can turn the computer off when it is done.</p>
+<h2 id="1-put-the-downloads-in-a-queue">1. Put the downloads in a queue</h2>
+<p>For new downloads:</p>
+<ol>
+<li>Add the download as usual (<strong>Add URL</strong>, or from the browser).</li>
+<li>In <strong>Download File Info</strong>, click <strong>Download Later</strong>.</li>
+<li>Under <strong>Add to queue</strong>, pick <strong>Main download queue</strong>. Leave <strong>Start the queue now</strong> unticked. Click <strong>OK</strong>.</li>
+</ol>
+<p>For downloads already in the list:</p>
+<ol>
+<li>Select them (<strong>Ctrl+click</strong> for several).</li>
+<li>Right-click and choose <strong>Add to queue → Main download queue</strong>.</li>
+</ol>
+<p>The <strong>Q</strong> column now shows a queue icon for each of them.</p>
+<p><img src="images/help/overnight-later.webp" width="570" height="207" loading="lazy" alt="Download File Info with Download Later ringed">
+<em>Download Later puts it in a queue instead of starting it.</em></p>
+<h2 id="2-set-the-start-time">2. Set the start time</h2>
+<ol>
+<li>Click <strong>Scheduler</strong> on the toolbar (or <strong>Downloads → Scheduler</strong>).</li>
+<li>Select <strong>Main download queue</strong> on the left. The <strong>Schedule</strong> tab opens.</li>
+<li>Tick <strong>Start download at</strong> and set the time, for example 1:00:00 AM. Click the hours and use the arrows or type the number.</li>
+<li>Choose <strong>Daily</strong> and tick the days, or <strong>Once at</strong> and pick a date.</li>
+<li>To stop in the morning whatever is left, tick <strong>Stop download at</strong> and set a time, for example 7:00:00 AM.</li>
+</ol>
+<p><img src="images/help/overnight-start.webp" width="412" height="162" loading="lazy" alt="The Scheduler&#39;s Schedule tab: Start download at, Once at or Daily, and Stop download at">
+<em>1 the start time, 2 once or daily, 3 a stop time if you want one.</em></p>
+<h2 id="3-choose-how-many-run-at-once">3. Choose how many run at once</h2>
+<ol>
+<li>Open the <strong>Files in the queue</strong> tab.</li>
+<li>Set <strong>Download [N] files at the same time</strong>. Four is the default. Use 1 to download them one by one.</li>
+<li>The list shows the order they will run in. Use the arrow buttons under it to move a download up or down.</li>
+</ol>
+<h2 id="4-decide-what-happens-at-the-end-optional">4. Decide what happens at the end (optional)</h2>
+<p>Back on the <strong>Schedule</strong> tab:</p>
+<ul>
+<li>Tick <strong>Turn off computer when done</strong> and choose <strong>Shut down</strong>, <strong>Sleep</strong> or <strong>Hibernate</strong>. MDM waits until no download is running or finishing any more (the ones outside the queue too), then shows a 30-second countdown, so you can still cancel if you&#39;re at the computer.</li>
+<li>Or tick <strong>Exit MazeDownloadManager when done</strong>.</li>
+</ul>
+<p><img src="images/help/overnight-done.webp" width="420" height="122" loading="lazy" alt="The Scheduler&#39;s choices for when the queue is done, Turn off computer when done among them">
+<em>When the queue is done: open a file, quit MDM, or turn the computer off.</em></p>
+<h2 id="5-apply-and-leave-mdm-running">5. Apply and leave MDM running</h2>
+<ol>
+<li>Click <strong>Apply</strong>, then <strong>Close</strong>.</li>
+<li>Leave MDM running. Closing the main window is fine: MDM keeps going in the tray. Don&#39;t use <strong>Tasks → Exit</strong>.</li>
+<li>Make sure the computer doesn&#39;t go to sleep before the start time. Once the downloads are running, MDM keeps the computer from going to sleep by itself until they&#39;re done; the screen still turns off as usual.</li>
+</ol>
+<p>At the start time the queue starts on its own. In the morning, the finished files are under <strong>Finished</strong> in the categories.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="queues-and-scheduler.html">Everything the Scheduler can do →</a></li>
+<li><a href="guide-keep-speed-for-everything-else.html">Keep some speed for everything else →</a></li>
+<li><a href="troubleshooting.html#the-scheduler-didnt-start-the-queue">If the queue didn&#39;t start →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

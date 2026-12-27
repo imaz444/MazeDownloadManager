@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting started: MazeDownloadManager</title>
+<meta name="description" content="MDM runs on Windows 10 and Windows 11 (x64, ARM64 and 32-bit), and on 64-bit Linux (x86-64 and ARM64): see On Linux. Builds for macOS are new: see On a">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/getting-started.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Getting started">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/getting-started.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Getting started</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#choose-a-download">Choose a download</a></li><li><a href="#install-with-the-setup">Install with the setup</a></li><li><a href="#use-a-zip-copy">Use a zip copy</a></li><li><a href="#first-start-and-the-language">First start and the language</a></li><li><a href="#the-video-helpers">The video helpers</a></li><li><a href="#the-main-window">The main window</a></li><li><a href="#dark-mode">Dark mode</a></li><li><a href="#themes">Themes</a></li><li><a href="#the-tray-icon">The tray icon</a></li><li><a href="#mini-mode">Mini mode</a></li><li><a href="#the-help-menu">The Help menu</a></li><li><a href="#where-mdm-keeps-its-data">Where MDM keeps its data</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>MDM runs on Windows 10 and Windows 11 (x64, ARM64 and 32-bit), and on 64-bit Linux (x86-64 and
+ARM64): see <a href="#on-linux">On Linux</a>. Builds for macOS are new: see
+<a href="#on-a-mac">On a Mac</a>.</p>
+<h2 id="choose-a-download">Choose a download</h2>
+<p>Every version is on the <a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases</a> page. For Windows there are three files:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MazeDownloadManager-&lt;version&gt;-setup.exe</code></td>
+<td>The installer. Pick this one unless you have a reason not to. It can set up browser integration and open <code>.torrent</code> files and magnet links with MDM.</td>
+</tr>
+<tr>
+<td><code>MazeDownloadManager-&lt;version&gt;-portable.zip</code></td>
+<td>A portable copy. The download list and settings stay in a <code>data</code> folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See <a href="portable.html">Portable mode</a>.</td>
+</tr>
+<tr>
+<td><code>MazeDownloadManager-&lt;version&gt;-x64.zip</code></td>
+<td>The same programs without an installer. It keeps its data in <code>%APPDATA%\misterdownloadmanager</code>, like an installed copy.</td>
+</tr>
+</tbody></table></div>
+<p>These three are for 64-bit Windows on an Intel or AMD processor (x64), the usual PC. From
+version 0.6.0, each comes for two more kinds of PC too, with the processor in its name:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Files</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>...-setup-arm64.exe</code>, <code>...-portable-arm64.zip</code>, <code>...-arm64.zip</code></td>
+<td><strong>Windows on ARM</strong> (PCs with a Snapdragon or another ARM processor). On Windows 11 the x64 files run there too, translated by Windows, more slowly. The ARM64 setup installed over the x64 one replaces it; your list and settings stay, as they are kept in your profile, not with the program.</td>
+</tr>
+<tr>
+<td><code>...-setup-x86.exe</code>, <code>...-portable-x86.zip</code>, <code>...-x86.zip</code></td>
+<td><strong>32-bit Windows 10.</strong> Not sure which you have? <strong>Settings → System → About → System type</strong> says it. MDM&#39;s own ffmpeg comes with it there too, as on 64-bit Windows (<a href="video.html#yt-dlp-and-ffmpeg">Video</a>).</td>
+</tr>
+<tr>
+<td><code>...-setup-win7-x64.exe</code>, <code>...-setup-win7-x86.exe</code> and their zips</td>
+<td><strong>Windows 7 SP1</strong>, 64-bit and 32-bit, from version 0.6.0 (none in 0.5.2): a build of its own, tried on Windows 7 virtual machines, not yet on a real Windows 7 PC. See <a href="windows-7.html">Windows 7</a> for what it needs and what differs there.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Help → Check for updates</strong> updates each copy to the files for its own processor.</p>
+<p>As its last step, the setup checks that MDM can run on this PC. If a Microsoft component MDM needs
+is missing (the Visual C++ Redistributable), it says so and offers to download it from Microsoft
+and install it, then checks again; you can also go on without it. If MDM can&#39;t find a way to draw
+its windows (a graphics driver missing or too old), the setup explains what to do. See
+<a href="troubleshooting.html#the-setup-or-mdm-wont-start">The setup or MDM won&#39;t start</a>.</p>
+<h3 id="with-winget">With WinGet</h3>
+<p>MDM is also in <a href="https://learn.microsoft.com/windows/package-manager/winget/">WinGet</a>, Windows&#39; package manager. In a terminal, the first line installs MDM and the second updates it to the latest version:</p>
+<pre><code>winget install AhmedNefzaoui.MisterDownloadManager
+winget upgrade AhmedNefzaoui.MisterDownloadManager
+</code></pre>
+<p>WinGet downloads the setup and installs MDM without the setup&#39;s questions.</p>
+<h3 id="on-linux">On Linux</h3>
+<p>MDM runs on 64-bit Linux with a desktop session. It is tested on Ubuntu 24.04, Debian 12 and
+Fedora, with GNOME, KDE Plasma, Xfce and Cinnamon, on X11 and in Wayland sessions. Pick one
+of these files (up to version 0.2.4, their names end in <code>-experimental</code>, as in
+<code>...-linux-x86_64-experimental.deb</code>). From version 0.6.0, each also comes for 64-bit
+ARM computers, with <code>arm64</code> in place of <code>x86_64</code> (<code>...-linux-arm64.deb</code>); they are built and
+tested on GitHub&#39;s ARM machines. On ARM, MDM doesn&#39;t download gallery-dl itself (its author
+builds none for it): install it with your system&#39;s packages or pip.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>...-linux-x86_64.deb</code></td>
+<td>For Ubuntu, Debian, Mint and Pop!_OS: <code>sudo apt install ./&lt;file&gt;.deb</code>. It brings the libraries MDM needs.</td>
+</tr>
+<tr>
+<td><code>...-linux-x86_64.rpm</code></td>
+<td>For Fedora, openSUSE and RHEL: <code>sudo dnf install ./&lt;file&gt;.rpm</code>. It brings the libraries MDM needs.</td>
+</tr>
+<tr>
+<td><code>...-linux-x86_64.AppImage</code></td>
+<td>Runs on most distributions: make it executable (<code>chmod +x</code>) and run it. It updates itself in place (<strong>Help → Check for updates</strong>).</td>
+</tr>
+<tr>
+<td><code>...-linux-x86_64.tar.gz</code></td>
+<td>The plain programs, for any distribution.</td>
+</tr>
+</tbody></table></div>
+<p><img src="images/main-linux.webp" width="930" height="507" loading="lazy" alt="MDM&#39;s main window on Ubuntu 24.04&#39;s GNOME desktop: the categories and a list of downloads, each with the desktop&#39;s icon for its type">
+<em>MDM on Ubuntu&#39;s GNOME desktop, with the desktop&#39;s own file icons.</em></p>
+<p>Browser integration is set up by MDM itself at each start (the browsers installed then are found); add the extension as in <a href="browser-integration.html">Browser integration</a>. Firefox installed as a Snap (Ubuntu&#39;s) reaches MDM once you allow it; other Snap and Flatpak browsers can&#39;t (see <a href="browser-help.html#linux-sandbox">Flatpak and Snap browsers</a>). The tray icon, Dark Mode support and Launch on startup work on GNOME (Ubuntu&#39;s), KDE Plasma, Xfce and Cinnamon. Running downloads show their progress on MDM&#39;s icon in docks that can show it, such as Ubuntu Dock and KDE Plasma&#39;s task manager, as on the Windows taskbar (<a href="download-list.html#progress-on-the-taskbar-and-the-dock">more</a>).</p>
+<p><img src="images/browser-offer-linux.webp" width="520" height="309" loading="lazy" alt="The window that offers the browser extension on Linux: Google Chrome and Mozilla Firefox, each with Add the extension">
+<em>MDM finds the browsers installed and offers each one its extension.</em></p>
+<p>In a Wayland session the windows go through XWayland or Wayland (below). Not there yet on Linux: screen
+readers (Orca) don&#39;t read MDM&#39;s windows; browsers installed as a Flatpak can&#39;t reach MDM (Firefox
+from Flathub may, through the desktop as the Snap does, but that isn&#39;t checked yet); and <strong>View →
+Draw with → Vulkan</strong> is a choice, OpenGL stays the default.</p>
+<p>In a Wayland session, MDM chooses its windows&#39; system as it starts, the same way however it was started (its menu entry, the browser&#39;s helper, the session&#39;s autostart). Its windows run through XWayland where X11 programs look right: X11 is what lets MDM hide its window in the notification area, and there a menu or drop-down list is a window of its own, free to open past MDM&#39;s window (on Wayland they are drawn in the window, at the click, though one taller than the window is cut at its edge). That is GNOME and KDE Plasma, which tell X11 programs the screen&#39;s scale, and any desktop whose screens aren&#39;t scaled. On a scaled screen where nothing tells X11 programs the scale (Hyprland, labwc, sway and other wlroots compositors), the compositor would scale MDM&#39;s windows up, blurry, so MDM uses Wayland&#39;s own windows there. <strong>View → Window system</strong> picks <strong>X11 (XWayland)</strong> or <strong>Wayland</strong> instead, from the next start, for every way MDM starts (<strong>Automatic</strong> goes back to MDM&#39;s choice); <code>MDM_WAYLAND=1</code> or <code>MDM_WAYLAND=0</code> decides for one start. If the system lacks a library X11 windows need (such as libxkbcommon-x11, which the .deb and .rpm bring but the AppImage and the tar.gz can&#39;t), MDM opens on Wayland instead; with no window system it can use, it names what&#39;s missing and the command that installs it.</p>
+<p>The windows are the ones described in this help, with the desktop&#39;s fonts, file icons and title
+bars:</p>
+<ul>
+<li><img src="images/add-url-linux.webp" width="560" height="130" loading="lazy" alt="Add URL on Linux, with its address box">
+<em>Add URL.</em></li>
+<li><img src="images/progress-linux.webp" width="548" height="449" loading="lazy" alt="A download&#39;s progress window on Linux: its speed, time left and connections">
+<em>A download&#39;s progress.</em></li>
+<li><img src="images/add-torrent-linux.webp" width="600" height="497" loading="lazy" alt="Add torrent on Linux, with the torrent&#39;s files">
+<em>Add torrent.</em></li>
+<li><img src="images/scheduler-linux.webp" width="651" height="542" loading="lazy" alt="The Scheduler on Linux">
+<em>The Scheduler.</em></li>
+<li><img src="images/options-linux.webp" width="430" height="543" loading="lazy" alt="Options on its Connection page, on Linux">
+<em>Options.</em></li>
+</ul>
+<p>And on the other desktops it was checked on:</p>
+<ul>
+<li><img src="images/kde-main-linux.webp" width="930" height="498" loading="lazy" alt="MDM&#39;s main window on KDE Plasma">
+<em>KDE Plasma.</em></li>
+<li><img src="images/cinnamon-main-linux.webp" width="930" height="507" loading="lazy" alt="MDM&#39;s main window on Cinnamon">
+<em>Cinnamon.</em></li>
+<li><img src="images/xfce-main-linux.webp" width="940" height="504" loading="lazy" alt="MDM&#39;s main window on Xfce">
+<em>Xfce.</em></li>
+</ul>
+<p><a id="uninstall-linux"></a></p>
+<h4 id="uninstall-on-linux">Uninstall on Linux</h4>
+<p><code>sudo apt remove misterdownloadmanager</code> (or <code>sudo dnf remove misterdownloadmanager</code>) removes the
+programs, and the small files that tell your browsers where MDM&#39;s helper is: the .deb and .rpm
+install those for everyone (in <code>/etc</code> and <code>/usr/lib</code>), for Chrome, Chromium, Edge, Brave, Vivaldi,
+Helium and Firefox (the Snap too), so MDM doesn&#39;t write them in your home folder. For the AppImage
+or the tar.gz, delete the file or the folder.</p>
+<p>What MDM keeps in your home folder stays, as with any package: your list and settings
+(<code>~/.local/share/misterdownloadmanager</code>), the AppImage&#39;s and the tar.gz&#39;s browser files, and
+those of the browsers that read them only there (Opera, Helium, Thorium, and Firefox&#39;s forks:
+Zen, LibreWolf, Floorp, Waterfox). A package can&#39;t remove those: it never touches
+home folders. Without MDM they lead nowhere, so the extension says it can&#39;t reach MDM. To remove
+them as well, run this as each user who used MDM, <strong>before</strong> uninstalling:</p>
+<pre><code class="language-sh">mazedownloadmanager-nmhost --unregister
+</code></pre>
+<p>(From the AppImage: <code>~/.local/share/misterdownloadmanager/browser-host/mazedownloadmanager-nmhost --unregister</code>.)
+Already uninstalled? This removes the same files:</p>
+<pre><code class="language-sh">find ~/.mozilla ~/.librewolf ~/.config -name com.misterdownloadmanager.host.json -delete 2&gt;/dev/null
+</code></pre>
+<h3 id="on-a-mac">On a Mac</h3>
+<p>The macOS builds are fresh: I haven&#39;t tried them on a Mac myself yet,
+so you&#39;d be among the first. Please
+<a href="https://github.com/imaz444/MazeDownloadManager/issues/new">tell me how it went</a>, good or bad.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>...-macos-arm64.dmg</code></td>
+<td>For a Mac with Apple Silicon (M1 or later: <strong>Apple menu → About This Mac</strong> shows a <em>Chip</em>). Open it and drag MazeDownloadManager to Applications. macOS asks before its first start, because the app isn&#39;t notarized by Apple: right-click it and choose <strong>Open</strong> (on macOS 15 and later: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>).</td>
+</tr>
+<tr>
+<td><code>...-macos-x86_64.dmg</code></td>
+<td>The same, for a Mac with an Intel processor (About This Mac shows a <em>Processor</em>).</td>
+</tr>
+</tbody></table></div>
+<p>Up to version 0.5.2, their names end in <code>-experimental</code>.</p>
+<p>Browser integration is set up by MDM itself at each start (the browsers installed then are found); add the extension as in <a href="browser-integration.html">Browser integration</a>.</p>
+<h2 id="install-with-the-setup">Install with the setup</h2>
+<ol>
+<li>Run <code>MazeDownloadManager-&lt;version&gt;-setup.exe</code>.</li>
+<li>Choose the language. Windows&#39; display language is already selected. The setup offers every language MDM has, and MDM starts in the one you pick.</li>
+<li>Choose whether to install for you only or for everyone on the computer. For you only needs no administrator rights and goes to <code>%LOCALAPPDATA%\Programs\MazeDownloadManager</code>. For everyone goes to <code>Program Files</code>.</li>
+<li>Pick what the setup should do:<ul>
+<li><strong>Set up browser integration (Chrome, Edge, Brave, Firefox)</strong></li>
+<li><strong>Open .torrent files and magnet links with MazeDownloadManager</strong></li>
+<li><strong>Start MazeDownloadManager when Windows starts</strong></li>
+<li><strong>Create a desktop shortcut</strong> (off unless you tick it)</li>
+</ul>
+</li>
+<li>Click <strong>Install</strong>, then <strong>Finish</strong> to start MDM.</li>
+</ol>
+<p>If MDM is already running, the setup asks it to save and close first. To update, use <strong>Help → Check for updates → Update now</strong>, or run the setup of the new version (or update with <a href="#with-winget">WinGet</a>); your list and settings stay.</p>
+<p>Browser integration needs one more step in each browser: adding the extension. MDM&#39;s <strong>Add MazeDownloadManager to your browser</strong> window leads you through it: see <a href="guide-catch-browser-downloads.html">Catch downloads from your browser</a>.</p>
+<h3 id="uninstall">Uninstall</h3>
+<p>Uninstall MDM from Windows <strong>Settings → Apps</strong>. The uninstaller asks whether to delete your download list and settings too. Your downloaded files are never touched.</p>
+<h2 id="use-a-zip-copy">Use a zip copy</h2>
+<ol>
+<li>Unzip the file to a folder you can write to (not straight into <code>Program Files</code>).</li>
+<li>Run <code>mazedownloadmanager.exe</code>.</li>
+</ol>
+<p>The zips hold the same programs as the setup: the app, <code>mazedownloadmanager-cli.exe</code> (downloads from the command line; see <a href="command-line.html">Command line and automation</a>) and the <code>extension</code> folder.</p>
+<h2 id="first-start-and-the-language">First start and the language</h2>
+<p>On its first start MDM opens one <strong>Welcome to MazeDownloadManager</strong> window that walks you
+through what it needs, a step at a time: the steps are named on top, <strong>Back</strong> and <strong>Next</strong> move
+between them, and <strong>Finish</strong> on the last one closes it. Each step can be passed with <strong>Next</strong>
+without doing anything, <strong>Close</strong> or the window&#39;s × ends the setup at any step, and once it is
+finished or closed it doesn&#39;t come back: everything in it stays in the menus. Steps that aren&#39;t
+needed are left out.</p>
+<ol>
+<li><p><strong>Language.</strong></p>
+<ul>
+<li><strong>Installed with the setup:</strong> MDM starts in the language you chose in the setup, and this
+step is left out.</li>
+<li><strong>Otherwise:</strong> the list of languages, each with its flag and its own name. Click yours: the
+window switches to it at once, right to left for Arabic, Hebrew, Persian and Urdu.</li>
+</ul>
+<p>You can change it at any time in <strong>View → Language</strong>. More in <a href="languages.html">Languages</a>.</p>
+<p><img src="images/help/first-language.webp" width="520" height="545" loading="lazy" alt="The first start&#39;s setup at its Language step: every language with its flag, its own name and its English name">
+<em>Pick your language. View → Language changes it later.</em></p>
+</li>
+<li><p><strong>Video helpers</strong> (below).</p>
+</li>
+<li><p><strong>Browser extension</strong>: each browser MDM found, with <strong>Add the extension</strong> for it, as in
+<a href="browser-integration.html#set-it-up">Browser integration</a>. Left out when a browser&#39;s extension
+already reached MDM, or in a portable copy.</p>
+</li>
+</ol>
+<h2 id="the-video-helpers">The video helpers</h2>
+<p>The setup&#39;s second step offers MDM&#39;s free video helpers: <strong>yt-dlp</strong>, which finds the video on a
+page, <strong>ffmpeg</strong>, which joins its picture and sound (MDM&#39;s own build on Windows, Linux and macOS; on Windows it comes with MDM and is already there; your system&#39;s counts),
+and <strong>Node.js</strong>, which YouTube needs, when your computer has no JavaScript runtime. Each says
+whether it is already there; one that isn&#39;t has its own <strong>Install</strong> button, and <strong>Yes, download
+them (recommended)</strong> gets every one that is missing. They download in the background, about
+100 MB, once, each with its progress in its row, and go on if you close the window. Nothing is
+downloaded until you press one. <strong>Next</strong> leaves them for later: the video window offers them when
+you first need them. The step is left out when they are all there. More in <a href="video.html">Videos</a>.</p>
+<p><img src="images/help/first-helpers.webp" width="520" height="545" loading="lazy" alt="The setup&#39;s Video helpers step: yt-dlp and ffmpeg, each with its Install button, and Yes, download them (recommended)">
+<em>Install one, or download them all at once; Next leaves them for later.</em></p>
+<h2 id="the-main-window">The main window</h2>
+<p><img src="images/help/main-window.webp" width="930" height="500" loading="lazy" alt="The main window: the menu bar, the toolbar, the categories on the left and the download list on the right">
+<em>1 the menu bar, 2 the toolbar, 3 the categories, 4 the download list.</em></p>
+<p>From top to bottom:</p>
+<ul>
+<li><strong>Menu bar.</strong><ul>
+<li><strong>Tasks</strong> — add downloads, torrents, magnet links, batch downloads and videos from a page; <strong>Torrent settings</strong>; <strong>Link grabber</strong>; <strong>RSS feeds</strong>; show the drop target; import and export the list; exit.</li>
+<li><strong>File</strong> — the selected download: <strong>Stop Download</strong>, <strong>Remove</strong>, <strong>Download Now</strong>, <strong>Redownload</strong>.</li>
+<li><strong>Downloads</strong> — <strong>Pause All</strong>, <strong>Stop All</strong>, <strong>Delete All Completed</strong>, <strong>Delete Missing</strong>, <strong>Find</strong>, the <strong>Scheduler</strong>, queues, the <strong>Speed Limiter</strong> and <strong>Options</strong>.</li>
+<li><strong>View</strong> — show or hide the categories, <strong>Mini mode</strong> (<a href="#mini-mode">a small window of the running downloads</a>), sort the list (<strong>Arrange files</strong>), <strong>Dark Mode support</strong>, <strong>Always dark</strong>, <strong>Theme</strong>, <strong>Interface size</strong> (every window larger, 100 % to 200 %; <strong>Ctrl +</strong>, <strong>Ctrl −</strong> and <strong>Ctrl 0</strong> too), <strong>Font</strong> (the interface&#39;s own font file and text size, apart from <strong>Interface size</strong>), <strong>Text</strong> (Windows: smooth or classic letters), <strong>Draw with</strong> (OpenGL, or Direct3D on Windows, Vulkan on Linux, Metal on macOS; <strong>Software</strong> on Windows and Linux, for a graphics driver that draws MDM wrongly) and <strong>Language</strong>.</li>
+<li><strong>Help</strong> — help pages and tutorials (on the website, in your language when it has it), <strong>Keyboard shortcuts</strong>, <strong>Report a problem</strong>, <strong>Check for updates</strong>, <strong>About</strong>, <strong>Tell a friend</strong> and <strong>Support MDM</strong> (its creator&#39;s GitHub Sponsors page: optional, nothing in MDM changes).</li>
+</ul>
+</li>
+<li><strong>Toolbar.</strong> <strong>Add URL</strong>, <strong>Add Torrent</strong>, <strong>Resume</strong>, <strong>Stop</strong>, <strong>Stop All</strong>, <strong>Delete</strong>, <strong>Delete Completed</strong>, <strong>Delete Missing</strong>, <strong>Options</strong>, <strong>Scheduler</strong>, <strong>Start Queue</strong>, <strong>Stop Queue</strong>. The small arrow next to <strong>Add Torrent</strong>, <strong>Start Queue</strong> and <strong>Stop Queue</strong> opens more choices.</li>
+<li><strong>Categories</strong> (left). Choose what the list shows: <strong>All Downloads</strong>, <strong>Unfinished</strong>, <strong>Finished</strong> and <strong>Queues</strong>, each with its categories. Drag the gap between the pane and the list to make it wider.</li>
+<li><strong>Download list</strong> (right). One row per download. See <a href="download-list.html">The download list</a>.</li>
+</ul>
+<h2 id="dark-mode">Dark mode</h2>
+<p>MDM follows your system: when Windows (or your desktop&#39;s light/dark preference on Linux and macOS) is set to dark mode, so is MDM. To keep MDM light whatever the system does, turn off <strong>View → Dark Mode support</strong>. To keep it dark whatever the system does, for example on a desktop that reports no preference, turn on <strong>View → Always dark</strong>.</p>
+<p><img src="images/help/view-dark-mode.webp" width="230" height="300" loading="lazy" alt="The View menu open, with Dark Mode support and Always dark">
+<em>1 Dark Mode support follows the system; 2 Always dark keeps MDM dark.</em></p>
+<h2 id="themes">Themes</h2>
+<p><strong>View → Theme</strong> changes MDM&#39;s look at once, keeping its layout:</p>
+<ul>
+<li><strong>Classic</strong>: MDM&#39;s own look, the default.</li>
+<li><strong>Native</strong>: your system&#39;s colours. Windows&#39; accent colour (Settings → Personalization →
+Colors) and, when it is on, its contrast theme; the desktop&#39;s accent colour and its higher
+contrast setting on Linux (GNOME 47 and later, KDE Plasma); the accent colour on macOS. It
+follows them when you change them.</li>
+<li><strong>High contrast</strong>: black and white, a bright accent, every edge drawn, text at 7:1 or more.</li>
+<li><strong>Metro</strong>: Windows 8&#39;s flat look: square corners, flat buttons and boxes, a coloured title bar
+with the title centred (on Windows, where MDM draws it), and one-colour icons (Microsoft&#39;s
+Fluent UI System Icons).</li>
+<li><strong>Adwaita</strong>: GNOME&#39;s look: round corners, flat grey buttons, a rounded focus ring, GNOME&#39;s
+check boxes, a header bar with the title in bold and round buttons (on Windows, where MDM
+draws it), and GNOME&#39;s Adwaita icons, in colour for files and categories, one colour in the
+toolbar.</li>
+<li><strong>Breeze</strong>: KDE Plasma&#39;s look: rounded corners, buttons and boxes that take the accent&#39;s edge
+under the pointer or when focused, KDE&#39;s check boxes and focus frame, KDE&#39;s title bar with the
+title centred and round buttons (on Windows, where MDM draws it), and KDE&#39;s Breeze icons.</li>
+<li><strong>Luna</strong>: Windows XP&#39;s look: buttons shaded from white with an orange glow under the pointer,
+green ticks, square text boxes, progress in green blocks, a deep blue title bar with the title
+in bold (on Windows, where MDM draws it), and colourful icons drawn for MDM in that manner.</li>
+<li><strong>Aero</strong>: Windows 7&#39;s look: glossy buttons that turn light blue under the pointer, quiet check
+boxes, a glossy green progress bar, a glassy title bar with the title on a soft glow (on
+Windows), and glossy icons drawn for MDM in that manner.</li>
+<li><strong>Aqua</strong>: Mac OS X&#39;s look: gel buttons round at the ends (the default one blue), glossy check
+boxes, a blue focus ring, a blue gel progress bar, a grey title bar with small round buttons
+(on Windows), and icons drawn for MDM in that manner.</li>
+<li><strong>Emerald</strong>: a white canvas with one near-black ink and a ladder of
+neutral greys for structure, emerald fills that always carry near-black text rather than white,
+6-point corners on every control, and Metro&#39;s one-colour icons.</li>
+</ul>
+<p><img src="images/help/view-theme.webp" width="366" height="424" loading="lazy" alt="View → Theme open: Classic, Native, High contrast, Metro, Adwaita, Breeze, Luna, Aero, Aqua and Emerald, and Open themes folder">
+<em>View → Theme switches at once, keeping the layout.</em></p>
+<ul>
+<li><img src="images/help/theme-classic.webp" width="560" height="260" loading="lazy" alt="The main window&#39;s toolbar and categories in the Classic theme">
+<em>Classic</em></li>
+<li><img src="images/help/theme-high-contrast.webp" width="560" height="260" loading="lazy" alt="The main window&#39;s toolbar and categories in the High contrast theme">
+<em>High contrast</em></li>
+<li><img src="images/help/theme-adwaita.webp" width="560" height="260" loading="lazy" alt="The main window&#39;s toolbar and categories in the Adwaita theme">
+<em>Adwaita</em></li>
+<li><img src="images/help/theme-breeze.webp" width="560" height="260" loading="lazy" alt="The main window&#39;s toolbar and categories in the Breeze theme">
+<em>Breeze</em></li>
+</ul>
+<p>Each has a light and a dark side: <strong>Dark Mode support</strong> and <strong>Always dark</strong> choose between
+them as before. Theme files you put in the themes folder (<strong>View → Theme → Open themes folder</strong>)
+are listed there too, and so are Base16 and pywal colour schemes (<strong>View → Theme → Add a theme
+file…</strong>; <strong>pywal</strong> follows <code>wal</code> as it runs): <a href="themes.html">Themes</a> says where that folder is, what
+a theme file holds (<code>inherits</code>, colours, sizes, control shapes, icons), how a scheme&#39;s colours are
+used, and how to make and share one.</p>
+<h2 id="the-tray-icon">The tray icon</h2>
+<p>Closing the main window doesn&#39;t quit MDM. It hides in the notification area, and downloads, queues and schedules carry on. To make closing quit (a portable copy&#39;s folder can then be deleted), untick <strong>Options → General → Keep running when closing the window</strong>. If there is no icon for MDM at all — not in the notification area, nor behind the ^ hidden icons — the window minimizes to the taskbar instead, so downloads continue and there is a way back. An icon behind ^ can be clicked to bring the window back, and starting MDM again always does. On macOS the Dock icon stays visible by default. To hide it as well, enable <strong>Options → General → Hide the Dock icon when closing the main window</strong>. Reopening the main window restores the Dock icon. If macOS cannot place the menu bar icon, the Dock provides a way back. <strong>Cmd+Q</strong> quits MDM.</p>
+<p>On macOS, <strong>Options → General → Launch MazeDownloadManager on startup</strong> starts MDM in the menu bar when you sign in, with its main window hidden. Turn the option off to skip the login launch.</p>
+<p>On macOS, right-click the menu bar icon and choose <strong>Open MazeDownloadManager</strong> or a running download. Each download shows its file name and, when the total size is known, its percentage. Choosing a download opens its progress window and keeps the main window hidden if you closed it. Download complete can appear there too, according to your completion dialog and snooze settings.</p>
+<p>On Linux this needs a tray, which most desktops have (KDE Plasma, Xfce, Cinnamon, Ubuntu&#39;s GNOME or GNOME with the AppIndicator extension, waybar&#39;s tray). On a desktop without one (some tiling window managers), closing the window quits MDM, since there would be nowhere to bring it back from.</p>
+<p>On KDE Plasma and GNOME the icon takes the panel&#39;s colour, light on a dark panel and dark on a light one, like the other icons there. It comes with the .deb and .rpm packages. The AppImage, the tar.gz (until you copy its <code>misterdownloadmanager-symbolic.svg</code> into <code>~/.local/share/icons/hicolor/scalable/apps/</code>), a Flatpak and other desktops show MDM&#39;s colour icon.</p>
+<p><img src="images/tray-linux.webp" width="320" height="490" loading="lazy" alt="MDM&#39;s icon in the top bar of Ubuntu&#39;s GNOME, its menu open: Open MazeDownloadManager, Add new download, Add batch download, Downloads in progress, Speed Limiter, Scheduler, the main queue, Options and Exit">
+<em>The tray icon&#39;s menu on Ubuntu&#39;s GNOME.</em></p>
+<ul>
+<li>Click the tray icon to see what is downloading: a small panel over the icon lists each running download with its progress bar, how far it is (its share, how much has come of how much), its speed and the time left, and the progress window&#39;s <strong>Pause</strong> (then <strong>Resume</strong>; <strong>Stop and save</strong> for a live stream being recorded) and <strong>Cancel</strong> beside it. <strong>Open MazeDownloadManager</strong> at its bottom brings the window back. Its <strong>×</strong>, <strong>Esc</strong>, a click elsewhere or another click on the icon closes it.</li>
+<li>Double-click the tray icon to bring the window back straight away (Windows).</li>
+<li>Right-click it for <strong>Mini mode</strong> (below), <strong>Add new download</strong>, <strong>Add batch download</strong>, <strong>Downloads in progress</strong>, <strong>Speed Limiter</strong>, <strong>Scheduler</strong>, the main download queue, <strong>Options</strong> and <strong>Exit</strong>.</li>
+<li>On Windows and Linux, <strong>Downloads in progress</strong> lists the running downloads. On macOS they are at the top of the menu. Choose one to see its progress window.</li>
+<li><strong>Options → General → Show downloads when the notification area icon is clicked</strong> is ticked in a new copy of MDM. Untick it and a click on the icon brings the window back (or hides it there while it is in front), as it did before the panel. An MDM that was set up before the panel keeps that click: tick it to have the panel.</li>
+<li>On Linux the panel depends on the desktop&#39;s tray. KDE Plasma and Xfce send MDM the click, so the panel opens beside the icon. GNOME&#39;s AppIndicator extension may open the icon&#39;s menu on a left click instead, or send no place for the click: the panel then opens at the top right of the screen, under GNOME&#39;s top bar. In a native Wayland session the compositor decides where the panel goes and may not give it the focus, so a click elsewhere doesn&#39;t close it there: use its <strong>×</strong> or click the icon again. If the panel doesn&#39;t suit your desktop, untick the option above.</li>
+</ul>
+<p>Minimize hides the main window there too, while <strong>Minimize to the notification area</strong> is on in <strong>Options → General</strong>. It is on by default; where the tray has no icon, Minimize sends the window to the taskbar instead.</p>
+<p>A download&#39;s progress window can go there as well, with its Minimize or with its <strong>Hide to the notification area</strong> button: a short dash with an arrow down to the corner.</p>
+<p>On Windows that button is in the window&#39;s title bar, left of Minimize, and in the title bar&#39;s menu (Alt+Space). On Linux and macOS it&#39;s at the end of the tab row.</p>
+<p>To bring the window back, double-click the download in the list, choose its name in the macOS menu bar, or choose it under <strong>Downloads in progress</strong> on Windows and Linux.</p>
+<p>To quit, choose <strong>Tasks → Exit</strong>, press <strong>Cmd+Q</strong> on macOS, or choose <strong>Exit</strong> in the tray menu.</p>
+<h2 id="mini-mode">Mini mode</h2>
+<p>Mini mode is a small window of the running downloads that stays open while the main window is hidden in the notification area. Open it with <strong>View → Mini mode</strong> or <strong>Mini mode</strong> in the tray icon&#39;s menu (the menu bar icon&#39;s on macOS). It doesn&#39;t replace the main window: both can be open, and mini mode stays when you hide the main window.</p>
+<ul>
+<li>Each running download has a row with its name, its progress bar, how far it is (its share, how much has come of how much), its speed and the time left, with <strong>Pause</strong> (then <strong>Resume</strong>) and <strong>Cancel</strong> beside it. A download paused there stays in the list, with <strong>Resume</strong>, until it is resumed, cancelled or finished. Rows are added and removed as downloads start and stop; when more run than the window has room for, the line under them says how many more.</li>
+<li><strong>Open MazeDownloadManager</strong> at its bottom brings the main window back. Mini mode stays open.</li>
+<li>Drag its title to move it, and its bottom-right corner to make it larger or smaller. MDM remembers where it was, its size and whether it was open, for the next start.</li>
+<li>It stays on top of other windows. To let other windows cover it, untick <strong>Stay on top</strong> in its menu: right-click it, or click its <strong>⋯</strong> button. <strong>Mini mode</strong> in the tray icon&#39;s menu then brings it to the front.</li>
+<li>Its <strong>×</strong>, or <strong>Close mini mode</strong> in its menu, closes it. MDM keeps running where it was (in the notification area while the main window is hidden there). <strong>View → Mini mode</strong> closes it too.</li>
+</ul>
+<p>The tray icon&#39;s panel (a click on the icon) and mini mode list the same rows. The panel opens over the icon and closes again as soon as you click elsewhere; mini mode is a window that stays until you close it.</p>
+<p>On Linux in a native Wayland session the compositor decides where windows go, so mini mode opens where the compositor puts it rather than where you left it (its size is remembered). Mini mode isn&#39;t part of the Android app.</p>
+<p><a id="help-menu"></a></p>
+<h2 id="the-help-menu">The Help menu</h2>
+<ul>
+<li><strong>Help contents</strong> opens these help pages on the website, in MDM&#39;s language when the website has it; <strong>Tutorials</strong>, <strong>Scheduler and queues</strong> and <strong>Video downloads</strong> open those pages.</li>
+<li><strong>Keyboard shortcuts</strong> lists every key the main window answers (<a href="keyboard-shortcuts.html">Keyboard shortcuts</a>).</li>
+<li><strong>MazeDownloadManager Home Page</strong> opens the website.</li>
+<li><strong>Report a problem</strong> opens a new issue on GitHub with your version, system and how MDM was installed filled in.</li>
+<li><strong>Check for updates...</strong> checks now; <strong>Check for updates at every start</strong> is in that window (<a href="troubleshooting.html#updates">Updates</a>).</li>
+<li><strong>Statistics...</strong> shows what MDM has downloaded for you (<a href="download-list.html#statistics">Statistics</a>).</li>
+<li><strong>About MazeDownloadManager</strong> shows the version you have.</li>
+<li><strong>Tell a friend</strong> gives you a few lines about MDM to send to someone; <strong>Support MDM</strong> opens its maker&#39;s GitHub Sponsors page.</li>
+</ul>
+<h2 id="where-mdm-keeps-its-data">Where MDM keeps its data</h2>
+<p>The download list and settings are in <code>%APPDATA%\misterdownloadmanager</code> (<code>downloads.json</code>); on Linux in <code>~/.local/share/misterdownloadmanager</code>, on a Mac in <code>~/Library/Application Support/misterdownloadmanager</code>. A portable copy keeps them in its <code>data</code> folder instead. Downloaded files go to your <strong>Downloads</strong> folder, sorted into a folder per category; you can change that in <strong>Options → Save to</strong>.</p>
+<p>The installed desktop app prepares missing category folders on its first start and when you add
+a category, without waiting for a download. It follows the folders configured in <strong>Options → Save
+to</strong>, including custom categories, and skips deleted categories. Existing files are kept. If a
+folder cannot be created, MDM reports the error once (a drive that isn&#39;t connected, say) and not again at every start; other
+categories are still prepared, and a download makes its folder when it saves there. Updating from
+an earlier version creates nothing: only a first start does. Portable copies, headless runs and Android keep creating folders when their
+downloads need them.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-first-download.html">Download your first file →</a></li>
+<li><a href="browser-integration.html">Send browser downloads to MDM →</a></li>
+<li><a href="download-list.html">Learn the download list →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

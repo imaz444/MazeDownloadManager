@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The browser and MDM aren't connected: MazeDownloadManager</title>
+<meta name="description" content="When the browser can't hand a download to MDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then shows a red !. Click it to see what's wrong, then How to fix it">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/browser-help.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="The browser and MDM aren't connected">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/browser-help.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>The browser and MDM aren't connected</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#mdm-isnt-installed-or-browser-integration-isnt-set-up">MDM isn&#39;t installed, or browser integration isn&#39;t set up</a></li><li><a href="#mdm-didnt-start-in-time">MDM didn&#39;t start in time</a></li><li><a href="#the-connection-to-mdm-failed">The connection to MDM failed</a></li><li><a href="#mdm-doesnt-accept-this-copy-of-the-extension">MDM doesn&#39;t accept this copy of the extension</a></li><li><a href="#the-extension-is-newer-than-mdm">The extension is newer than MDM</a></li><li><a href="#a-downloads-details-were-too-large">A download&#39;s details were too large</a></li><li><a href="#download-image-or-download-image-as-did-nothing-on-a-page">Download image or Download image as did nothing on a page</a></li><li><a href="#download-page-as-did-nothing-on-a-page">Download page as did nothing on a page</a></li><li><a href="#downloads-stay-with-the-browser-although-mdm-is-connected">Downloads stay with the browser although MDM is connected</a></li><li><a href="#the-browser-opens-pdfs-and-music-instead-of-sending-them">The browser opens PDFs and music instead of sending them</a></li><li><a href="#no-download-video-button-on-youtube-in-chrome-edge-or-brave">No Download video button on YouTube in Chrome, Edge or Brave</a></li><li><a href="#the-extension-cant-read-this-site">The extension can&#39;t read this site</a></li><li><a href="#the-popup-says-this-copy-was-loaded-by-hand">The popup says this copy was loaded by hand</a></li><li><a href="#firefox-forgets-the-extension-after-a-restart">Firefox forgets the extension after a restart</a></li><li><a href="#linux-flatpak-and-snap-browsers">Linux: Flatpak and Snap browsers</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>When the browser can&#39;t hand a download to MDM, it keeps the download itself, so nothing is lost. The extension&#39;s toolbar button then shows a red <strong>!</strong>. Click it to see what&#39;s wrong, then <strong>How to fix it</strong> brings you to the matching section below.</p>
+<p>To check MDM&#39;s side, open <strong>Options → General</strong> in MDM and click <strong>Test browser integration...</strong>. It checks that browser integration is on, that this is the installed copy, that the browsers can find MDM, and which browsers&#39; extension has connected; <strong>How to fix it</strong> opens the section for the first that fails.</p>
+<p><a id="not-installed"></a></p>
+<h2 id="mdm-isnt-installed-or-browser-integration-isnt-set-up">MDM isn&#39;t installed, or browser integration isn&#39;t set up</h2>
+<p>The browser can&#39;t find the small helper program it talks to. It is registered when MDM is installed.</p>
+<ol>
+<li>Install MDM with the setup from <a href="https://github.com/imaz444/MazeDownloadManager/releases/latest">the download page</a>, and keep <strong>Set up browser integration</strong> ticked.</li>
+<li>Already installed? Open MDM, then <strong>Options → General → Test browser integration</strong>, and click <strong>Set it up</strong> if it offers to.</li>
+<li>The portable copy can&#39;t be connected: it writes nothing outside its own folder. Use the installed copy for browser integration. See <a href="portable.html">Portable mode</a>.</li>
+<li><strong>Started MDM from inside a zip?</strong> WinRAR, 7-Zip and Windows itself run a program from inside a zip by unpacking it to a temporary folder, which they delete afterwards. A copy run that way can&#39;t be connected (<strong>Test browser integration</strong> says <strong>This copy runs from a temporary folder that will be deleted</strong>): unzip it to a folder of its own first. Older versions of MDM did set browser integration up from there, and left the browsers looking for a copy that was gone (<strong>The browsers are set up for a copy that is gone</strong>). Start your installed MDM, up to date, once: it takes browser integration back by itself.</li>
+<li><strong>Edge (or another browser) says &quot;Specified native messaging host not found&quot;, though the registry entry looks right?</strong> On 64-bit Windows the browsers read the registry&#39;s 32-bit part (<code>HKLM\Software\WOW6432Node\…</code>) before the entry you find under <code>HKLM\Software\…</code>, and take the first one there, even one that leads to a copy that is gone. <strong>Test browser integration</strong> says <strong>An older registry entry is in the way</strong>, with that entry: click <strong>Set it up</strong> to give your account an entry of its own, which the browsers read before it. MDM also does that by itself at its start when that entry leads nowhere, and its setup for everyone removes it.</li>
+<li>On Linux and macOS, MDM sets browser integration up itself each time it starts: start MDM once. <strong>Test browser integration</strong> says what went wrong if it couldn&#39;t, such as <strong>The helper program the browsers start is missing</strong>: <strong>Set it up</strong> puts it back.</li>
+<li>Restart the browser after setting it up.</li>
+<li><strong>Zen, Helium, Brave Origin or another browser built on Firefox or Chromium, as your only browser on Linux or macOS?</strong> Older versions of MDM set browser integration up only for the browsers they knew; the current one also knows Brave Origin and the Beta, Dev and Nightly versions of Brave, Chrome and Edge. Update MDM and start it once.</li>
+<li><strong>The AppImage on Linux:</strong> the AppImage&#39;s files are gone once it quits, so MDM keeps a copy of its helper program in its data folder (<code>~/.local/share/misterdownloadmanager/browser-host</code>) and points the browsers there. Start MDM once after moving or renaming the AppImage, or after an AppImage manager (Gear Lever, AppImageLauncher and the like) moved it, so the helper knows where to start it from.</li>
+<li><strong>Zen on Windows:</strong> Zen 1.21.15b and later have a bug of their own that keeps add-ons from reaching their helper program (<a href="https://github.com/zen-browser/desktop/issues/15432">zen-browser/desktop#15432</a>), with any add-on that uses one. Until Zen fixes it, Zen 1.21.14b works.</li>
+</ol>
+<p><a id="not-running"></a></p>
+<h2 id="mdm-didnt-start-in-time">MDM didn&#39;t start in time</h2>
+<p>When MDM isn&#39;t running, the browser starts it for each download and waits for it. It waited about 20 seconds this time and gave up.</p>
+<ul>
+<li>Start MDM yourself and try the download again.</li>
+<li>A first start, a slow disk, or an antivirus scanning MDM can take that long. Next time it is usually quick.</li>
+<li>With a VPN or proxy program, allow connections to <code>127.0.0.1</code> (your own computer): the browser&#39;s helper reaches MDM through one.</li>
+<li>If MDM never opens, see <a href="troubleshooting.html">The setup or MDM won&#39;t start</a>.</li>
+</ul>
+<p><a id="host-failed"></a></p>
+<h2 id="the-connection-to-mdm-failed">The connection to MDM failed</h2>
+<p>The browser started MDM&#39;s helper, but it stopped before answering. Security software is the usual cause.</p>
+<ul>
+<li>Allow <code>mazedownloadmanager-nmhost.exe</code> (in MDM&#39;s folder) in your antivirus or anti-malware program.</li>
+<li>Reinstall MDM to restore its files.</li>
+<li>On Linux, with Firefox or Chromium installed as a Snap, see <a href="#linux-sandbox">Flatpak and Snap browsers</a>.</li>
+<li>Uninstalled MDM on Linux? The .deb and .rpm take their browser files with them; the AppImage&#39;s and the tar.gz&#39;s stay in your home folder: <a href="getting-started.html#uninstall-linux">remove them</a>, and the extension too.</li>
+</ul>
+<p><a id="forbidden"></a></p>
+<h2 id="mdm-doesnt-accept-this-copy-of-the-extension">MDM doesn&#39;t accept this copy of the extension</h2>
+<p>MDM&#39;s helper serves only its own extension. The browser says this copy isn&#39;t one it knows.</p>
+<ul>
+<li><strong>Two copies installed?</strong> Open the browser&#39;s extensions page (<code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>) and keep only one <strong>MazeDownloadManager</strong>.</li>
+<li><strong>A copy from elsewhere?</strong> Remove it and add the extension as MDM&#39;s <strong>Add MazeDownloadManager to your browser</strong> window shows (see <a href="browser-integration.html">Browser integration</a>).</li>
+<li><strong>An older MDM?</strong> Update MDM: a newer extension may have an ID an old helper doesn&#39;t know.</li>
+</ul>
+<p><a id="update-app"></a></p>
+<h2 id="the-extension-is-newer-than-mdm">The extension is newer than MDM</h2>
+<p>Downloads still work, but some of the extension&#39;s features need a newer MDM. Update it with <strong>Help → Check for updates...</strong> in MDM.</p>
+<p><strong>Version 1.6.4 or older?</strong> It can&#39;t update itself: download the <code>-setup.exe</code> file from <a href="https://github.com/imaz444/MazeDownloadManager/releases/latest">the latest release</a> and run it over the installed copy. Your downloads and settings stay. From 1.6.5 on, MDM updates itself.</p>
+<p>If MDM says it&#39;s up to date, there&#39;s nothing for you to do: everything keeps working, and the message goes away with the next version of MDM.</p>
+<p><a id="too-large"></a></p>
+<h2 id="a-downloads-details-were-too-large">A download&#39;s details were too large</h2>
+<p>A download carries its site&#39;s cookies (and a form&#39;s data) to MDM. A few sites set so many that together they exceed what MDM accepts from the browser (1 MB). The browser kept this one. Signing out and back in to the site usually trims them.</p>
+<p><strong>Download all links</strong> and <strong>Download selected links</strong> send a long list of links in parts of up to 1 MB, so a page with tens of thousands of links reaches Link grabber whole. A single link longer than that, which no server takes, can&#39;t be sent: it is left out, the others still reach Link grabber, and this page opens to say so. When a site&#39;s cookies alone fill the 1 MB, no link can go with them: sign out and back in to the site, as above.</p>
+<p><a id="image-as"></a></p>
+<h2 id="download-image-or-download-image-as-did-nothing-on-a-page">Download image or Download image as did nothing on a page</h2>
+<p><strong>Download image as</strong> needs the newest MazeDownloadManager on this computer: update it, and in the extension&#39;s <strong>Settings</strong> send downloads to this computer. A picture written into the page itself has no address, so MDM can&#39;t download it: save it with the browser, or use <strong>Copy image as PNG</strong>.</p>
+<p><strong>Copy image as PNG</strong> works only on pages with <code>https</code>, with the page in front, and browsers allow it only for a few seconds after your right-click. When MDM says the browser didn&#39;t allow it, click the page and try again. More in <a href="browser-integration.html#pictures-download-image-as">Pictures: Download image as</a>.</p>
+<p><a id="page-as"></a></p>
+<h2 id="download-page-as-did-nothing-on-a-page">Download page as did nothing on a page</h2>
+<p>Browsers let no extension read their own pages (settings, a new tab), their extension store, or a PDF they show: save those with the browser. On other pages, reload the page and try again.</p>
+<p><strong>Download page as</strong> needs the newest MazeDownloadManager on this computer: update it, and in the extension&#39;s <strong>Settings</strong> send downloads to this computer. More in <a href="browser-integration.html#pages-download-page-as">Pages: Download page as</a>.</p>
+<p><a id="options"></a></p>
+<h2 id="downloads-stay-with-the-browser-although-mdm-is-connected">Downloads stay with the browser although MDM is connected</h2>
+<p>The extension is connected, but MDM&#39;s own settings leave this download to the browser. Check, in MDM:</p>
+<ol>
+<li><strong>Options → General → Use advanced browser integration</strong> is on, and your browser is ticked under <strong>Capture downloads from the following browsers</strong>.</li>
+<li>The file&#39;s type is listed in <strong>Options → File types</strong>.</li>
+<li>The site isn&#39;t in <strong>Don&#39;t start downloading automatically from the following sites</strong>, nor the address in <strong>Don&#39;t start downloading automatically from the following addresses</strong>.</li>
+<li>The file isn&#39;t smaller than <strong>Don&#39;t take files smaller than</strong> in <strong>Options → File types</strong>.</li>
+<li>For a <code>.torrent</code> file: <strong>Open magnet links and .torrent files with MazeDownloadManager</strong> (or <strong>Save .torrent links as a normal download</strong>) is on in <strong>Tasks → Torrent settings</strong>.</li>
+</ol>
+<p>Also check the extension&#39;s toolbar button: with <strong>Take downloads from this browser</strong> off, everything stays with the browser.</p>
+<p><a id="opened"></a></p>
+<h2 id="the-browser-opens-pdfs-and-music-instead-of-sending-them">The browser opens PDFs and music instead of sending them</h2>
+<p>MDM also takes the file types the browser would show or play itself (a PDF, an MP3, also in a frame of a page), when they&#39;re listed in <strong>Options → File types</strong> and <strong>Also take files the browser would open</strong> is ticked in <strong>Options → General → Keys...</strong>. This needs a Chromium browser (Chrome, Edge, Brave, Opera, Vivaldi) version 128 or later, or Firefox. Sites in MDM&#39;s excluded sites keep opening them in the browser. Hold <strong>Alt</strong> (<strong>Option</strong> on a Mac) while clicking a link to leave it to the browser: the extension follows it as a plain click does (the browser opens or downloads it, and a site&#39;s bot check runs in the tab first), instead of the browser&#39;s own Alt+click, which saves the link without opening it in Chromium browsers and Safari.</p>
+<p><a id="store-youtube"></a></p>
+<h2 id="no-download-video-button-on-youtube-in-chrome-edge-or-brave">No Download video button on YouTube in Chrome, Edge or Brave</h2>
+<p>The copy of the extension from the Chrome Web Store showed no <strong>Download video</strong> button on YouTube before version 0.5.1. From 0.5.1 it shows it. Your browser updates extensions by itself; to get it sooner, open its extensions page and update them there.</p>
+<p>You can always save a video without the button: in MDM, open <strong>Tasks → Download video from a page</strong> and paste the video&#39;s address.</p>
+<p><a id="site-access"></a></p>
+<h2 id="the-extension-cant-read-this-site">The extension can&#39;t read this site</h2>
+<p>In Chrome, Edge and Brave you can limit an extension to some sites (right-click its toolbar button → <strong>This can read and change site data</strong>). On a site it may not read, the extension can&#39;t pass your sign-in on, so it leaves the download to the browser. Choose <strong>On all sites</strong> to let MDM take downloads everywhere.</p>
+<p><a id="loaded-by-hand"></a></p>
+<h2 id="the-popup-says-this-copy-was-loaded-by-hand">The popup says this copy was loaded by hand</h2>
+<p>A copy loaded with <strong>Load unpacked</strong> (Chrome, Edge, Brave, Opera, Vivaldi) or <strong>Load Temporary Add-on</strong> (Firefox) doesn&#39;t update itself, and its toolbar button&#39;s popup says so. MazeDownloadManager&#39;s extension isn&#39;t in the browsers&#39; stores yet (the one named Mister Download Manager there is the original program&#39;s), so this is normal. To bring it up to date:</p>
+<ol>
+<li>Download the <code>-extension.zip</code> file from <a href="https://github.com/imaz444/MazeDownloadManager/releases/latest">the latest release</a>.</li>
+<li>Unzip it over the folder you loaded the extension from.</li>
+<li>On the browser&#39;s extensions page (<code>chrome://extensions</code>, <code>edge://extensions</code>...), click the extension&#39;s reload button.</li>
+</ol>
+<p><a id="firefox-temporary"></a></p>
+<h2 id="firefox-forgets-the-extension-after-a-restart">Firefox forgets the extension after a restart</h2>
+<p>An add-on loaded with <strong>Load Temporary Add-on</strong> (from <code>about:debugging</code>) is removed when Firefox closes. The add-on isn&#39;t on addons.mozilla.org yet, so add it again after each restart: see <a href="guide-catch-browser-downloads.html#in-firefox">the steps</a>.</p>
+<p><a id="linux-sandbox"></a></p>
+<h2 id="linux-flatpak-and-snap-browsers">Linux: Flatpak and Snap browsers</h2>
+<p>Browsers installed as a Flatpak or a Snap run in a sandbox, which decides whether they can reach MDM.</p>
+<ul>
+<li><p><strong>Firefox as a Snap</strong> (Ubuntu&#39;s own Firefox) reaches MDM through the desktop, which reads the browser files in your home folder and those the .deb or .rpm installs for everyone. The first time the extension calls MDM, the desktop asks <strong>Allow Firefox to start WebExtension backend?</strong> for MazeDownloadManager: choose <strong>Allow</strong>. After <strong>Don&#39;t allow</strong>, the extension says the connection failed and the desktop doesn&#39;t ask again; to be asked again, run this in a terminal, then use the extension again:</p>
+<p><code>gdbus call --session --dest org.freedesktop.impl.portal.PermissionStore --object-path /org/freedesktop/impl/portal/PermissionStore --method org.freedesktop.impl.portal.PermissionStore.Delete webextensions com.misterdownloadmanager.host</code></p>
+</li>
+<li><p><strong>Chromium as a Snap</strong> (Ubuntu&#39;s Chromium) starts MDM&#39;s helper inside its sandbox, where it can&#39;t reach MDM, so MDM doesn&#39;t list it in <strong>Add MazeDownloadManager to your browser</strong>. Use Firefox, or Google Chrome from its own <code>.deb</code>.</p>
+</li>
+<li><p><strong>Flatpak browsers</strong> (such as Zen&#39;s <code>app.zen_browser.zen</code>) can&#39;t start MDM&#39;s helper, so MDM doesn&#39;t list them either. Install the browser from your distribution&#39;s packages (or the browser maker&#39;s own <code>.deb</code>, <code>.rpm</code>, tarball or AppImage) to use browser integration.</p>
+</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="browser-integration.html">Browser integration →</a></li>
+<li><a href="troubleshooting.html">Troubleshooting →</a></li>
+<li><a href="./">Back to the docs index →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does &quot;this site lets only browsers through; Alt+click the link&quot; mean?: MazeDownloadManager</title>
+<meta name="description" content="The site's bot check (Cloudflare's, for one) turned MDM away, even after MDM asked again the way your browser connects, with your browser's cookies for that site. Hold Alt (Option on a Mac) and click">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-site-lets-only-browsers-through.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="What does &quot;this site lets only browsers through; Alt+click the link&quot; mean?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-site-lets-only-browsers-through.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>What does &quot;this site lets only browsers through; Alt+click the link&quot; mean?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#download-it-now">Download it now</a></li><li><a href="#every-time-on-this-site">Every time on this site</a></li><li><a href="#the-site-sent-a-web-page-instead-of-the-file">&quot;The site sent a web page instead of the file&quot;</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>The site&#39;s bot check (Cloudflare&#39;s, for one) turned MDM away, even after MDM asked again the way your browser connects, with your browser&#39;s cookies for that site. Hold <strong>Alt</strong> (<strong>Option</strong> on a Mac) and click the link in the browser: the browser opens it, runs the site&#39;s check, and keeps the download that comes after it. For a site where this happens every time, switch on <strong>Pause on</strong> the site in the add-on&#39;s popup.</p>
+<h2 id="download-it-now">Download it now</h2>
+<ol>
+<li>Go back to the page with the link in your browser.</li>
+<li>Hold <strong>Alt</strong> (<strong>Option</strong> on a Mac) and click the link.</li>
+<li>The browser opens it in the tab and runs the site&#39;s check there (&quot;Just a moment...&quot;, sometimes a box to tick).</li>
+<li>The browser then downloads the file itself. MDM leaves that download alone for a minute after your click.</li>
+</ol>
+<h2 id="every-time-on-this-site">Every time on this site</h2>
+<ul>
+<li>For now: click MDM&#39;s button on the browser&#39;s toolbar and switch on <strong>Pause on</strong> the site, at the top of the popup. Its downloads go to the browser&#39;s own download manager until you close the browser.</li>
+<li>For good: switch on <strong>Never take downloads from</strong> the site on the popup&#39;s <strong>This page</strong> tab, or add the site to <strong>Options → File types → Don&#39;t start downloading automatically from the following sites</strong> (see <a href="guide-stop-catching-downloads.html">How do I stop MDM from catching downloads from a site?</a>).</li>
+<li>Or try <strong>Always connect the way a browser does</strong> for the site, in <strong>Options → Connection → Site rules...</strong>: MDM then connects the way a browser does from the first request. A site whose check needs a click in a browser still refuses it.</li>
+</ul>
+<h2 id="the-site-sent-a-web-page-instead-of-the-file">&quot;The site sent a web page instead of the file&quot;</h2>
+<p>A different message: the link led to the site&#39;s own page, such as a countdown, a captcha, a <strong>Download</strong> button to press, or a sign-in. MDM never saves that page as your file. Click <strong>Open in browser</strong> in the download&#39;s progress window (or open the link yourself), finish there, and when the browser starts the real download, MDM&#39;s add-on hands it to MDM.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="troubleshooting.html#a-download-says-error">A download says Error: every reason →</a></li>
+<li><a href="browser-integration.html#keys-to-force-or-prevent-capture">Keys to force or prevent capture →</a></li>
+<li><a href="guide-mdm-not-catching-downloads.html">Why doesn&#39;t MDM catch my downloads? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

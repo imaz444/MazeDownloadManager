@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial: resume a broken download: MazeDownloadManager</title>
+<meta name="description" content="A download that stopped halfway doesn't have to start over. MDM keeps what it has and continues from">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-resume-broken-download.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Tutorial: resume a broken download">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-resume-broken-download.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Tutorial: resume a broken download</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#after-a-cut-connection">After a cut connection</a></li><li><a href="#after-a-crash-or-a-restart">After a crash or a restart</a></li><li><a href="#when-the-link-has-expired">When the link has expired</a></li><li><a href="#when-the-file-changed-on-the-server">When the file changed on the server</a></li><li><a href="#when-resuming-isnt-possible">When resuming isn&#39;t possible</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>A download that stopped halfway doesn&#39;t have to start over. MDM keeps what it has and continues from there.</p>
+<h2 id="after-a-cut-connection">After a cut connection</h2>
+<p>When the connection drops, MDM retries on its own. In the progress window, the connection table shows <strong>Retrying</strong> and the reason. Usually the download goes on by itself once the connection is back.</p>
+<p>If it gives up and shows <strong>Error</strong>:</p>
+<ol>
+<li>Select the download in the list.</li>
+<li>Click <strong>Resume</strong> on the toolbar (or right-click → <strong>Resume Download</strong>).</li>
+</ol>
+<h2 id="after-a-crash-or-a-restart">After a crash or a restart</h2>
+<p>MDM saves each download&#39;s progress as it goes, so a Windows crash, a power cut or closing MDM loses at most the last moments.</p>
+<ol>
+<li>Start MDM. The download is in the list under <strong>Unfinished</strong>.</li>
+<li>Select it and click <strong>Resume</strong>.</li>
+</ol>
+<h2 id="when-the-link-has-expired">When the link has expired</h2>
+<p>Many sites hand out links that only work for a while, or only while you are signed in. Resuming then fails, because the old address no longer answers.</p>
+<p>MDM first tries to renew the link by itself. When the address stops working, it asks the page you started the download from again (the browser&#39;s tab, or the page that linked to it) and looks there for a link to the same file: the same address with a new key, or a link with the same file name. If the server answers that link with the same file (the same size), the download goes on from it where it stopped, and its log says so. This works for pages that list the file&#39;s link; a page that makes the link only when you press a button, after a countdown or a check, has none to find. Then use <strong>Refresh download address</strong>:</p>
+<ol>
+<li>Right-click the download and choose <strong>Refresh download address</strong>. A small window opens, naming the file, and waits.</li>
+<li>Go back to the page you downloaded it from, and start the download again there. <strong>Open page</strong> opens that page when MDM knows it (for a download the browser handed over, the page you started it from). The browser add-on hands the new link to MDM by itself: MDM checks it is the same file and gives its address to the waiting download, which continues from where it stopped. There&#39;s nothing more to do.</li>
+<li>Instead of the add-on, copy the new download link (right-click → <strong>Copy link</strong>), then paste it into the window: <strong>Ctrl+V</strong>, or <strong>Paste link</strong>. A <code>thunder://</code>, <code>flashget://</code> or <code>qqdl://</code> link is taken as well.</li>
+<li>Or edit the address by hand: <strong>Properties...</strong> in the window opens the download&#39;s <strong>File Properties</strong>; paste the link into <strong>Address</strong>, click <strong>OK</strong>, then <strong>Resume</strong>.</li>
+</ol>
+<p>A video download works the same way. <strong>Refresh download address</strong> first reads the page you picked the video on by itself: when the page names the video&#39;s stream under a new key, the download takes it and goes on, with nothing more to do. When it doesn&#39;t, the window says so; then open the page (<strong>Open page</strong>) and pick the same video there again (the browser&#39;s video button, in the same quality; a private window&#39;s pick and a normal window&#39;s download never mix, either way), and instead of a new download, the waiting one takes the video&#39;s new address and goes on from what it has. A copied link is taken when it is the video&#39;s page, or its stream&#39;s address with a new key. A video has no file size to check beforehand: the look-up finds the same video there, or the download says why not.</p>
+<p>The new address has to point at the same file. MDM checks its size, and the ETag, Last-Modified or digest the site gives when it knows them too, before writing anything; a web page answering in place of the file is refused. A link that doesn&#39;t match says why, and the window keeps waiting for the next one. If the file itself changed on the server, MDM stops with <strong>the file changed on the server</strong>.</p>
+<p>A Rapidgator download that stopped because its link expired or was refused waits for a new address the same way, without <strong>Refresh download address</strong>: starting the download again in the browser is enough. For other sites, choose <strong>Refresh download address</strong> first. Only a download the browser hands over by itself gives its address to a waiting one: not <strong>Download with MDM</strong> from the right-click menu, the command line or a script, and never a private window&#39;s download, or a private window&#39;s waiting one. For Rapidgator, MDM asks the file&#39;s page you started the download from for a fresh link by itself, with your browser&#39;s sign-in, and goes on without stopping. LuluStream&#39;s links expire too: a download added with the video&#39;s own link (its watch page or player) gets a fresh one from that link by itself, and one taken from the site&#39;s <strong>Download</strong> button gets it from the video&#39;s page you started it from.</p>
+<p><img src="images/help/resume-properties.webp" width="477" height="445" loading="lazy" alt="File Properties with the download&#39;s address">
+<em>Paste the new link into Address, then resume.</em></p>
+<h2 id="when-the-file-changed-on-the-server">When the file changed on the server</h2>
+<p>If the site replaced the file with a new version, the parts MDM has don&#39;t fit any more. Right-click the download and choose <strong>Redownload</strong> to start again from the beginning. A finished file is only replaced when the new download completes.</p>
+<h2 id="when-resuming-isnt-possible">When resuming isn&#39;t possible</h2>
+<p>Look at <strong>Resume capability</strong> in the progress window. <strong>No</strong> means the server can&#39;t send a file in parts. MDM then uses one connection, and a download that stops has to start over. For such servers, avoid stopping the download, and avoid a very low speed limit, which can make the server drop the connection.</p>
+<p>When such a server also sends no size (an internet radio, a camera feed), the progress window&#39;s button reads <strong>Stop and keep</strong>: it is the only way to keep what arrived, as the finished file. <strong>Stop</strong>, <strong>Stop All</strong>, a queue&#39;s stop and <strong>Cancel</strong> keep nothing of it. See <a href="connections-and-speed.html#downloads-that-never-end">Downloads that never end</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="connections-and-speed.html#resuming">Connections and resuming in detail →</a></li>
+<li><a href="troubleshooting.html">Troubleshooting →</a></li>
+<li><a href="./">Back to the docs index →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

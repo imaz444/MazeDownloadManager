@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do I stop MDM from seeding after a torrent finishes?: MazeDownloadManager</title>
+<meta name="description" content="Open Tasks → Torrent settings..., untick Keep sharing torrents after they finish and click OK. Finished torrents then stop at once instead of sharing (seeding) with other people. To share a little">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/guide-stop-seeding.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="How do I stop MDM from seeding after a torrent finishes?">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/guide-stop-seeding.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>How do I stop MDM from seeding after a torrent finishes?</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#steps">Steps</a></li><li><a href="#share-for-a-while-then-stop">Share for a while, then stop</a></li><li><a href="#limit-the-upload-speed">Limit the upload speed</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>Open <strong>Tasks → Torrent settings...</strong>, untick <strong>Keep sharing torrents after they finish</strong> and click <strong>OK</strong>. Finished torrents then stop at once instead of sharing (seeding) with other people. To share a little and then stop, keep it ticked and set a limit, such as <strong>Stop sharing at a share ratio of</strong> 1.00, which is on by default.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>In MDM&#39;s main window, open <strong>Tasks → Torrent settings...</strong>.</li>
+<li>Untick <strong>Keep sharing torrents after they finish</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><img src="images/help/howto-seeding-off.webp" width="470" height="190" loading="lazy" alt="Torrent settings with Keep sharing torrents after they finish ringed">
+<em>Untick it to stop every finished torrent from sharing.</em></p>
+<p>The first time a torrent finishes, MDM also asks you once: <strong>Yes, keep sharing</strong> or <strong>No, don&#39;t share</strong>. Your answer sets the same switch, and you can change it in <strong>Torrent settings</strong> any time.</p>
+<p>To stop one torrent that is sharing now, select it in the list and click <strong>Stop</strong>. In the <strong>Status</strong> column, a finished torrent that is sharing says <strong>Sharing · stops at</strong> and its ratio.</p>
+<h2 id="share-for-a-while-then-stop">Share for a while, then stop</h2>
+<p>Keep <strong>Keep sharing torrents after they finish</strong> ticked and choose when sharing ends, under it:</p>
+<ul>
+<li><strong>Stop sharing at a share ratio of</strong>: stops once a torrent has sent that many times what it has. 1.00 means as much as you downloaded. On at 1.00 by default.</li>
+<li><strong>Stop sharing after sharing for</strong> a number of minutes. Off by default.</li>
+<li><strong>Stop sharing once other seeds reach</strong> a number: stops once enough other people have the whole torrent, so your copy isn&#39;t needed. Off by default.</li>
+<li><strong>Pause sharing on metered connections (mobile data, hotspots)</strong>: on by default.</li>
+</ul>
+<p>One torrent can have limits of its own: right-click it → <strong>Torrent</strong> → <strong>Share limits...</strong>.</p>
+<h2 id="limit-the-upload-speed">Limit the upload speed</h2>
+<ul>
+<li><strong>Limit uploading for all torrents to</strong> caps what all your torrents together send, while they download and while they share. Off by default.</li>
+<li><strong>Use at most half of my upload speed (measured automatically)</strong>, on by default, keeps half of your connection&#39;s upload free for browsing, calls and games.</li>
+</ul>
+<p><img src="images/help/howto-seeding-upload.webp" width="470" height="72" loading="lazy" alt="Torrent settings with the upload limits ringed">
+<em>Limit uploading for all torrents to caps them all together.</em></p>
+<p>A torrent&#39;s own upload limit, in its progress window, applies on top of these.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="torrents.html#torrent-settings">Torrent settings, every switch →</a></li>
+<li><a href="guide-stop-magnet-links.html">How do I stop MDM from catching magnet links? →</a></li>
+<li><a href="guide-torrent-some-files.html">How do I download only some files of a torrent? →</a></li>
+<li><a href="how-to.html">All how-to guides →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

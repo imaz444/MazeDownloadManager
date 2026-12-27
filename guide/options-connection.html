@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options: Connection: MazeDownloadManager</title>
+<meta name="description" content="The Connection page of Options sets how many connections each download opens, the exceptions and rules for some sites, retries, a download limit over hours, and which DNS turns site names into">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/options-connection.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Options: Connection">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/options-connection.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Options: Connection</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#download-faster-with-more-connections">Download faster with more connections</a></li><li><a href="#more-than-32-connections">More than 32 connections</a></li><li><a href="#fewer-or-more-connections-for-one-server">Fewer or more connections for one server</a></li><li><a href="#settings-for-one-site-user-agent-headers-proxy">Settings for one site: User-Agent, headers, proxy</a></li><li><a href="#retry-failed-downloads-by-themselves">Retry failed downloads by themselves</a></li><li><a href="#limit-how-much-mdm-downloads-in-a-few-hours">Limit how much MDM downloads in a few hours</a></li><li><a href="#use-another-dns-such-as-cloudflare-or-quad9">Use another DNS, such as Cloudflare or Quad9</a></li><li><a href="#next">Next</a></li></ul></nav><article>
+<p>The <strong>Connection</strong> page of <strong>Options</strong> sets how many connections each download opens, the exceptions and rules for some sites, retries, a download limit over hours, and which DNS turns site names into addresses. Open <strong>Downloads → Options</strong> and click the <strong>Connection</strong> tab. The proxy and the network adapter are on the next page, <a href="options-proxy.html">Proxy / Socks</a>.</p>
+<p><img src="images/help/options-connection.webp" width="430" height="531" loading="lazy" alt="Options on its Connection page: connections per download, per-server exceptions, Site rules, retries, Download limits and the DNS">
+<em>Connection: how many connections, through which network adapter.</em></p>
+<p><a id="connections"></a></p>
+<h2 id="download-faster-with-more-connections">Download faster with more connections</h2>
+<p><strong>Default max. conn. number</strong> is how many connections each download may open at once, from 1 to 32; 8 by default. Type the number or use the arrows. MDM splits a file into parts and downloads them side by side, which is faster when one connection is slowed by the server or the way to it (<a href="connections-and-speed.html">Connections and speed</a> shows how).</p>
+<p>More isn&#39;t always faster: many servers allow only a few connections from one address, and MDM notices when one refuses more and asks it for fewer (see <a href="#exceptions">Exceptions</a>). Lower it on a slow or shared line, or when a site counts connections against you.</p>
+<p><img src="images/help/connection-number.webp" width="430" height="72" loading="lazy" alt="Options, Connection: Default max. conn. number and Allow more than 32 connections">
+<em>The number of connections each download may open.</em></p>
+<p><a id="many-connections"></a></p>
+<h2 id="more-than-32-connections">More than 32 connections</h2>
+<p><strong>Allow more than 32 connections</strong> raises the most to 128, for the number above and for the exceptions. Off by default. Few servers allow that many from one address; it helps with your own server or a fast mirror network. Turned off again, any higher number comes back to 32.</p>
+<p><a id="exceptions"></a></p>
+<h2 id="fewer-or-more-connections-for-one-server">Fewer or more connections for one server</h2>
+<p><strong>Exceptions</strong> gives some servers a number of their own. The list shows each <strong>Server</strong> and its <strong>Number</strong>.</p>
+<ol>
+<li>Click <strong>New</strong>.</li>
+<li>Type the server&#39;s name (<code>downloads.example.com</code>) and its number of connections.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p><strong>Edit</strong> and <strong>Delete</strong> change or remove the selected row. Rows marked <strong>(auto)</strong> are limits MDM learned by itself from servers that refused more connections; they can&#39;t be edited and fade away by themselves. An exception is also a site rule&#39;s number: it shows in <a href="#site-rules">Site rules</a> too.</p>
+<p><img src="images/help/connection-exceptions.webp" width="430" height="101" loading="lazy" alt="Options, Connection: the exceptions list, a server and its number of connections, with New, Edit and Delete">
+<em>New gives a server its own number of connections.</em></p>
+<p><a id="site-rules"></a></p>
+<h2 id="settings-for-one-site-user-agent-headers-proxy">Settings for one site: User-Agent, headers, proxy</h2>
+<p><strong>Site rules...</strong> opens <strong>Site rules</strong>: for every download from a site, a <strong>User-Agent</strong>, request headers, a number of connections, <strong>Always connect the way a browser does</strong> and a proxy (as in Options, none, or one of its own with its login). The list shows each rule&#39;s <strong>Site</strong>, <strong>Connections</strong>, <strong>User-Agent</strong>, <strong>Headers</strong>, <strong>Browser</strong> and <strong>Proxy</strong>; <strong>New</strong>, <strong>Edit</strong>, <strong>Delete</strong>, <strong>Move up</strong> and <strong>Move down</strong> change it.</p>
+<p>Each setting comes from the first rule in the list that names the site and sets it, so put a narrower rule (<code>dl.example.com</code>) above a wider one (<code>*.example.com</code>). Use it when one site wants a particular User-Agent, an extra header, fewer connections, only browsers, or a proxy the others don&#39;t need. Every field is explained in <a href="connections-and-speed.html#site-rules">Site rules</a>.</p>
+<p><img src="images/help/connection-site-rules.webp" width="638" height="346" loading="lazy" alt="Site rules: each rule&#39;s site, connections, User-Agent, headers, browser-like connection and proxy, with New, Edit, Delete, Move up and Move down">
+<em>Site rules: settings for every download from a site.</em></p>
+<p><a id="retries"></a></p>
+<h2 id="retry-failed-downloads-by-themselves">Retry failed downloads by themselves</h2>
+<p><strong>Retries when a download fails</strong> is how many times a download that failed because of the network, a busy or unreachable server or a timeout starts again by itself, before it is listed as failed. 0, the default, never retries.</p>
+<p>The tries are a short wait apart (16 seconds, then 30; a busy server&#39;s own &quot;try again after&quot; wins), each goes on from where the last one stopped, and the download&#39;s status counts the wait down: &quot;Retrying in 12 s (1 of 3)&quot;. In a queue it keeps its place instead of going to the end. A missing file (404), a refused password, a full disk or a file that changed on the server is never tried again. <strong>Stop</strong> (or <strong>Stop All</strong>) during the wait stops it. Set 3 to 5 on an unsteady connection, or for downloads left running overnight.</p>
+<p><img src="images/help/connection-retries.webp" width="430" height="52" loading="lazy" alt="Options, Connection: Retries when a download fails, and its number">
+<em>How many times a failed download starts again by itself.</em></p>
+<p><a id="download-limits"></a></p>
+<h2 id="limit-how-much-mdm-downloads-in-a-few-hours">Limit how much MDM downloads in a few hours</h2>
+<p><strong>Download limits</strong> keeps MDM under a data cap: <strong>Download no more than … MBytes every … hours</strong> (200 MB every 5 hours until you change them). Off by default. When the limit is reached, MDM stops downloading; new downloads wait with <strong>Waiting: the download limit is reached (Scheduler)</strong>, and everything goes on by itself when the period is over. <strong>Show warning before stopping downloads</strong> (on by default) tells you when this happens and when downloads will go on. The same setting is in the Scheduler; see <a href="queues-and-scheduler.html#download-limits">Download limits</a>.</p>
+<p>For a cap on speed rather than on amount, use the <a href="connections-and-speed.html#speed-limiter">Speed Limiter</a>.</p>
+<p><img src="images/help/connection-limits.webp" width="430" height="111" loading="lazy" alt="Options, Connection: Download limits, the megabytes every so many hours, and Show warning before stopping downloads">
+<em>Download no more than so many MBytes every so many hours.</em></p>
+<p><a id="dns"></a></p>
+<h2 id="use-another-dns-such-as-cloudflare-or-quad9">Use another DNS, such as Cloudflare or Quad9</h2>
+<p><strong>DNS</strong> chooses which DNS turns the servers&#39; names into addresses for MDM&#39;s downloads, its own downloads (helpers, updates) and FTP. <strong>The system&#39;s DNS</strong> is the default (on Windows 11 it can already be encrypted, in Windows&#39; own network settings). Or pick <strong>Cloudflare</strong>, <strong>Google</strong>, <strong>Quad9</strong>, <strong>AdGuard</strong> or <strong>NextDNS</strong>, or <strong>Another DNS...</strong> to type your own; <strong>Settings...</strong> then chooses how it is asked:</p>
+<ul>
+<li><strong>DNS over HTTPS</strong> (the default) or <strong>DNS over TLS</strong>: encrypted, so nobody on the way sees or changes the names you look up.</li>
+<li><strong>Plain DNS</strong>: not encrypted. MDM asks it over TCP, never UDP, so it never needs a firewall exception.</li>
+<li>For your own DNS: the servers&#39; IP addresses, the name their certificate shows (TLS), or the <code>https://</code> address (HTTPS, with its IP addresses if you know them). NextDNS takes your configuration ID.</li>
+<li><strong>If it can&#39;t be reached, use the system&#39;s DNS</strong>: off by default, so a DNS that doesn&#39;t answer stops the download with a message naming it rather than quietly showing your look-ups to the system&#39;s DNS. A name the DNS says doesn&#39;t exist never falls back (that would undo a filtering DNS).</li>
+<li><strong>Test</strong> asks it for <code>github.com</code> and shows how long it took.</li>
+</ul>
+<p>The names in your hosts file, and local names (single words, <code>.local</code>, <code>.lan</code>, <code>.home.arpa</code>, <code>.internal</code>, <code>localhost</code>), stay with the system&#39;s DNS. Video pages (yt-dlp) and image galleries (gallery-dl) use the DNS you chose only while a <a href="options-proxy.html#network-adapter">network adapter</a> is chosen; otherwise, like torrent trackers, they use the system&#39;s. With a proxy, the proxy looks up the names of the sites it reaches for you.</p>
+<p><img src="images/help/connection-dns.webp" width="430" height="53" loading="lazy" alt="Options, Connection: the DNS list and its Settings button">
+<em>Choose a DNS; Settings... says how it is asked.</em></p>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="options-proxy.html">Options: Proxy / Socks →</a></li>
+<li><a href="options.html">All the Options pages</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

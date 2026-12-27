@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows 7: MazeDownloadManager</title>
+<meta name="description" content="MDM has a build of its own for Windows 7 SP1, 64-bit and 32-bit, from version 0.6.0: version 0.5.2 and the releases before it have no Windows 7 files. It was tried on Windows 7 SP1 virtual machines">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/windows-7.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Windows 7">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/windows-7.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Windows 7</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#choose-a-download">Choose a download</a></li><li><a href="#what-windows-7-needs">What Windows 7 needs</a></li><li><a href="#whats-different-on-windows-7">What&#39;s different on Windows 7</a></li><li><a href="#for-developers">For developers</a></li></ul></nav><article>
+<p>MDM has a build of its own for <strong>Windows 7 SP1</strong>, 64-bit and 32-bit, <strong>from version 0.6.0</strong>:
+version 0.5.2 and the releases before it have no Windows 7 files. It was
+tried on Windows 7 SP1 virtual machines (64-bit in English, 32-bit in French: the window, the
+notification-area icon, Options, HTTPS downloads, torrents, pause and resume, setup and its
+uninstaller), not yet on real PCs with their own graphics drivers. If you run Windows 7, you can
+help: tell me how it went in an <a href="https://github.com/imaz444/MazeDownloadManager/issues">issue</a>.</p>
+<h2 id="choose-a-download">Choose a download</h2>
+<p>The <a href="https://github.com/imaz444/MazeDownloadManager/releases">Releases</a>
+page has Windows 7 files, from version 0.6.0, with <code>win7</code> and the processor in their names:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Files</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>...-setup-win7-x64.exe</code>, <code>...-portable-win7-x64.zip</code>, <code>...-win7-x64.zip</code></td>
+<td><strong>64-bit Windows 7 SP1</strong></td>
+</tr>
+<tr>
+<td><code>...-setup-win7-x86.exe</code>, <code>...-portable-win7-x86.zip</code>, <code>...-win7-x86.zip</code></td>
+<td><strong>32-bit Windows 7 SP1</strong></td>
+</tr>
+</tbody></table></div>
+<p>Not sure which you have? <strong>Start → right-click Computer → Properties → System type</strong> says it. The
+setup, portable zip and plain zip are the same three kinds as for Windows 10 and 11
+(<a href="getting-started.html#choose-a-download">Getting started</a>).</p>
+<p><strong>Help → Check for updates</strong> keeps a Windows 7 copy on the Windows 7 files: it never updates it to
+the files for Windows 10 and 11, which don&#39;t start on Windows 7, and those never update to these.
+On Windows 10 or 11, take the usual files instead: they draw faster (Direct3D 12) and have
+everything below. A Windows 7 copy started on Windows 10 or 11 offers this once, in <strong>Check for
+updates</strong>: <strong>Switch now</strong> puts the regular copy of the latest release in its place (the setup over
+the installed one, or the zip&#39;s files over the zip&#39;s), and your download list and settings stay as
+they are. <strong>Not now</strong> keeps the Windows 7 copy, and it isn&#39;t asked again.</p>
+<h2 id="what-windows-7-needs">What Windows 7 needs</h2>
+<ul>
+<li><strong>Service Pack 1.</strong> Setup refuses to run on Windows 7 without it. MDM itself needs no other
+update: it ran on a Windows 7 SP1 that never had one (its C runtime is built in).</li>
+<li><strong>A graphics driver with OpenGL 2.1 or later</strong>: the one from your graphics card&#39;s maker (NVIDIA,
+AMD, Intel), or from Windows Update. Windows 7 has no Direct3D 12, so MDM draws its windows with
+OpenGL only. Windows&#39; own OpenGL (version 1.1, what a PC without its graphics driver, a virtual
+machine without its guest tools or Remote Desktop gets) can&#39;t draw them. MDM then offers <strong>Mesa&#39;s
+software renderer</strong> (llvmpipe), as Windows 10 and 11 do where no graphics card draws: a message
+asks whether to download it (about 15 MB on 64-bit Windows 7 and 13 MB on 32-bit, MDM&#39;s own
+build of Mesa on GitHub, made for Windows 7 and later, checked against MDM&#39;s signed list),
+Windows&#39; own progress window shows the download, and MDM starts again and draws with it, on
+64-bit and 32-bit Windows 7. It uses the processor instead of a graphics card, so the
+windows come up a few seconds slower. Choose <strong>No</strong> to install your graphics card&#39;s driver
+instead. Once a graphics driver with OpenGL 2.1 or later is there, MDM draws with it again.</li>
+<li><strong>For video pages, one Windows update for yt-dlp:</strong> the yt-dlp built for Windows 7 needs two
+functions of Windows (<code>AddDllDirectory</code> and <code>RemoveDllDirectory</code>) that a Windows 7 SP1 gets from
+Microsoft&#39;s update KB3063858 (or from the SHA-2 update KB4474419, which Windows Update installs;
+KB2533623 brought them first). MDM looks for the functions, not for an update&#39;s number. Where
+they&#39;re missing, the first start&#39;s Video helpers, <strong>Helpers...</strong> and <strong>Download video</strong> say so
+and offer <strong>Install the Windows update</strong>: after a confirmation, MDM downloads Microsoft&#39;s own
+package of KB3063858 for your Windows (64-bit or 32-bit, whatever MDM&#39;s own download) from
+Microsoft&#39;s Download Center, checks it against the SHA-256 built into MDM, and opens Windows&#39; own
+installer for it (Windows Update Standalone Installer), which asks for administrator rights and
+shows its own windows. MDM says how it ended: installed, a restart needed, the prompt answered
+No, or why it failed. Windows needs a restart to finish it; MDM installs yt-dlp meanwhile, and it
+works after the restart.</li>
+<li><strong>Nothing for certificates:</strong> MDM checks each secure (HTTPS) site&#39;s certificate with Mozilla&#39;s
+root certificates first, the ones Firefox carries, built into MDM, and with Windows only when
+those can&#39;t vouch for a site (a root of your own: a company&#39;s, or your antivirus&#39;s if it checks
+HTTPS). A Windows 7 whose root certificates stopped updating lacks the newer roots, such as
+Let&#39;s Encrypt&#39;s, and downloads Windows Update&#39;s list of roots again for every connection
+without being able to use it, which held each first connection up by 20 seconds to over a
+minute; Firefox checks with its own roots on Windows 7 for the same reason.</li>
+</ul>
+<h2 id="whats-different-on-windows-7">What&#39;s different on Windows 7</h2>
+<ul>
+<li><strong>Drawing:</strong> OpenGL only. The <strong>View → Draw with</strong> submenu isn&#39;t there at all: OpenGL is the
+only way the Windows 7 build draws, so there is nothing to choose.</li>
+<li><strong>Video pages:</strong> yt-dlp&#39;s own Windows builds no longer start on Windows 7 (since its 2024.11.04
+version), so MDM downloads a yt-dlp <strong>built for Windows 7</strong> instead: built from yt-dlp&#39;s own
+source, with a Python patched to run on Windows 7, by MDM&#39;s maintainer
+(<a href="https://github.com/anefzaoui/mdm-win7-helpers">mdm-win7-helpers</a>; not made or supported by the
+yt-dlp project). Those builds aren&#39;t signed by yt-dlp&#39;s key, so MDM takes them only as its own
+signed list names them, as it does its ffmpeg: each file&#39;s SHA-256 is in the list, which carries
+MDM&#39;s release key&#39;s signature, and a list older than one MDM has already used is refused. The
+first start&#39;s <strong>Video helpers</strong> step, <strong>Helpers...</strong> and <strong>Download video from a page</strong> offer it
+as on Windows 10 and 11 (only yt-dlp is downloaded: ffmpeg comes with MDM),
+and MDM keeps it up to date from that list. <strong>Use another program...</strong> still takes a yt-dlp of
+your own instead.</li>
+<li><strong>YouTube:</strong> Node.js, the JavaScript runtime MDM downloads for yt-dlp elsewhere, stopped running
+on Windows 7 with its version 14. Windows 7&#39;s yt-dlp comes with <strong>QuickJS</strong> (QuickJS-NG), a small
+JavaScript runtime that runs there, in the same folder and checked by the same list, and MDM
+tells yt-dlp to use it (<code>--js-runtimes quickjs:&lt;its path&gt;</code>). <strong>Helpers...</strong> shows it as MDM&#39;s own
+JavaScript runtime; <strong>Use another program...</strong> on that row takes another one.</li>
+<li><strong>ffmpeg:</strong> it comes with the Windows 7 installer and zips, 64-bit and 32-bit, and MDM puts it in
+place at its first start, as on Windows 10 and 11: <a href="https://github.com/anefzaoui/mdm-ffmpeg">mdm-ffmpeg</a>,
+a small LGPL ffmpeg built from FFmpeg&#39;s release source by MDM&#39;s maintainer. It uses only what a
+bare Windows 7 SP1 has (Windows&#39; own <code>msvcrt.dll</code>, no Universal C Runtime), so it needs no update, and its HTTPS asks
+Windows 7 for TLS 1.2, which Windows 7 leaves off for programs that don&#39;t. Windows 7&#39;s yt-dlp
+doesn&#39;t need the Universal C Runtime either: its C runtimes are inside it, so with KB3063858
+(above) it runs on a Windows 7 SP1 without KB2999226.</li>
+<li><strong>gallery-dl:</strong> MDM downloads its 32-bit build on both kinds of Windows 7: it is the one still
+built with a Python that runs on Windows 7.</li>
+<li><strong>Sites with a bot check:</strong> the browser-like connection, which MDM tries once when a site&#39;s bot
+check refused its own, isn&#39;t in the Windows 7 build (its encryption library doesn&#39;t run on
+Windows 7). Such a download stays with the browser, as when that connection fails.</li>
+<li><strong>The browser extension</strong> works in the last browsers for Windows 7, Chrome and Edge 109 and
+Firefox ESR 115 (and Supermium, r3dfox and Thorium, built on them), and MDM offers it there as
+elsewhere (<a href="browser-integration.html">Browser integration</a>).</li>
+<li><strong>Crash reports</strong> work as elsewhere (<a href="crash-reports.html">Crash reports</a>). MDM and its crash
+monitor meet on a connection inside the computer (127.0.0.1) that only MDM can use, as Windows 7
+lacks the kind of local connection they use on Windows 10 and 11.</li>
+<li><strong>Share and metered connections:</strong> Windows 7 has no share sheet, so Share... isn&#39;t offered there,
+and it doesn&#39;t tell programs whether a connection is metered, so MDM doesn&#39;t pause sharing
+torrents on one.</li>
+<li><strong>Text:</strong> Windows 7&#39;s DirectWrite lacks what MDM&#39;s classic text drawing uses, so MDM draws its
+text itself, as it does for scripts DirectWrite doesn&#39;t draw. Windows 7 has a font of its own
+for many scripts that later Windows draw with one (Mangal for Hindi, Shruti for Gujarati, Latha
+for Tamil, Sylfaen for Georgian...), and MDM finds each of them.</li>
+</ul>
+<h2 id="for-developers">For developers</h2>
+<p>The Windows 7 build is Rust&#39;s own Windows 7 targets, <code>x86_64-win7-windows-msvc</code> and
+<code>i686-win7-windows-msvc</code> (<a href="https://doc.rust-lang.org/nightly/rustc/platform-support/win7-windows-msvc.html">their page</a>).
+They are tier 3: Rust ships no standard library for them, so it is built from source with the
+program (<code>-Zbuild-std</code>), which takes a nightly toolchain and its <code>rust-src</code>. The nightly is pinned
+in <code>tools/win7/toolchain.txt</code> and moved on on purpose: once a week, the <strong>Windows 7 toolchain</strong>
+workflow (<code>.github/workflows/win7-toolchain.yml</code>) builds both processors with Rust&#39;s newest
+nightly, checks their imports and runs the tests, and when all pass proposes the new pin on a
+<code>win7-toolchain/&lt;nightly&gt;</code> branch (a pull request, or a link in the <code>win7-toolchain</code> issue where
+Actions can&#39;t open one). It is merged after a run on the Windows 7 test machines.</p>
+<pre><code>tools\win7\cargo.ps1 -Arch x64 build --release --no-default-features -p mdm-app
+tools\installer\build.ps1 -Arch x64 -Windows7     # the setup and both zips, then the import check
+python tools\win7\imports.py check target\x86_64-win7-windows-msvc\release\mazedownloadmanager.exe
+</code></pre>
+<p><code>tools/win7/cargo.ps1</code> installs the pinned toolchain when missing and passes the target and
+<code>-Zbuild-std</code>. <code>--no-default-features</code> leaves the browser-like connection out.</p>
+<p>Windows 7&#39;s yt-dlp and QuickJS are the <code>helper</code> lines of MDM&#39;s signed list of checked helper
+builds (<code>tools/release/ffmpeg-builds.txt</code>), one line per file:
+<code>helper yt-dlp windows7 &lt;x86_64|x86&gt; &lt;version&gt; &lt;name&gt; &lt;sha256&gt; &lt;size&gt; &lt;address&gt;</code>. Every file of one
+processor&#39;s lines is installed side by side under its name, in a folder of its own
+(<code>tools/yt-dlp/&lt;version&gt;-&lt;build&gt;/</code>), and <code>yt-dlp.exe</code> is the program run. MDMs that read the list
+before these lines pass over them (the list&#39;s format stays <code>mdm-ffmpeg-builds 1</code>). For a new
+release of mdm-win7-helpers, make the lines again and commit the list (the release signs it):</p>
+<pre><code>python tools/release/ffmpeg_list.py ytdlp-win7 yt-dlp-2026.12.06
+</code></pre>
+<p>It downloads every file of that release, checks each against the release&#39;s <code>SHA256SUMS.txt</code>,
+GitHub&#39;s own digest and size, and GitHub&#39;s build attestation (<code>gh attestation verify</code>), and stops
+on any difference or on a file of a kind it doesn&#39;t know (programs and libraries are installed,
+documents only checked). <code>&lt;name&gt;_x86.&lt;ext&gt;</code> is 32-bit Windows 7&#39;s <code>&lt;name&gt;.&lt;ext&gt;</code>, the others are
+64-bit&#39;s. A release that brings more files (a C runtime beside yt-dlp) needs nothing more than
+running it again.</p>
+<p>A program that imports a function Windows 7 doesn&#39;t have doesn&#39;t start there (&quot;The procedure entry
+point ... could not be located&quot;). <code>tools/win7/imports.py check</code> reads the programs&#39; import tables and
+fails on any function <code>tools/win7/win7-imports.tsv</code> doesn&#39;t list as Windows 7&#39;s: each function MDM&#39;s
+programs import, with the first Windows that has it from Microsoft&#39;s documentation (&quot;Minimum
+supported client&quot;), or a note for what the documentation doesn&#39;t cover. CI runs it on every build.
+A new import fails it until it is looked up and added (<code>imports.py docs</code> fills the rows from a
+checkout of <a href="https://github.com/MicrosoftDocs/sdk-api">MicrosoftDocs/sdk-api</a>). A function only
+newer Windows has is looked up when it is needed instead (<code>GetProcAddress</code>), with Windows 7&#39;s way
+beside it, as <code>win32.rs</code>&#39;s <code>dpi_fns</code> does for Windows 10&#39;s DPI functions.</p>
+<p>Two libraries load a function by name themselves, which no import table shows: BoringSSL (the
+browser-like connection&#39;s) takes Windows 8&#39;s <code>ProcessPrng</code> and ends the program without it, so the
+Windows 7 build leaves that connection out (<code>mdm_engine::browserlike::AVAILABLE</code> is false there
+whatever the features say); AWS-LC (rustls&#39;s) uses <code>BCryptGenRandom</code> instead when built for these
+targets. So <code>imports.py check</code> also fails on a program that holds the name <code>ProcessPrng</code> or
+<code>bcryptprimitives</code> at all, and on one whose header asks for a newer Windows than 7 (an operating
+system or subsystem version above 6.1).</p>
+<p>windows-rs links a few COM functions from Windows 8&#39;s <code>combase.dll</code>. windows-link (the crate that
+names each function&#39;s DLL) comes from a fork,
+<a href="https://github.com/anefzaoui/windows-link">anefzaoui/windows-link</a> (branch <code>mdm-win7</code>), patched
+into the workspace and pinned by commit: it links them from <code>ole32.dll</code> instead, on these targets
+only. A patch can&#39;t be limited to one target, so the fork&#39;s crate is compiled into every build
+(where it does what windows-link does), and CI checks that the pinned commit holds the published
+crate with that one change and nothing else (<code>tools/win7/check_windows_link.py</code>). A patch reaches
+only the versions compatible with its own, so each windows-link version in the tree has its own
+branch and pin: 0.2.1 (<code>mdm-win7</code>, for windows-rs&#39;s crates) and 0.101.0 (<code>mdm-win7-0.101</code>, for
+windows-sys 0.101, MDM&#39;s own calls). An unpatched one shows as a <code>combase.dll</code> import in
+<code>imports.py check</code>.</p>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

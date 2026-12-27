@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queues and the Scheduler: MazeDownloadManager</title>
+<meta name="description" content="A queue is a list of downloads that run in order, a few at a time. The Scheduler starts and stops queues by the clock, and decides what happens when a queue is">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/queues-and-scheduler.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Queues and the Scheduler">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/queues-and-scheduler.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Queues and the Scheduler</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#queues">Queues</a></li><li><a href="#the-scheduler-window">The Scheduler window</a></li><li><a href="#schedule-starting-and-stopping-on-time">Schedule: starting and stopping on time</a></li><li><a href="#wake-the-computer-to-run-a-queue">Wake the computer to run a queue</a></li><li><a href="#schedule-when-the-queue-is-done">Schedule: when the queue is done</a></li><li><a href="#files-in-the-queue">Files in the queue</a></li><li><a href="#download-limits">Download limits</a></li><li><a href="#next-steps">Next steps</a></li></ul></nav><article>
+<p>A <strong>queue</strong> is a list of downloads that run in order, a few at a time. The <strong>Scheduler</strong> starts and stops queues by the clock, and decides what happens when a queue is done.</p>
+<h2 id="queues">Queues</h2>
+<p>MDM comes with two queues:</p>
+<ul>
+<li><strong>Main download queue</strong> — where <strong>Download Later</strong>, batch downloads and imported lists go. A download leaves it when it is finished.</li>
+<li><strong>Synchronization queue</strong> — finished downloads stay in it instead of leaving. It is the only queue that takes finished downloads.</li>
+</ul>
+<p>You can add your own queues in the Scheduler, or with <strong>Create new queue</strong> in a download&#39;s right-click menu.</p>
+<h3 id="put-downloads-in-a-queue">Put downloads in a queue</h3>
+<ul>
+<li>In <strong>Download File Info</strong>, click <strong>Download Later</strong> and pick the queue.</li>
+<li>Or select downloads in the list, right-click and choose <strong>Add to queue</strong>, then the queue. A download that is already in a queue shows <strong>Move to queue</strong> instead.</li>
+<li>Or drag them from the list onto a queue under <strong>Queues</strong> in the categories pane. The queue you can drop on is highlighted, and a tip says how many downloads move there; let go anywhere else, or press <strong>Escape</strong>, and nothing changes. Hold the pointer over a closed <strong>Queues</strong> for a moment to open it. Dragging works like <strong>Move to queue</strong>: a download in another queue leaves it, a running download keeps running, and finished downloads go only to a synchronization queue. The downloads join the end of the queue in the order the list shows them.</li>
+<li>To take a download out of its queue, right-click it and choose <strong>Delete from queue</strong>. The download stays in the list.</li>
+</ul>
+<p>The <strong>Q</strong> column shows which downloads are in a queue. Under <strong>Queues</strong> in the categories pane, select a queue to see only its downloads.</p>
+<h3 id="start-and-stop-a-queue">Start and stop a queue</h3>
+<ul>
+<li><strong>Start Queue</strong> and <strong>Stop Queue</strong> on the toolbar start and stop the <strong>Main download queue</strong>. The arrow next to each button lists every queue.</li>
+<li><strong>Downloads → Start queue</strong> and <strong>Downloads → Stop queue</strong> list them too.</li>
+<li>Or right-click a queue under <strong>Queues</strong> and choose <strong>Start now</strong> or <strong>Stop</strong>.</li>
+</ul>
+<p>A running queue starts its downloads in list order, a few at a time (four by default). When one fails, it moves to the end of the queue and is tried again 30 seconds later. The queue stops when nothing is left to download.</p>
+<h2 id="the-scheduler-window">The Scheduler window</h2>
+<p>Open it with <strong>Scheduler</strong> on the toolbar or <strong>Downloads → Scheduler</strong>. Right-clicking a queue and choosing <strong>Schedule</strong> or <strong>Edit queue</strong> opens it on that queue.</p>
+<p><img src="images/help/scheduler.webp" width="651" height="535" loading="lazy" alt="The Scheduler: the queues on the left with Download limits, the selected queue&#39;s Schedule tab on the right">
+<em>1 the queues, 2 Download limits, 3 the queue&#39;s schedule, 4 its files.</em></p>
+<p>The queues are on the left, with <strong>Download limits</strong> below them. The right side shows the selected queue on two tabs, <strong>Schedule</strong> and <strong>Files in the queue</strong>.</p>
+<p>Drag the window&#39;s edge, or maximize it, to make it bigger: the list of queues grows taller, and <strong>Files in the queue</strong> shows more files and has room for wider columns. The Scheduler opens again at the size you left it.</p>
+<ul>
+<li><strong>New queue</strong> asks for a name and adds a queue. <strong>Delete</strong> removes one of your own queues; the two built-in queues can&#39;t be deleted. A deleted queue&#39;s downloads stay in the list.</li>
+<li><strong>Start now</strong> and <strong>Stop</strong> run or halt the selected queue straight away.</li>
+<li><strong>Apply</strong> saves your changes. <strong>Close</strong> closes the window.</li>
+</ul>
+<h2 id="schedule-starting-and-stopping-on-time">Schedule: starting and stopping on time</h2>
+<ul>
+<li><strong>Start download on MazeDownloadManager startup</strong> — start the queue whenever MDM starts.</li>
+<li><strong>Start download at</strong> — a time, then either:<ul>
+<li><strong>Once at</strong> a date, or</li>
+<li><strong>Daily</strong>, on the days you tick.</li>
+</ul>
+</li>
+<li><strong>Stop download at</strong> — a time to stop the queue if it is still running.</li>
+<li><strong>Number of retries for each file if downloading failed</strong> — how often a failed download is tried again before the queue gives up on it. Without it, MDM keeps trying.</li>
+</ul>
+<p>To set a time, click a part of it (hours, minutes, seconds) and use the arrows, the mouse wheel, <strong>Up</strong> / <strong>Down</strong> or the number keys. <strong>Left</strong> and <strong>Right</strong> move between the parts.</p>
+<p>MDM has to be running for a schedule to fire. It can sit in the tray: closing the main window doesn&#39;t quit it.</p>
+<h2 id="wake-the-computer-to-run-a-queue">Wake the computer to run a queue</h2>
+<p>Tick <strong>Wake the computer to run this queue</strong>, under the start time, and a computer that is asleep at the start time is woken for it. It needs <strong>Start download at</strong>.</p>
+<ul>
+<li>MDM wakes the computer a minute before the start time, so the network is back when the queue starts.</li>
+<li>While the queue runs, the computer doesn&#39;t go to sleep. When the queue is done, the computer&#39;s own sleep settings apply again: a computer nobody is using goes back to sleep by itself. <strong>Turn off computer when done → Sleep</strong> sends it back to sleep at once.</li>
+<li>The line under the option says when the computer will next be woken, or why it can&#39;t be.</li>
+<li>MDM has to be running (it can sit in the notification area). The computer has to be asleep, not shut down.</li>
+<li>The wake follows the schedule: change the start time or the days, untick the option or delete the queue, and the wake moves or goes away. MDM sets it again each time it starts. Nothing stays behind in the system when MDM quits or is uninstalled.</li>
+</ul>
+<h3 id="windows">Windows</h3>
+<p>Windows wakes a computer only if its power plan allows wake timers. If it doesn&#39;t, the Scheduler says so, and <strong>Change</strong> opens the setting: <strong>Power Options → Change plan settings → Change advanced power settings → Sleep → Allow wake timers</strong>. Choose <strong>Enable</strong>: <strong>Important Wake Timers Only</strong> lets only Windows&#39; own important timers wake the computer. On laptops the setting is often off on battery, so the computer is woken only while plugged in.</p>
+<h3 id="linux">Linux</h3>
+<p>On Linux only an administrator may set the computer&#39;s wake alarm, so the option is greyed until an administrator allows it. To let the users in a <code>wakealarm</code> group set it, an administrator runs, once:</p>
+<pre><code class="language-sh">sudo groupadd --system wakealarm
+sudo usermod -aG wakealarm &quot;$USER&quot;
+echo &#39;z /sys/class/rtc/rtc0/wakealarm 0664 root wakealarm -&#39; | sudo tee /etc/tmpfiles.d/wakealarm.conf
+sudo systemd-tmpfiles --create /etc/tmpfiles.d/wakealarm.conf
+</code></pre>
+<p>then signs out and in again. The setting stays after a restart. The computer has one wake alarm: if another program has set it, MDM leaves it alone and says so.</p>
+<p>A user&#39;s systemd timer can&#39;t wake the computer, and <code>rtcwake</code> needs root, so without this setting MDM can&#39;t wake the computer. MDM never asks for an administrator&#39;s password.</p>
+<h3 id="macos">macOS</h3>
+<p>On macOS only an administrator can schedule a wake, so the option is greyed. MDM doesn&#39;t ask for an administrator&#39;s password. An administrator can have the Mac wake every day a minute before the queue starts, for example at 10:59 PM for a queue that starts at 11:00 PM:</p>
+<pre><code class="language-sh">sudo pmset repeat wakeorpoweron MTWRFSU 22:59:00
+</code></pre>
+<p><code>sudo pmset repeat cancel</code> removes it.</p>
+<h3 id="on-android">On Android</h3>
+<p>On a phone, a queue with a start time starts at that time whether MDM is open, in the background or closed (swiped away from the recent apps), with the screen off too. A minute before the start, an alarm starts MDM without its screen, with its downloads&#39; notification (&quot;Starting the queue … at its start time&quot;); at the start time the queue starts, its downloads go on with their notifications, the stop time stops them if one is set, and MDM ends once nothing runs. Open MDM meanwhile and it shows the queue running. A queue never starts twice, however MDM is open. After the phone restarts, MDM sets the alarm again; a start that came while the phone was off waits for the queue&#39;s next start.</p>
+<p>Android lets MDM do this only when it may set exact alarms: <strong>Settings → Apps → MazeDownloadManager → Alarms &amp; reminders</strong>. Android 14 and later don&#39;t allow it by themselves, so setting a start time asks, and opens that setting. Without it, the queue starts by itself only while MDM is open; otherwise a notice says &quot;The queue … is due to start&quot;, at the start time or up to ten minutes after it (Android&#39;s own leeway for apps without exact alarms; longer when the phone is in its deepest sleep): tap it, and MDM opens and starts the queue. The queue&#39;s page says so, with a row that opens the setting.</p>
+<p>If the phone stopped MDM&#39;s notifications, the downloads still run, without them. A phone maker&#39;s own battery saver that stops apps it closes may keep MDM from starting at all: allow MDM there (often <strong>Battery → Unrestricted</strong>). From Android 15, Android gives a download service like MDM&#39;s 6 hours a day in the background; a queue still running after that waits until MDM is opened.</p>
+<h2 id="schedule-when-the-queue-is-done">Schedule: when the queue is done</h2>
+<ul>
+<li><strong>Open the following file when done</strong> — for example a sound, a script or a program. <strong>...</strong> picks the file.</li>
+<li><strong>Hang up modem when done</strong> — ends a dial-up connection, if you use one.</li>
+<li><strong>Exit MazeDownloadManager when done</strong>.</li>
+<li><strong>Turn off computer when done</strong> — choose <strong>Shut down</strong>, <strong>Sleep</strong> or <strong>Hibernate</strong>.<ul>
+<li>MDM first shows a 30-second countdown. <strong>Cancel</strong> stops it; <strong>Turn off now</strong> goes ahead at once.</li>
+<li><strong>Force processes to terminate</strong> closes programs that would otherwise hold Windows up.</li>
+</ul>
+</li>
+</ul>
+<p>Hang up, Exit and Turn off wait until no download is running or finishing any more, the ones outside the queue too, so nothing is cut off halfway. Finishing counts every step MDM takes after the last byte: the file written and named, its archive tested or extracted, the file moved. Until then MDM shows <strong>Waiting for 2 downloads to finish</strong> (the number goes down as they finish), and <strong>Cancel</strong> stops it all. The 30-second countdown starts once the last one is done; a download that starts during it (a queue&#39;s next file) makes MDM wait again. A download that fails or that you stop counts as done, and downloads waiting in a queue that isn&#39;t running don&#39;t count.</p>
+<h2 id="files-in-the-queue">Files in the queue</h2>
+<ul>
+<li><strong>Download [N] files at the same time</strong> — how many of the queue&#39;s downloads run together. The rest wait their turn. A torrent that gets no data for 5 minutes (it finds no peers, or none that send) doesn&#39;t hold its place: it keeps running and looking for peers, and the next download starts meanwhile. Once data comes again it counts again (the queue starts nothing new until one of its downloads is done). Its event log says when it stalled.</li>
+<li>The list shows the queue&#39;s downloads in the order they will run. Drag a file to the line where you want it to run. Ctrl- or Shift-select several files to move them together, in their current order. To select several with the mouse alone, draw a box, as in File Explorer&#39;s details view: a drag on a file&#39;s name moves the file, while a drag from the empty part of another column (Size, Status, Time left), from right of the columns or from below the last file draws a box, and the files it touches are selected (hold <strong>Ctrl</strong> to add them to what is selected). After a box, the arrow keys and Shift go on from it. Hold near the top or bottom to scroll a long queue, then choose <strong>Apply</strong>. The arrow buttons move the selection down or up one place, and the cross takes it out of the queue.</li>
+<li><strong>Resize a column</strong> of that list: drag the line between two titles, as in the main download list; double-click the line to fit the column to its longest entry, so long file names show whole. MDM keeps the widths for the next time you open the Scheduler.</li>
+</ul>
+<h2 id="download-limits">Download limits</h2>
+<p>For an internet plan with a data cap, select <strong>Download limits</strong> on the left:</p>
+<ol>
+<li>Tick <strong>Download limits</strong>.</li>
+<li>Fill in <strong>Download no more than [N] MBytes every [H] hours</strong>. It starts at 200 MBytes every 5 hours.</li>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+<p>When the limit is reached, MDM stops downloading. New downloads show <strong>Waiting: the download limit is reached (Scheduler)</strong>. Everything resumes on its own when the period is over. <strong>Show warning before stopping downloads</strong> tells you when this happens and when downloads will go on.</p>
+<p>The same setting is in <strong>Options → Connection</strong>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="guide-download-overnight.html">Tutorial: download overnight →</a></li>
+<li><a href="guide-keep-speed-for-everything-else.html">Keep some speed for everything else →</a></li>
+<li><a href="download-list.html">The download list →</a></li>
+</ul>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

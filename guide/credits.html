@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credits: MazeDownloadManager</title>
+<meta name="description" content="A modified version (from December 2026) of Mister Download Manager, copyright (C) 2026 Ahmed Nefzaoui and contributors, https://github.com/anefzaoui/misterdownloadmanager, under the same licence,">
+<link rel="canonical" href="https://imaz444.github.io/MazeDownloadManager/guide/credits.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../img/logo.png">
+<meta property="og:title" content="Credits">
+<meta property="og:url" content="https://imaz444.github.io/MazeDownloadManager/guide/credits.html">
+<meta property="og:image" content="https://imaz444.github.io/MazeDownloadManager/img/social.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="../">Home</a>
+  <a href="../watch.html">Watch</a>
+  <a href="../features.html">Features</a>
+  <a href="./">Guide</a>
+  <a href="../download.html">Download</a>
+</nav>
+<main id="main" class="with-toc">
+<header><a href="./">All of the guide</a><h1>Credits</h1></header>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#third-party-assets">Third-party assets</a></li><li><a href="#archive-extraction-mdm-extract">Archive extraction (mdm-extract)</a></li><li><a href="#mesas-software-renderer-windows-downloaded-on-request">Mesa&#39;s software renderer (Windows, downloaded on request)</a></li><li><a href="#send-to-device-mdm-remote">Send to device (mdm-remote)</a></li><li><a href="#torrents-mdm-torrent">Torrents (mdm-torrent)</a></li><li><a href="#the-android-app-android">The Android app (android/)</a></li></ul></nav><article>
+<p>A modified version (from December 2026) of Mister Download Manager, copyright (C) 2026 Ahmed Nefzaoui and
+contributors, <a href="https://github.com/anefzaoui/misterdownloadmanager">https://github.com/anefzaoui/misterdownloadmanager</a>, under the same licence,
+GPL-3.0-or-later.</p>
+<h2 id="third-party-assets">Third-party assets</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Author</th>
+<th>Licence</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lucide icons v1.63.0 (toolbar, dialog glyphs, the globe for a browser without a logo, the marks of a result and of an error or warning line, each download&#39;s status icon, the helpers&#39; role icons, gallery-dl&#39;s included, the icons of an empty list)</td>
+<td>Lucide Icons and Contributors</td>
+<td>ISC — <code>crates/app/assets/icons/lucide/LICENSE</code></td>
+<td><code>crates/app/assets/icons/lucide/</code></td>
+</tr>
+<tr>
+<td>Tango Icon Theme 0.8.90, 25 of its icons (the icon before a file&#39;s or folder&#39;s name where the system has none of its own, and until the system&#39;s is ready: every window that names a file; this computer and the local network where a download&#39;s server is)</td>
+<td>The Tango Desktop Project (Ulisse Perusin, Steven Garrity, Lapo Calamandrei, Ryan Collier, Rodney Dawes, Andreas Nilsson, Tuomas Kuosmanen, Garrett LeSage, Jakub Steiner), <a href="http://tango.freedesktop.org">http://tango.freedesktop.org</a></td>
+<td>Public domain — crates/app/assets/icons/tango/README.txt</td>
+<td>crates/app/assets/icons/tango/</td>
+</tr>
+<tr>
+<td>flag-icons 7.6.0 (language flags: picker, View → Language, README)</td>
+<td>Panayiotis Lipiridis and contributors, <a href="https://github.com/lipis/flag-icons">https://github.com/lipis/flag-icons</a></td>
+<td>MIT — <code>crates/app/assets/flags/LICENSE</code></td>
+<td><code>crates/app/assets/flags/</code></td>
+</tr>
+<tr>
+<td>flag-icons 7.6.0, all 250 country flags in one picture (where a download&#39;s server is: Download File Info, the progress window, Properties), drawn by <code>crates/geo/examples/flag_atlas.rs</code></td>
+<td>Panayiotis Lipiridis and contributors, <a href="https://github.com/lipis/flag-icons">https://github.com/lipis/flag-icons</a></td>
+<td>MIT — <code>crates/geo/data/LICENSE-flag-icons</code></td>
+<td><code>crates/geo/data/flags.png</code></td>
+</tr>
+<tr>
+<td>DB-IP IP to Country Lite, a monthly edition (which country a download&#39;s server is in, looked up on the computer, never sent anywhere), packed by <code>tools/geo/build.py</code></td>
+<td>DB-IP, <a href="https://db-ip.com">https://db-ip.com</a>: IP Geolocation by DB-IP</td>
+<td>Creative Commons Attribution 4.0 International, <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>; the edition used is in <code>crates/geo/data/SOURCE.txt</code></td>
+<td><code>crates/geo/data/ipcountry.bin.xz</code></td>
+</tr>
+<tr>
+<td>Patrick Hand (the README&#39;s hand-drawn pictures, as outlines; not in the app)</td>
+<td>Patrick Wagesreiter</td>
+<td>SIL Open Font License 1.1 — <code>tools/readme/node_modules/@fontsource/patrick-hand/LICENSE</code></td>
+<td><code>docs/images/races-*.svg</code></td>
+</tr>
+<tr>
+<td><em>Big Buck Bunny</em> (the film in the README&#39;s pictures of the download button over a video; not in the app)</td>
+<td>Blender Foundation, <a href="https://peach.blender.org">https://peach.blender.org</a></td>
+<td>Creative Commons Attribution 3.0</td>
+<td><code>docs/images/video-button-*.png</code></td>
+</tr>
+<tr>
+<td>Browser logos: Chrome, Chromium, Edge, Edge Legacy, Internet Explorer, Brave, Vivaldi, Opera, Opera GX, Firefox, Safari and Yandex from browser-logos 75.0.1; Zen, LibreWolf, Floorp, Waterfox, Thorium and Helium from each browser&#39;s own repository (before each browser&#39;s name: the browser extension&#39;s window, the first start&#39;s setup, Options → General&#39;s browser list, Test browser integration and Options → Sites Logins&#39; cookies list), unchanged</td>
+<td>browser-logos: Cătălin Mariș and contributors, <a href="https://github.com/alrra/browser-logos">https://github.com/alrra/browser-logos</a>; the others: each browser&#39;s makers, the file and commit of each in <code>crates/app/assets/browsers/SOURCES.txt</code></td>
+<td>browser-logos&#39; files MIT — <code>crates/app/assets/browsers/LICENSE-browser-logos.txt</code>; the others as <code>SOURCES.txt</code> lists (GPL-3.0, MPL-2.0, BSD-3-Clause, or none stated). <strong>The logos are trademarks of their respective owners, used only to identify the browsers.</strong></td>
+<td><code>crates/app/assets/browsers/</code></td>
+</tr>
+<tr>
+<td>Silk icon set 1.3 (Categories tree)</td>
+<td>Mark James, <a href="http://www.famfamfam.com/lab/icons/silk/">http://www.famfamfam.com/lab/icons/silk/</a></td>
+<td>Creative Commons Attribution 2.5 — <code>crates/app/assets/icons/silk/readme.txt</code></td>
+<td><code>crates/app/assets/icons/silk/</code></td>
+</tr>
+<tr>
+<td>Fluent UI System Icons 1.1.345, 49 of its icons (the Metro theme&#39;s toolbar, categories, file types and title-bar buttons), recoloured white to be tinted</td>
+<td>Microsoft Corporation, <a href="https://github.com/microsoft/fluentui-system-icons">https://github.com/microsoft/fluentui-system-icons</a> (commit 9eb184e)</td>
+<td>MIT — <code>crates/app/assets/themes/metro/icons/LICENSE</code></td>
+<td><code>crates/app/assets/themes/metro/icons/</code> (its magnet, Torrents, torrent-file, Hide to the notification area, Preview and Delete the entries whose file is gone icons are MDM&#39;s own)</td>
+</tr>
+<tr>
+<td>adwaita-icon-theme 51.0, 50 of its icons (the Adwaita theme&#39;s toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme&#39;s text colour when read</td>
+<td>The GNOME Project, <a href="https://gitlab.gnome.org/GNOME/adwaita-icon-theme">https://gitlab.gnome.org/GNOME/adwaita-icon-theme</a> (commit 70ecd52)</td>
+<td>LGPL-3.0 (of LGPL-3.0 or CC BY-SA 3.0 US) — <code>crates/app/assets/themes/adwaita/icons/LICENSE</code>, <code>COPYING</code></td>
+<td><code>crates/app/assets/themes/adwaita/icons/</code> (its PDF, torrent-file, Hide to the notification area, Preview and Delete the entries whose file is gone icons are MDM&#39;s own)</td>
+</tr>
+<tr>
+<td>breeze-icons 6.31, 51 of its icons (the Breeze theme&#39;s toolbar, categories, file types and title-bar buttons), unchanged; its one-colour icons are drawn in the theme&#39;s text colour when read</td>
+<td>Uri Herrera and the KDE Visual Design Group, <a href="https://invent.kde.org/frameworks/breeze-icons">https://invent.kde.org/frameworks/breeze-icons</a> (commit 60ca517)</td>
+<td>LGPL-3.0-or-later — <code>crates/app/assets/themes/breeze/icons/LICENSE</code></td>
+<td><code>crates/app/assets/themes/breeze/icons/</code> (its PDF, Hide to the notification area, Preview and Delete the entries whose file is gone icons are MDM&#39;s own)</td>
+</tr>
+</tbody></table></div>
+<p>The app icon (&quot;M drop&quot;) is MazeDownloadManager&#39;s own, drawn at every size by
+<code>tools/icon/build_icon.py</code>. The original app&#39;s (<code>art/Mister Download Manager.png</code>) was made by its
+author, Ahmed Nefzaoui, with ChatGPT (OpenAI&#39;s image generation).</p>
+<p>The Luna, Aero and Aqua themes&#39; icons (<code>crates/app/assets/themes/luna/icons/</code>, <code>aero/icons/</code>,
+<code>aqua/icons/</code>) were drawn for Mister Download Manager, as were the Metro, Adwaita and Breeze
+icons named MDM&#39;s own above; each set&#39;s <code>SOURCES.txt</code> lists them.</p>
+<p>The README&#39;s block icons (<code>docs/images/icons/</code>: arrow, globe, gift, magnet) were made for it
+with OpenAI&#39;s GPT-5 Image Mini by <code>tools/readme/icons.py</code>, given the app icon as the style to follow.</p>
+<h2 id="archive-extraction-mdm-extract">Archive extraction (mdm-extract)</h2>
+<p>The libraries Link grabber&#39;s archive extraction is built on (all compatible with MDM&#39;s GPL-3.0):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Licence</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://crates.io/crates/zip">zip</a> 9.1</td>
+<td>MIT</td>
+<td>.zip, with <a href="https://crates.io/crates/deflate64">deflate64</a> (MIT) and WinZip AES (<a href="https://github.com/RustCrypto">RustCrypto</a> aes, hmac, pbkdf2: MIT OR Apache-2.0)</td>
+</tr>
+<tr>
+<td><a href="https://crates.io/crates/lzma-rust2">lzma-rust2</a> 0.26</td>
+<td>Apache-2.0</td>
+<td>.xz</td>
+</tr>
+<tr>
+<td><a href="https://crates.io/crates/tar">tar</a> 0.4</td>
+<td>MIT OR Apache-2.0</td>
+<td>.tar</td>
+</tr>
+</tbody></table></div>
+<p>7z and RAR archives are extracted by <a href="https://www.7-zip.org/">7-Zip</a> (GNU LGPL, with the
+unRAR restriction for its RAR code), run as a separate program when the user has it installed.
+On the desktop it is neither bundled nor linked (the Android app carries it as its own
+program, below): UnRAR&#39;s licence doesn&#39;t allow its code in a GPL program, and a
+built-in 7z decoder with all of 7z&#39;s methods made MDM about 1 MB larger. (The one 7z archive MDM
+reads itself is Mesa&#39;s software renderer&#39;s, below, with only the methods it uses.)</p>
+<h2 id="mesas-software-renderer-windows-downloaded-on-request">Mesa&#39;s software renderer (Windows, downloaded on request)</h2>
+<p>Where no graphics card draws MDM&#39;s windows on Windows, MDM offers to download Mesa&#39;s software
+OpenGL, llvmpipe (#476). It is <strong>not</strong> shipped with MDM: it is downloaded only when you press
+<strong>Download</strong>, from MDM&#39;s own build of it, <a href="https://github.com/anefzaoui/mesa-dist-win">anefzaoui/mesa-dist-win</a>
+(MIT): a fork of <a href="https://github.com/pal1000/mesa-dist-win">pal1000/mesa-dist-win</a> (MIT, by pal1000
+and contributors) that builds llvmpipe alone, for Windows 7 and later, one archive for 64-bit and
+one for 32-bit Windows. The download is checked against MDM&#39;s signed list and kept in MDM&#39;s data
+folder (<code>tools\mesa</code>). Each archive carries Mesa&#39;s, LLVM&#39;s and mesa-dist-win&#39;s licences in its
+<code>licenses</code> folder.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Author</th>
+<th>Licence</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://mesa3d.org">Mesa</a> (its <code>opengl32.dll</code> and <code>libgallium_wgl.dll</code>, with llvmpipe)</td>
+<td>The Mesa 3D authors, <a href="https://gitlab.freedesktop.org/mesa/mesa">https://gitlab.freedesktop.org/mesa/mesa</a></td>
+<td>MIT, <a href="https://docs.mesa3d.org/license.html">https://docs.mesa3d.org/license.html</a></td>
+<td>drawing MDM&#39;s windows on the processor</td>
+</tr>
+<tr>
+<td><a href="https://llvm.org">LLVM</a>, built into Mesa&#39;s <code>libgallium_wgl.dll</code> (llvmpipe&#39;s code generator)</td>
+<td>The LLVM project</td>
+<td>Apache-2.0 WITH LLVM-exception</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>mesa-dist-win, the Windows build of the two above</td>
+<td>pal1000 and contributors; MDM&#39;s fork of it, Ahmed Nefzaoui</td>
+<td>MIT, <a href="https://github.com/pal1000/mesa-dist-win/blob/master/LICENSE">https://github.com/pal1000/mesa-dist-win/blob/master/LICENSE</a> (the fork&#39;s: <a href="https://github.com/anefzaoui/mesa-dist-win/blob/master/LICENSE">https://github.com/anefzaoui/mesa-dist-win/blob/master/LICENSE</a>)</td>
+<td>the same</td>
+</tr>
+<tr>
+<td><a href="https://crates.io/crates/sevenz-rust2">sevenz-rust2</a> 0.27, built into MDM</td>
+<td>its authors, <a href="https://github.com/hasenbanck/sevenz-rust2">https://github.com/hasenbanck/sevenz-rust2</a> (a fork of sevenz-rust)</td>
+<td>Apache-2.0</td>
+<td>unpacking that build&#39;s <code>.7z</code> archives (their LZMA, LZMA2 and BCJ2 only)</td>
+</tr>
+</tbody></table></div>
+<h2 id="send-to-device-mdm-remote">Send to device (mdm-remote)</h2>
+<p>Finding the other MDMs on the local network (DNS-SD over multicast DNS) uses
+<a href="https://crates.io/crates/mdns-sd">mdns-sd</a> 0.21 by Han Xu and its contributors (Apache-2.0 OR
+MIT), with <a href="https://crates.io/crates/if-addrs">if-addrs</a> (MIT OR BSD-3-Clause),
+<a href="https://crates.io/crates/socket-pktinfo">socket-pktinfo</a> (MIT) and
+<a href="https://crates.io/crates/flume">flume</a> (Apache-2.0 OR MIT).</p>
+<h2 id="torrents-mdm-torrent">Torrents (mdm-torrent)</h2>
+<p>Torrents run on <a href="https://github.com/ikatson/rqbit">librqbit</a> by Igor Katson and its
+contributors (Apache-2.0), built from MDM&#39;s copy of it,
+<a href="https://github.com/anefzaoui/rqbit">anefzaoui/rqbit</a>, which adds MDM&#39;s own changes and these
+fixes taken from upstream ahead of its next release, each under Apache-2.0 by its author:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Author</th>
+<th>Change (ikatson/rqbit pull request)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Damián Búho</td>
+<td>the peers-seen metric&#39;s name (#717)</td>
+</tr>
+<tr>
+<td>uzinag (qnfm)</td>
+<td>torrent ids handed out one at a time, so torrents added together are all added (#711); UTF-8 name fields, <code>name.utf-8</code> and <code>path.utf-8</code> (#765)</td>
+</tr>
+<tr>
+<td>zerx-lab</td>
+<td>the fake-peer test harness; a HAVE for every finished piece (#719); one tracker&#39;s failure kept to that tracker (#723); a dropped session not kept alive by a silent peer (#752); a pause late in the first check kept (#721); a start during that check keeps its peers (#746)</td>
+</tr>
+<tr>
+<td>Lucas Clemente Vella</td>
+<td>local peer discovery with a torrent registered twice (#713)</td>
+</tr>
+<tr>
+<td>Poonnawit</td>
+<td>HTTP trackers asked at their <code>interval</code> (#731)</td>
+</tr>
+<tr>
+<td>MemoDo-En</td>
+<td>the UDP tracker socket falls back to IPv4 without IPv6 (#707)</td>
+</tr>
+<tr>
+<td>Jake Huneau</td>
+<td>the piece map saved on pause (#754)</td>
+</tr>
+<tr>
+<td>Martin Bruse</td>
+<td>a file&#39;s progress counted with its piece, past an empty file (#656)</td>
+</tr>
+<tr>
+<td>Adam Greenwell</td>
+<td>a read-only file handle on a Windows sharing violation (#645)</td>
+</tr>
+</tbody></table></div>
+<p>System resources used at run time and <strong>not</strong> bundled: Windows fonts (Segoe UI, Tahoma,
+Arial) and each system&#39;s own file-type icons (the Windows shell&#39;s, macOS Finder&#39;s, the Linux
+desktop&#39;s icon theme).</p>
+<p>MDM contains no artwork, text or code from Internet Download Manager (see the README).</p>
+<h2 id="the-android-app-android">The Android app (android/)</h2>
+<p>What the APK carries besides MDM&#39;s own code, each fetched by the build from its source (see
+<code>android/third_party/README.md</code>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Licence</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://developer.android.com/games/agdk/game-activity">GameActivity</a> 4.4, AndroidX AppCompat 1.7 and Core 1.17</td>
+<td>Apache-2.0</td>
+<td>the activity MDM&#39;s interface is drawn in</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rustls/rustls-platform-verifier">rustls-platform-verifier</a>&#39;s Android component</td>
+<td>MIT OR Apache-2.0</td>
+<td>checking servers&#39; certificates with Android&#39;s own trust store</td>
+</tr>
+<tr>
+<td><a href="https://accesskit.dev/">AccessKit</a>&#39;s Android adapter (<code>accesskit_android</code> 0.9, with the small Java class file it embeds, built from its own <code>java/</code> source)</td>
+<td>MIT OR Apache-2.0</td>
+<td>TalkBack and other screen readers reading the app&#39;s screens</td>
+</tr>
+<tr>
+<td><a href="https://developer.android.com/jetpack/androidx/releases/webkit">AndroidX WebKit</a> 1.12</td>
+<td>Apache-2.0</td>
+<td>the phone&#39;s browser: private tabs&#39; own profile, the cosmetic filter&#39;s script, dark pages, where the phone&#39;s WebView has them</td>
+</tr>
+<tr>
+<td><a href="https://github.com/brave/adblock-rust">adblock-rust</a> 0.13.6 (Brave Software), with its dependencies (<code>addr</code>, <code>psl</code>, <code>flatbuffers</code>, <code>seahash</code>, MIT or Apache-2.0)</td>
+<td>MPL-2.0 (GPL-compatible: section 3.3; its source is the published crate, unchanged)</td>
+<td>the phone browser&#39;s ad and tracker blocker (<code>crates/adblock</code>)</td>
+</tr>
+<tr>
+<td><a href="https://easylist.to/">EasyList and EasyPrivacy</a> (The EasyList authors)</td>
+<td>GPL-3.0 or CC BY-SA 3.0, their choice</td>
+<td>the block lists: not in the APK, downloaded by the app from easylist.to, unchanged, and brought up to date every four days</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JunkFood02/youtubedl-android">youtubedl-android</a> 0.18.1&#39;s native files: Python, ffmpeg and ffprobe, QuickJS (not its Java code)</td>
+<td>GPL-3.0 (the project); Python: PSF License; ffmpeg: LGPL-2.1-or-later or GPL, as the project builds it; QuickJS: MIT</td>
+<td>video downloads (yt-dlp), in both editions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> 2026.11.23 (its release&#39;s zipapp)</td>
+<td>Unlicense</td>
+<td>the Google Play edition&#39;s video downloads, frozen in the APK (the full edition installs and updates its own)</td>
+</tr>
+<tr>
+<td><a href="https://www.7-zip.org/">7-Zip</a> 26.06&#39;s <code>7zz</code>, built from its source with the NDK</td>
+<td>GNU LGPL-2.1, with the unRAR restriction for its RAR code; its <code>License.txt</code> is in the APK</td>
+<td>7z and RAR archives, run as its own program as on the desktop; <code>-Pmdm.sevenZipRar=false</code> builds it without the RAR code</td>
+</tr>
+</tbody></table></div>
+</article>
+</main>
+<footer class="foot dark">
+  <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/imaz444/MazeDownloadManager/blob/main/LICENSE">GPL, version 3 or later</a>.</p>
+  <ul>
+    <li><a href="../download.html">Download</a></li>
+    <li><a href="./">User guide</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="whats-new.html">What's new</a></li>
+    <li><a href="credits.html">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>
