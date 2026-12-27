@@ -4,7 +4,7 @@ A fast, free download manager for Windows and Android, with a browser extension.
 
 **[Download the newest version](https://github.com/imaz444/MazeDownloadManager/releases/latest)** ·
 [See what it does](https://imaz444.github.io/MazeDownloadManager/) ·
-[Guide](https://github.com/sspotter/MazeDownloadManager-releases/blob/HEAD/docs/README.md)
+[Guide](https://imaz444.github.io/MazeDownloadManager/guide/)
 
 | File | For |
 |---|---|
@@ -18,7 +18,7 @@ A fast, free download manager for Windows and Android, with a browser extension.
 MazeDownloadManager is free software under the GNU General Public License, version 3 or later: see [LICENSE](LICENSE). It is a
 modified version (from December 2026) of [Mister Download Manager](https://github.com/anefzaoui/misterdownloadmanager),
 copyright (C) 2026 Ahmed Nefzaoui and contributors. The parts made by others are listed in
-[ATTRIBUTION.md](https://github.com/sspotter/MazeDownloadManager-releases/blob/HEAD/ATTRIBUTION.md).
+[the credits](https://imaz444.github.io/MazeDownloadManager/guide/credits.html).
 
 This repository holds only the finished programs. The source code of each version is free to download with
 [the same version here](https://github.com/sspotter/MazeDownloadManager-releases/releases).
