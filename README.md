@@ -20,5 +20,5 @@ modified version (from December 2026) of [Mister Download Manager](https://githu
 copyright (C) 2026 Ahmed Nefzaoui and contributors. The parts made by others are listed in
 [the credits](https://imaz444.github.io/MazeDownloadManager/guide/credits.html).
 
-This repository holds only the finished programs. The source code of each version is free to download with
-[the same version here](https://github.com/sspotter/MazeDownloadManager-releases/releases).
+This repository holds only the finished programs. To get the source code of any version, ask in the
+[issues](https://github.com/imaz444/MazeDownloadManager/issues).
