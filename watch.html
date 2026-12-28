@@ -18,9 +18,9 @@
 <meta property="og:image:alt" content="The MazeDownloadManager wordmark beside its main window">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/rubik-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("js")</script>
-<script src="site.js" defer></script>
+<script src="site.js?v=2" defer></script>
 </head>
 <body class="small watch">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,13 +37,13 @@
 
 <header class="hero dark movie">
   <h1 class="lock"><span class="vh">MazeDownloadManager films</span><svg viewBox="65 72 190 149" aria-hidden="true"><path d="M80 206V87l80 75 80-75v119"/></svg><b aria-hidden="true">aze</b><b aria-hidden="true">Download</b><b aria-hidden="true">Manager</b></h1>
-  <div class="in"><p class="lead">See it in 30 seconds. Each part has its own film below. They have no sound.</p>
-    <div class="film"><video src="film/all.mp4" poster="film/all.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="A silent 30-second film with the downloads, phone and AI parts, one after the other"></video></div></div>
+  <div class="in"><p class="lead">See it in under a minute. Each part has its own film below. Press the sound button to hear a voice explain it.</p>
+    <div class="film"><video src="film/all.mp4" poster="film/all.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="A short film, explained by a voice, with the downloads, phone and AI parts, one after the other"><track kind="captions" src="film/all.vtt" srclang="en" label="English"></video></div></div>
 </header>
 
 <section class="feat movie" id="downloads" aria-labelledby="h-downloads">
   <div class="in beside">
-    <div class="film"><video src="film/downloads.mp4" poster="film/downloads.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="A click on the button over a video starts a download in eight parts. The connection drops, comes back, and the download goes on to 100%"></video></div>
+    <div class="film"><video src="film/downloads.mp4" poster="film/downloads.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="A click on the button over a video starts a download in eight parts. The connection drops, comes back, and the download goes on to 100%"><track kind="captions" src="film/downloads.vtt" srclang="en" label="English"></video></div>
     <div><h2 id="h-downloads">Click once. MDM finishes it.</h2>
       <ul><li>The button sits right on the video.</li><li>One file arrives over eight connections.</li><li>If the connection drops, it goes on from what it has, as long as the server allows it.</li></ul>
       <p class="go"><a href="features.html#desktop">See what the desktop app does</a></p></div>
@@ -52,7 +52,7 @@
 
 <section class="feat movie paper" id="extension" aria-labelledby="h-extension">
   <div class="in beside">
-    <div class="film"><video src="film/extension.mp4" poster="film/extension.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="On a page with a show, the Episodes button opens a list. Six episodes are ticked and download together. Then the volume of a quiet video goes from 100% to 250%"></video></div>
+    <div class="film"><video src="film/extension.mp4" poster="film/extension.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="On a page with a show, the Episodes button opens a list. Six episodes are ticked and download together. Then the volume of a quiet video goes from 100% to 250%"><track kind="captions" src="film/extension.vtt" srclang="en" label="English"></video></div>
     <div><h2 id="h-extension">See it in your browser. Send it to MDM.</h2>
       <ul><li>Tick the episodes you want, and get them all in one go.</li><li>Make a quiet video louder, up to 600%.</li><li>For Chrome, Edge, Brave, Opera and Vivaldi, and for Firefox until you close it.</li></ul>
       <p class="go"><a href="features.html#extension">See what the extension does</a></p></div>
@@ -61,7 +61,7 @@
 
 <section class="feat movie" id="android" aria-labelledby="h-android">
   <div class="in beside">
-    <div class="film"><video src="film/android.mp4" poster="film/android.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="On a phone, a link is shared to MDM. Its sheet lists 1080p, 720p and sound only. The download goes on in a notification while the home screen shows, until it is complete"></video></div>
+    <div class="film"><video src="film/android.mp4" poster="film/android.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="On a phone, a link is shared to MDM. Its sheet lists 1080p, 720p and sound only. The download goes on in a notification while the home screen shows, until it is complete"><track kind="captions" src="film/android.vtt" srclang="en" label="English"></video></div>
     <div><h2 id="h-android">The same downloader, on your phone</h2>
       <ul><li>In any app, share a link and choose MDM.</li><li>Pick a video’s quality, or only its sound.</li><li>Downloads go on in the background.</li></ul>
       <p class="go"><a href="features.html#android">See what the app does</a></p></div>
@@ -70,7 +70,7 @@
 
 <section class="feat movie paper" id="phone" aria-labelledby="h-phone">
   <div class="in beside">
-    <div class="film"><video src="film/phone.mp4" poster="film/phone.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="A code connects phone and PC. A link shared on the phone downloads on the PC, and six new photos are copied to the PC"></video></div>
+    <div class="film"><video src="film/phone.mp4" poster="film/phone.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="A code connects phone and PC. A link shared on the phone downloads on the PC, and six new photos are copied to the PC"><track kind="captions" src="film/phone.vtt" srclang="en" label="English"></video></div>
     <div><h2 id="h-phone">Your phone and your PC, together</h2>
       <ul><li>Connect them once with a code, on your own Wi‑Fi.</li><li>Share a link on the phone, and the PC downloads it.</li><li>New photos are copied to the PC while MDM is open on the phone.</li></ul>
       <p class="go"><a href="features.html#phone">See what they do together</a></p></div>
@@ -79,7 +79,7 @@
 
 <section class="feat movie" id="ai" aria-labelledby="h-ai">
   <div class="in beside">
-    <div class="film"><video src="film/ai.mp4" poster="film/ai.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="In a chat, someone asks for the sound of a video, pauses all downloads and sends a report to the phone. MDM’s window follows each time"></video></div>
+    <div class="film"><video src="film/ai.mp4" poster="film/ai.webp" width="1920" height="1080" controls muted loop playsinline preload="none" aria-label="In a chat, someone asks for the sound of a video, pauses all downloads and sends a report to the phone. MDM’s window follows each time"><track kind="captions" src="film/ai.vtt" srclang="en" label="English"></video></div>
     <div><h2 id="h-ai">Just say it, and MDM does it</h2>
       <ul><li>Works with Claude, Cursor, VS Code and others that support MCP.</li><li>Add, pause and find downloads by chatting.</li><li>It’s off until you connect it, and you choose what it may do.</li></ul>
       <p class="go"><a href="features.html#ai">See what else it can do</a></p></div>

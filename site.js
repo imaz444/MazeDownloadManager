@@ -94,13 +94,13 @@
   if (!films.length) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
   const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const PLAY = icon("M7 4l13 8-13 8z"), PAUSE = icon("M6 4h4v16H6zM14 4h4v16h-4z");
+  const PLAY = icon("M7 4l13 8-13 8z"), PAUSE = icon("M6 4h4v16H6zM14 4h4v16h-4z"), SOUND = icon("M4 9v6h4l5 4V5L8 9zM15.5 8.500v7a4 4 0 0 0 0-7z");
   const FULL = icon("M4 4h6v2.5H6.5V10H4zM14 4h6v6h-2.5V6.5H14zM4 14h2.5v3.5H10V20H4zM17.5 14H20v6h-6v-2.5h3.5z");
   const held = new Set(calm ? films : []);
   for (const v of films) {
     v.controls = false;
-    v.insertAdjacentHTML("afterend", `<i></i><div><button type="button"></button><button type="button" aria-label="Full screen">${FULL}</button></div>`);
-    const line = v.nextElementSibling, [go, full] = line.nextElementSibling.children;
+    v.insertAdjacentHTML("afterend", `<i></i><div><button type="button"></button><button type="button" aria-label="Full screen">${FULL}</button><button type="button" class="hear"></button></div>`);
+    const line = v.nextElementSibling, [go, full, hear] = line.nextElementSibling.children;
     const show = () => { go.innerHTML = v.paused ? PLAY : PAUSE; go.setAttribute("aria-label", v.paused ? "Play" : "Pause"); };
     const flip = () => {
       if (!v.paused) { held.add(v); return v.pause(); }
@@ -110,6 +110,19 @@
     };
     v.onplay = v.onpause = show;
     show();
+    // Browsers start films silently. With sound, one starts at the beginning and plays once.
+    const said = () => { hear.innerHTML = SOUND + (v.muted ? "Play with sound" : "Sound off"); v.loop = v.muted; };
+    v.onvolumechange = said;
+    said();
+    v.onended = () => { v.muted = true; };
+    hear.onclick = () => {
+      if (!v.muted) { v.muted = true; return; }
+      held.delete(v);
+      for (const o of films) if (o !== v) { o.pause(); o.muted = true; }
+      v.muted = false;
+      v.currentTime = 0;
+      v.play();
+    };
     v.onclick = go.onclick = flip;
     full.onclick = () => v.requestFullscreen ? v.requestFullscreen() : v.webkitEnterFullscreen?.();
     v.ontimeupdate = () => { line.style.transform = `scaleX(${v.currentTime / v.duration || 0})`; };
@@ -122,7 +135,7 @@
     const seen = (v) => { const r = v.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > r.height / 2; };
     const on = films.filter(seen).sort((a, b) => off(a) - off(b))[0];
     for (const v of films) {
-      if (v !== on) v.pause();
+      if (v !== on) { v.pause(); v.muted = true; }
       else if (v.paused && !held.has(v)) v.play().catch(() => {});
     }
   };
